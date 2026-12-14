@@ -433,29 +433,37 @@ sndUI();
 /* ================= MUSIK GENERATIF (tanpa file, tanpa lagu berhak cipta) ================= */
 let musG=null,musTimer=null,musStep=0,musNext=0,musTheme=null,noiseBuf=null;
 const MUSIC={
-  plaza:{bpm:104,prog:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],bass:[36,33,29,31],kit:'pop',
-    lead:[72,0,74,0,76,0,79,0,76,0,74,0,72,0,0,0, 69,0,72,0,74,0,72,0,69,0,67,0,0,0,0,0, 72,0,74,0,76,0,79,0,81,0,79,0,76,0,0,0, 74,0,76,0,74,0,72,0,71,0,72,0,0,0,0,0]},
-  lf:{bpm:120,prog:[[57,60,64],[53,57,60],[55,59,62],[52,55,59]],bass:[33,29,31,28],kit:'drive'},
-  lab:{bpm:86,prog:[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],bass:[33,29,24,31],kit:'soft'},
-  logic:{bpm:112,prog:[[62,65,69],[58,62,65],[60,64,67],[57,60,64]],bass:[38,34,36,33],kit:'tick'}
+  // semua tema kunci mayor, progresi I–V–vi–IV yang riang
+  plaza:{bpm:126,prog:[[60,64,67],[55,59,62],[57,60,64],[53,57,60]],bass:[36,31,33,29],lv:.03,
+    lead:[76,0,79,0,84,0,79,0,76,0,79,81,79,0,76,0, 74,0,79,0,83,0,79,0,74,0,76,79,76,0,74,0, 72,0,76,0,81,0,76,0,72,0,74,76,74,0,72,0, 72,0,77,0,81,0,79,77,76,0,74,0,72,74,76,79]},
+  lf:{bpm:136,prog:[[67,71,74],[62,66,69],[64,67,71],[60,64,67]],bass:[43,38,40,36],lv:.022,
+    lead:[79,0,83,0,86,0,83,0,79,0,0,0,81,83,0,0, 78,0,81,0,86,0,81,0,78,0,0,0,79,81,0,0, 76,0,79,0,83,0,79,0,76,0,79,0,81,0,83,0, 76,0,79,0,84,0,83,0,81,0,79,0,76,0,74,0]},
+  lab:{bpm:112,prog:[[65,69,72],[60,64,67],[62,65,69],[58,62,65]],bass:[41,36,38,34],lv:.016,
+    lead:[81,0,0,0,84,0,81,0,79,0,0,0,77,0,0,0, 79,0,0,0,84,0,79,0,76,0,0,0,72,0,0,0, 77,0,0,0,81,0,77,0,74,0,0,0,76,0,77,0, 74,0,0,0,77,0,74,0,70,0,72,0,74,0,77,0]},
+  logic:{bpm:122,prog:[[62,66,69],[57,61,64],[59,62,66],[55,59,62]],bass:[38,33,35,31],lv:.016,
+    lead:[78,0,81,0,86,0,0,0,81,0,78,0,0,0,0,0, 76,0,81,0,85,0,0,0,81,0,76,0,0,0,0,0, 74,0,78,0,83,0,0,0,78,0,81,0,83,0,0,0, 74,0,79,0,83,0,81,0,79,0,78,0,76,0,74,0]}
 };
 const mf=m=>440*Math.pow(2,(m-69)/12);
 function musInit(){const a=ac();if(!a)return null;if(!musG){musG=a.createGain();musG.gain.value=S.music===false?0:.55;musG.connect(a.destination);
   const len=a.sampleRate*.5,b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;noiseBuf=b}return a}
 function mtone(f,t,d,type,v,att=.006){const a=AC,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(musG);o.start(t);o.stop(t+d+.05)}
 function mnoise(t,d,v,f,type){const a=AC,s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=noiseBuf;fl.type=type;fl.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(musG);s.start(t);s.stop(t+d+.02)}
-function mkick(t,v){const a=AC,o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g);g.connect(musG);o.start(t);o.stop(t+.2)}
+function mkick(t,v){const a=AC,o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(48,t+.1);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g);g.connect(musG);o.start(t);o.stop(t+.2)}
 function musPlayStep(th,step,t,sp){
   const bar=Math.floor(step/16)%4,s=step%16,ch=th.prog[bar];
-  if(s===0)ch.forEach(n=>mtone(mf(n),t,sp*15,'sine',.022,.25));
-  const bassHits=th.kit==='drive'?[0,3,6,8,11,14]:th.kit==='soft'?[0,10]:[0,6,8];
-  if(bassHits.includes(s))mtone(mf(th.bass[bar]+(s===6&&th.kit!=='soft'?12:0)),t,sp*2.6,'triangle',.11);
-  if(th.kit!=='soft'?s%2===0:s%4===2){const pat=[0,1,2,1,0,2,1,2],n=ch[pat[(s/2|0)%8]%3]+12;mtone(mf(n),t,sp*1.4,th.kit==='tick'?'square':'triangle',th.kit==='tick'?.018:.03)}
-  if(th.lead){const n=th.lead[step%64];if(n)mtone(mf(n),t,sp*1.8,'square',.022)}
-  if(th.kit==='soft'){if(s===0)mkick(t,.12);if(s%4===2)mnoise(t,.03,.025,8000,'highpass');return}
-  if(s===0||s===8||(th.kit==='drive'&&s===10))mkick(t,.22);
-  if(s===4||s===12)mnoise(t,.12,.09,1800,'bandpass');
-  if(s%2===1)mnoise(t,.025,th.kit==='tick'?.035:.025,9000,'highpass');
+  // pad cerah (oktaf atas, sangat lembut)
+  if(s===0)ch.forEach(n=>mtone(mf(n+12),t,sp*14,'sine',.012,.15));
+  // bass memantul: akar dan oktaf bergantian tiap 1/8
+  if(s%2===0)mtone(mf(th.bass[bar]+(s%4===2?12:0)),t,sp*1.6,'triangle',.1);
+  // arpeggio berkilau 1/16 naik
+  {const up=[0,1,2,3,2,1],n=ch[up[s%6]%3]+(up[s%6]===3?24:12);mtone(mf(n),t,sp*.9,'triangle',.014)}
+  // melodi utama (square + sine supaya renyah tapi manis)
+  const n=th.lead[step%64];if(n){mtone(mf(n),t,sp*1.7,'square',th.lv);mtone(mf(n+12),t,sp*1.2,'sine',th.lv*.6)}
+  // drum: kick, tepuk tangan, shaker
+  if(s===0||s===8||s===10)mkick(t,s===10?.12:.2);
+  if(s===4||s===12){mnoise(t,.09,.08,1600,'bandpass');mnoise(t+.012,.07,.06,2200,'bandpass')}
+  if(s%2===1)mnoise(t,.03,.022,9000,'highpass');
+  if(s===14&&bar===3)[0,1,2].forEach(i=>mtone(mf(ch[i]+24),t+i*sp*.5,sp,'triangle',.02));
 }
 function musSchedule(){if(!AC||!musTheme)return;const th=MUSIC[musTheme],sp=60/th.bpm/4;
   while(musNext<AC.currentTime+.25){musPlayStep(th,musStep,musNext,sp);musNext+=sp;musStep++}}
