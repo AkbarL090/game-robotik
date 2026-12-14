@@ -1,11 +1,21 @@
 # PROJECT_STATE — IQ Robotik Park (game edukasi robotik)
 
-Terakhir diperbarui: 14 Des 2026 · Versi: v0.4 (lobby baru + musik + partikel + Studio Logika)
+Terakhir diperbarui: 14 Des 2026 · Versi: v0.5 (RPG offline: XP, level, gelar, garasi avatar)
 
 ## Lokasi
 - Game baru (artifact, privat): https://claude.ai/artifact/XBdQcmR8yAxAd7qMLiWbWr (slug f46e08c2-e3eb-4e42-a3cd-303ae5ab5d83)
 - Source code terbaru: dokumen Project `iqpark/index.html` (satu file HTML, tanpa library eksternal selain Google Fonts)
 - Game lama (referensi, publik, tidak diubah): https://claude.ai/artifact/8H7j21WuJnM5nhjq5PA71w ("Jalur Garis robot")
+
+## Perubahan v0.5 (14 Des 2026)
+- **Musik v0.4.1**: semua tema kunci mayor (I–V–vi–IV), tempo 112–136, bass memantul, tepuk tangan, melodi di tiap tempat (lebih pelan di Lab & Logika).
+- **RPG offline** (tahap A dari dokumen IDE_LEADERBOARD_MULTIPLAYER_RPG.md):
+  - XP: lulus tantangan pertama kali +40, +20 per bintang baru. Level: XP kumulatif 60·(L−1)·L (LV2=120, LV3=360, LV4=720, LV5=1200). Pemain lama dimigrasi otomatis dari bintang yang sudah ada.
+  - Gelar mengikuti fase kurikulum: Perakit Pemula (1–2), Teknisi Dasar (3–4), Insinyur Muda (5–6), Ahli Robot (7–8), Profesor Robot (9+).
+  - **Kartu pemain** di plaza (potret avatar, nama, LV, gelar, bar XP); ketuk untuk membuka **Garasi Avatar**.
+  - **Garasi**: nama robot (maks 12 huruf/angka), 4 slot: Badan (6 warna), Kepala (Kotak/Bulat/Layar Lebar/Helm Balap), Antena (Bola LED/Baling-baling/Petir/Sensor Ganda), Penggerak (Rantai/Roda/Melayang). Terbuka dari LV, dari menamatkan game (Lab→Putih Lab & Petir, Logika→Sensor Ganda, Bengkel Garis→Helm Balap), atau 30 bintang (Melayang). Garasi terbuka otomatis setelah MULAI untuk pemain baru.
+  - Saat lulus: tulisan "+XP" melayang; saat naik level / dapat suku cadang: layar "NAIK LEVEL n!" dengan suku cadang baru, partikel, dan tombol "Pakai di garasi".
+  - Nama robot tampil di atas avatar di plaza.
 
 ## Perubahan v0.4 (14 Des 2026)
 - **Layar pembuka**: judul huruf-per-huruf jatuh, maskot muncul, tombol MULAI (sekaligus membuka izin audio browser). Setelah MULAI, kamera menyapu dari tampilan seluruh plaza ke avatar.
