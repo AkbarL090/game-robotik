@@ -260,7 +260,37 @@ input[type=range]{width:100%;accent-color:var(--orange);height:32px;margin:0}
 #xpt.show{animation:xpt 1.8s cubic-bezier(.2,1.4,.4,1) forwards}
 @keyframes xpt{0%{transform:translate(-50%,-30px) scale(.6);opacity:0}15%{transform:translate(-50%,0) scale(1.1);opacity:1}25%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-20px);opacity:0}}
 @media(max-width:620px){.gwrap{grid-template-columns:1fr}.gstage{align-items:center}#gAva{width:180px;height:180px}.pcard{min-width:0;grid-template-columns:44px 1fr;top:calc(max(12px,env(safe-area-inset-top)) + 58px)}.pcard canvas{width:44px;height:44px}}
+/* AI */
+#ai{display:flex;flex-direction:column;background:#1f2a44;background-image:radial-gradient(#ffffff10 1.5px,transparent 1.6px);background-size:26px 26px}
+#aiBoard{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chip{min-height:40px;padding:6px 12px;font:800 14px Nunito;background:#fffbe8}
+.chip.on{background:var(--tape);outline:3px solid var(--orange)}
+.aipool{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
+.aip{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;font:800 12px/1.1 Nunito;background:#fffbe8;min-height:84px}
+.aip svg{width:40px;height:40px}.aip.used{background:#d6f0dc}
+.aiscore{display:flex;justify-content:space-between;align-items:baseline;font:400 14px Bungee}.aiscore b{font-size:28px}
+.aitests{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.aitests i{display:grid;place-items:center;aspect-ratio:1;background:#fffbe8;border:3px solid var(--ink)}
+.aitests i svg{width:80%;height:80%}
+.aitests i.ok{background:#bfe8c9;border-color:#23804a}.aitests i.no{background:#f7c3bf;border-color:#c92a26;animation:shake .2s 2}
+/* leaderboard */
+.lbbtn{display:flex;gap:6px;align-items:center;font:400 13px Bungee;background:var(--tape);padding:6px 10px}
+.lbbtn svg{width:22px;height:22px}
+#lb .mbox{width:min(560px,100%)}
+.lbhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.lbhead b{font:400 20px Bungee;background:var(--ink);color:var(--tape);padding:4px 8px 2px}.lbhead span{font:800 14px Nunito}.lbhead button{margin-left:auto;min-height:36px;font-size:13px;padding:4px 10px}
+.lbl2{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.lbl2 li{display:grid;grid-template-columns:34px 40px 1fr auto auto;gap:8px;align-items:center;background:#fffbe8;border:3px solid var(--ink);padding:5px 8px;font:800 14px Nunito}
+.lbl2 li:not(:has(canvas)){grid-template-columns:34px 1fr auto auto}
+.lbl2 li.me{background:var(--tape);outline:3px solid var(--orange)}
+.lbl2 canvas{background:#cfe0ff;border:2px solid var(--ink)}
+.lbl2 .nm{font:400 14px/1.1 Bungee;display:flex;flex-direction:column}.lbl2 .nm small{font:800 12px Nunito;color:#5b4a31}
+.lbl2 .st{color:#c92a26}.lbl2 .xp{font:400 13px Bungee;text-align:right}
+.md{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:3px solid var(--ink);font:400 14px Bungee}.md.n{background:#fff;border-width:2px}
+.join input{font:400 20px Bungee;min-height:48px;padding:6px 10px;border:3px solid var(--ink);flex:1;min-width:0;letter-spacing:1px}
+.mini{font:800 12px/1.3 Nunito;color:#5b4a31;background:none;border:none;box-shadow:none;padding:0;min-height:0;text-decoration:underline}
+p.mini{text-decoration:none}
 @media (max-width:900px),(max-aspect-ratio:1/1){
+  #ai{overflow:auto;display:block}
   #logic{overflow:auto;display:block}
   #lab{overflow:auto;display:block}
   #lf{overflow:auto;display:block}
@@ -278,6 +308,7 @@ input[type=range]{width:100%;accent-color:var(--orange);height:32px;margin:0}
   <canvas id="hubc" aria-label="Plaza IQ Robotik. Ketuk lantai untuk berjalan, dekati pintu bangunan untuk masuk."></canvas>
   <div class="hubtitle">IQ ROBOTIK<span>PARK</span></div>
   <div class="hubtop">
+    <button class="lbbtn" id="lbBtn" aria-label="Papan peringkat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="#ff5a1f" stroke="#1b1a17" stroke-width="2"/><path d="M7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4" fill="none" stroke="#1b1a17" stroke-width="2"/><path d="M12 13v4M8 21h8l-1-4H9z" fill="#1b1a17" stroke="#1b1a17" stroke-width="2"/></svg><span>PERINGKAT</span></button>
     <div class="medal" id="medal" aria-label="Bintang terkumpul"></div>
     <button class="snd" data-mus aria-label="Musik"></button>
     <button class="snd" data-snd aria-label="Suara"></button>
@@ -406,6 +437,24 @@ input[type=range]{width:100%;accent-color:var(--orange);height:32px;margin:0}
     </aside>
   </main>
 </div>
+<!-- ===================== ROBOT CERDAS ===================== -->
+<div id="ai" class="screen" hidden>
+  <header class="lfbar">
+    <button class="back" id="aiHub" aria-label="Kembali ke plaza">‹ PLAZA</button>
+    <nav class="lvls" id="aiLvls" aria-label="Pilih level"></nav>
+    <button class="snd" data-mus aria-label="Musik"></button>
+    <button class="snd" data-snd aria-label="Suara"></button>
+  </header>
+  <main class="lfmain">
+    <section class="stagewrap"><div class="mat" style="background:#1f2a44"><svg id="aiBoard" viewBox="0 0 900 560" aria-label="Robot pemilah sampah dan peta otak"></svg></div></section>
+    <aside class="board">
+      <div class="mentor"><svg id="mascot4" viewBox="0 0 120 136" aria-hidden="true"></svg><div class="bub" id="bub4" role="status"></div></div>
+      <ul class="goals" id="aiGoal"></ul>
+      <div class="pane" id="aiCtl"></div>
+      <div class="res" id="aiRes" hidden role="status"></div>
+    </aside>
+  </main>
+</div>
 <div id="intro" hidden><div class="rays"></div><div class="in">
   <div class="t1" id="t1"></div><div class="t2" id="t2"></div>
   <svg class="msc" id="introMsc" viewBox="0 0 120 136" aria-hidden="true"></svg>
@@ -417,6 +466,9 @@ input[type=range]{width:100%;accent-color:var(--orange);height:32px;margin:0}
   <div style="display:flex;flex-direction:column;gap:10px"><nav class="gtabs" id="gTabs"></nav><div class="ggrid" id="gGrid"></div></div></div>
   <button class="go" id="gSave">SIMPAN ROBOTKU</button></div></div>
 <div class="modal" id="lvup" hidden role="dialog" aria-label="Naik level"><div class="mbox"><div id="luHead"></div><p id="luTitle"></p><div id="luParts"></div><div class="row" style="justify-content:center"><button class="go" id="luGarage">PAKAI DI GARASI</button><button id="luOk">LANJUT</button></div></div></div>
+<div class="modal" id="lb" hidden role="dialog" aria-label="Papan peringkat"><div class="mbox">
+  <h2><span>PAPAN JUARA</span><button id="lbClose" aria-label="Tutup">✕</button></h2>
+  <nav class="gtabs" id="lbTabs"></nav><div id="lbBody"></div></div></div>
 <div id="xpt" aria-live="polite"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="wm" aria-hidden="true"><b>IQ</b>IQROBOTIC</div>
@@ -487,6 +539,8 @@ const MUSIC={
     lead:[79,0,83,0,86,0,83,0,79,0,0,0,81,83,0,0, 78,0,81,0,86,0,81,0,78,0,0,0,79,81,0,0, 76,0,79,0,83,0,79,0,76,0,79,0,81,0,83,0, 76,0,79,0,84,0,83,0,81,0,79,0,76,0,74,0]},
   lab:{bpm:112,prog:[[65,69,72],[60,64,67],[62,65,69],[58,62,65]],bass:[41,36,38,34],lv:.016,
     lead:[81,0,0,0,84,0,81,0,79,0,0,0,77,0,0,0, 79,0,0,0,84,0,79,0,76,0,0,0,72,0,0,0, 77,0,0,0,81,0,77,0,74,0,0,0,76,0,77,0, 74,0,0,0,77,0,74,0,70,0,72,0,74,0,77,0]},
+  ai:{bpm:118,prog:[[64,68,71],[61,64,68],[57,61,64],[59,63,66]],bass:[40,37,33,35],lv:.016,
+    lead:[83,0,0,80,0,0,76,0,78,0,80,0,0,0,0,0, 80,0,0,76,0,0,73,0,75,0,76,0,0,0,0,0, 76,0,78,0,80,0,81,0,80,0,78,0,76,0,0,0, 78,0,80,0,83,0,0,0,80,0,78,0,75,0,71,0]},
   logic:{bpm:122,prog:[[62,66,69],[57,61,64],[59,62,66],[55,59,62]],bass:[38,33,35,31],lv:.016,
     lead:[78,0,81,0,86,0,0,0,81,0,78,0,0,0,0,0, 76,0,81,0,85,0,0,0,81,0,76,0,0,0,0,0, 74,0,78,0,83,0,0,0,78,0,81,0,83,0,0,0, 74,0,79,0,83,0,81,0,79,0,78,0,76,0,74,0]}
 };
@@ -552,17 +606,17 @@ function canC(cv,x,y,w,h){const r=cv.getBoundingClientRect();return[r.left+x/w*r
 function winBurst(box){setTimeout(()=>{const st=box.querySelector('.stamp');if(!st)return;const[x,y]=elC(st);burst(x,y,{n:22,shape:'star',size:9,sp:300,col:['#ffd23f','#ff5a1f','#fff'],life:1.1,g:380});ring(x,y,'#c92a26',70)},380)}
 
 const STAR='<svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L1.4 7.8l6-.7z" fill="#ff5a1f" stroke="#1b1a17" stroke-width="1.6" stroke-linejoin="round"/></svg>';
-const totalStars=()=>Object.values(S.stars).reduce((a,b)=>a+b,0)+Object.values((S.lab&&S.lab.stars)||{}).reduce((a,b)=>a+b,0)+Object.values((S.lg&&S.lg.stars)||{}).reduce((a,b)=>a+b,0);
-const MAXSTARS=42;
+const totalStars=()=>Object.values(S.stars).reduce((a,b)=>a+b,0)+Object.values((S.lab&&S.lab.stars)||{}).reduce((a,b)=>a+b,0)+Object.values((S.lg&&S.lg.stars)||{}).reduce((a,b)=>a+b,0)+Object.values((S.ai&&S.ai.stars)||{}).reduce((a,b)=>a+b,0);
+const MAXSTARS=57;
 
 /* ================= SCREEN SWITCH (rolling shutter) ================= */
 let screen='hub';
 function goScreen(to){
   const sh=$('shutter');SFX.shutter();sh.classList.add('down');
   setTimeout(()=>{
-    ['hub','lf','lab','logic'].forEach(k=>$(k).hidden=to!==k);if(to!=='hub'&&intro.on){$('intro').hidden=true;intro.on=false;cam.z=1}screen=to;stopRun();humStop();if(typeof stopLg==='function')stopLg();
+    ['hub','lf','lab','logic','ai'].forEach(k=>$(k).hidden=to!==k);if(to!=='hub'&&intro.on){$('intro').hidden=true;intro.on=false;cam.z=1}screen=to;stopRun();humStop();if(typeof stopLg==='function')stopLg();
     const sc=$(to);sc.classList.remove('enter');void sc.offsetWidth;if(to!=='hub')sc.classList.add('enter');music(to==='hub'?'plaza':to);
-    if(to==='lf')lfEnter();else if(to==='lab')labEnter();else if(to==='logic')lgEnter();else{hubResize();hubUI();hubReturn()}
+    if(to==='lf')lfEnter();else if(to==='lab')labEnter();else if(to==='logic')lgEnter();else if(to==='ai')aiEnter();else{hubResize();hubUI();hubReturn()}
     setTimeout(()=>sh.classList.remove('down'),120);
   },430);
 }
@@ -578,7 +632,7 @@ const BLD=[
   {id:'lf',name:'BENGKEL GARIS',sub:'Level 5 · Robot pengikut garis',lv:5,x:200,y:170,w:330,h:170,col:'#ff5a1f',open:true},
   {id:'logic',name:'STUDIO LOGIKA',sub:'Level 4 · Logika & sensor',lv:4,x:970,y:170,w:330,h:170,col:'#23804a',open:true},
   {id:'lab',name:'LAB LISTRIK',sub:'Level 2 · Elektronika dasar',lv:2,x:200,y:650,w:300,h:160,col:'#2f6fb0',open:true},
-  {id:'ai',name:'ROBOT CERDAS',sub:'Level 7 · AI dasar',lv:7,x:1000,y:650,w:300,h:160,col:'#b8860b',open:false}
+  {id:'ai',name:'ROBOT CERDAS',sub:'Level 7 · AI dasar',lv:7,x:1000,y:650,w:300,h:160,col:'#b8860b',open:true}
 ];
 BLD.forEach(b=>{b.dx=b.x+b.w/2;b.dy=b.y+b.h+30});
 const STATUE={x:750,y:470,r:62};
@@ -710,7 +764,7 @@ if(S.seenHint)$('hint').classList.add('gone');
 $('penter').onclick=()=>{if(near&&near.open)enterBld(near)};
 function enterBld(b){if(b.open&&!av.enter){av.auto=null;av.tx=null;av.enter={b,t:0,fired:false};SFX.ok();$('prompt').hidden=true}}
 function hubUI(){
-  pcardUI();
+  pcardUI();netSync();
   const q=questTarget();$('quest').innerHTML=q?`<b>MISI BERIKUTNYA</b><span>${q.t}</span>`:'<b>SEMUA SELESAI</b><span>Kamu juara IQ Robotik Park!</span>';
   $('medal').innerHTML=STAR+'<span>'+totalStars()+'/'+MAXSTARS+'</span>';
 }
@@ -763,6 +817,7 @@ function questTarget(){
   if(labDone<5)return{id:'lab',t:`Lab Listrik: tantangan ${labDone+1} dari 5`};
   if(lgDone<5)return{id:'logic',t:`Studio Logika: level ${lgDone+1} dari 5`};
   if(lfDone<4)return{id:'lf',t:`Bengkel Garis: lintasan ${lfDone+1} dari 4`};
+  const aiDoneN=Object.keys(aiS().stars).length;if(aiDoneN<5)return{id:'ai',t:`Robot Cerdas: level ${aiDoneN+1} dari 5`};
   return null}
 function hubReturn(){near=null;const b=BLD.find(x=>x.id===screenPrev);if(b){av.x=b.dx;av.y=b.dy+24;av.lx=0;av.ly=1;cam.z=1.5;av.enter=null;av.exit=.5;
   for(let i=0;i<14;i++)WP.push({x:b.dx+(Math.random()-.5)*40,y:b.dy,vx:(Math.random()-.5)*80,vy:Math.random()*40,life:0,max:.7,r:0,k:'dust'})}}
@@ -1730,17 +1785,17 @@ function lvOf(xp){let L=1;while(xp>=XP_AT(L+1))L++;return L}
 const TITLES=['','Perakit Pemula','Perakit Pemula','Teknisi Dasar','Teknisi Dasar','Insinyur Muda','Insinyur Muda','Ahli Robot','Ahli Robot','Profesor Robot'];
 const titleOf=L=>TITLES[Math.min(L,9)];
 const PARTS2={
-  body:[{id:'#ff5a1f',n:'Oranye IQ'},{id:'#2b59c3',n:'Biru Maskot',req:{lv:2}},{id:'#23804a',n:'Hijau PCB',req:{lv:3}},{id:'#ffc21a',n:'Kuning Pita',req:{lv:4}},{id:'#e8e4da',n:'Putih Lab',req:{game:'lab'}},{id:'#3b4a5a',n:'Baja',req:{lv:5}}],
+  body:[{id:'#ff5a1f',n:'Oranye IQ'},{id:'#2b59c3',n:'Biru Maskot',req:{lv:2}},{id:'#23804a',n:'Hijau PCB',req:{lv:3}},{id:'#ffc21a',n:'Kuning Pita',req:{lv:4}},{id:'#e8e4da',n:'Putih Lab',req:{game:'lab'}},{id:'#3b4a5a',n:'Baja',req:{lv:5}},{id:'#00a6d6',n:'Biru Neon AI',req:{game:'ai'}}],
   head:[{id:'kotak',n:'Kotak'},{id:'bulat',n:'Bulat',req:{lv:2}},{id:'tv',n:'Layar Lebar',req:{lv:4}},{id:'helm',n:'Helm Balap',req:{game:'lf'}}],
   ant:[{id:'bola',n:'Bola LED'},{id:'baling',n:'Baling-baling',req:{lv:3}},{id:'petir',n:'Petir',req:{game:'lab'}},{id:'ganda',n:'Sensor Ganda',req:{game:'logic'}}],
   move:[{id:'rantai',n:'Rantai'},{id:'roda',n:'Roda',req:{lv:3}},{id:'hover',n:'Melayang',req:{stars:30}}]
 };
 const SLOT_N={body:'Badan',head:'Kepala',ant:'Antena',move:'Penggerak'};
-const GAME_N={lab:'Lab Listrik',logic:'Studio Logika',lf:'Bengkel Garis'};
-function gameDone(g){if(g==='lf')return Object.keys(S.stars).length>=4;if(g==='lab')return Object.keys(labS().stars).length>=5;if(g==='logic')return Object.keys(lgS().stars).length>=5;return false}
+const GAME_N={lab:'Lab Listrik',logic:'Studio Logika',lf:'Bengkel Garis',ai:'Robot Cerdas'};
+function gameDone(g){if(g==='lf')return Object.keys(S.stars).length>=4;if(g==='lab')return Object.keys(labS().stars).length>=5;if(g==='logic')return Object.keys(lgS().stars).length>=5;if(g==='ai')return Object.keys(aiS().stars).length>=5;return false}
 function rpg(){
   if(!S.rpg){// migrasi dari versi lama: XP dari bintang yang sudah ada
-    let xp=0;[S.stars,(S.lab||{}).stars||{},(S.lg||{}).stars||{}].forEach(o=>Object.values(o).forEach(n=>xp+=40+20*n));
+    let xp=0;[S.stars,(S.lab||{}).stars||{},(S.lg||{}).stars||{},(S.ai||{}).stars||{}].forEach(o=>Object.values(o).forEach(n=>xp+=40+20*n));
     S.rpg={xp,name:'',ava:{body:'#ff5a1f',head:'kotak',ant:'bola',move:'rantai'},named:false};save()}
   return S.rpg}
 function partOpen(p){const r=p.req;if(!r)return true;if(r.lv)return lvOf(rpg().xp)>=r.lv;if(r.game)return gameDone(r.game);if(r.stars)return totalStars()>=r.stars;return false}
@@ -1810,7 +1865,7 @@ function renderGarage(){
 $('gTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gTab=b.dataset.k;SFX.click();renderGarage()});
 $('gGrid').addEventListener('click',e=>{const b=e.target.closest('.gp');if(!b||b.disabled)return;gDraft[gTab]=b.dataset.id;SFX.snap();renderGarage();const[x,y]=elC(gcv);burst(x,y,{n:10,col:['#ffd23f','#fff',gDraft.body],sp:160,size:4})});
 $('gName').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9 -]/g,'').slice(0,12)});
-$('gSave').onclick=()=>{const R=rpg(),nm=$('gName').value.trim();R.name=nm||R.name||'KAMU';R.ava=gDraft;R.named=true;save();pcardUI();SFX.boot();
+$('gSave').onclick=()=>{const R=rpg(),nm=$('gName').value.trim();R.name=nm||R.name||'KAMU';R.ava=gDraft;R.named=true;save();pcardUI();netSync();SFX.boot();
   const[x,y]=elC(gcv);burst(x,y,{n:22,shape:'star',size:7,sp:260});$('garage').classList.add('out');setTimeout(()=>{$('garage').hidden=true},300)};
 $('gClose').onclick=()=>{$('garage').classList.add('out');setTimeout(()=>{$('garage').hidden=true},300);SFX.click()};
 $('pcard').onclick=()=>{ac();openGarage(false)};
@@ -1823,7 +1878,7 @@ function grantXP(prev,n){
   const t=$('xpt');t.textContent=`+${gain} XP`;t.classList.remove('show');void t.offsetWidth;t.classList.add('show');setTimeout(SFX.tick,200);
   const after=openSet(),fresh=[...after].filter(k=>!before.has(k));
   if(L1>L0||fresh.length)setTimeout(()=>levelUp(L1>L0?L1:0,fresh),1500);
-  pcardUI();
+  pcardUI();netSync();
 }
 function levelUp(L,fresh){
   const parts=fresh.map(k=>{const[s,id]=k.split(':'),p=PARTS2[s].find(x=>x.id===id),c=JSON.parse(JSON.stringify(rpg().ava));c[s]=id;return{p,s,c}});
@@ -1836,12 +1891,255 @@ function levelUp(L,fresh){
 $('luOk').onclick=()=>{$('lvup').classList.add('out');setTimeout(()=>{$('lvup').hidden=true},300);SFX.click()};
 $('luGarage').onclick=()=>{$('lvup').hidden=true;openGarage(false)};
 
+/* =====================================================================
+   ROBOT CERDAS — AI Dasar (kurikulum Level 7)
+   Robot pemilah sampah belajar dari contoh (k-tetangga terdekat, k=3).
+   Peta otak menampilkan contoh sebagai titik; robot menebak dari 3 contoh paling mirip.
+   ===================================================================== */
+const FEAT=['warna','kilap','berat','magnet','bentuk'];
+const FEAT_N={warna:'Warna',kilap:'Kilap',berat:'Berat',magnet:'Magnet',bentuk:'Bentuk'};
+const ITYPE={
+  daun:{c:'organik',n:'Daun',f:[.25,.15,.08,0,.7]},apel:{c:'organik',n:'Sisa apel',f:[.35,.3,.55,0,.3]},pisang:{c:'organik',n:'Kulit pisang',f:[.6,.25,.35,0,.8]},
+  botol:{c:'plastik',n:'Botol',f:[.7,.6,.25,0,.6]},gelas:{c:'plastik',n:'Gelas plastik',f:[.8,.5,.12,0,.4]},kantong:{c:'plastik',n:'Kantong',f:[.5,.45,.05,0,.5]},
+  kaleng:{c:'logam',n:'Kaleng',f:[.55,.85,.3,0,.6]},paku:{c:'logam',n:'Paku',f:[.4,.75,.45,1,.9]},tutup:{c:'logam',n:'Tutup botol',f:[.6,.9,.2,1,.2]}
+};
+const CLS={organik:{n:'Organik',col:'#23804a'},plastik:{n:'Plastik',col:'#2b59c3'},logam:{n:'Logam',col:'#6b7480'}};
+function mkItem(t,R){return{t,c:ITYPE[t].c,f:ITYPE[t].f.map((v,i)=>i===3?v:Math.min(1,Math.max(0,v+(R()-.5)*.14))),lab:null}}
+const AILV=[
+  {id:1,name:'Ajari Robot',cls:['organik','plastik'],feat:['kilap','berat'],need:.8,
+   say:'Robot ini belum tahu apa-apa. Tunjukkan contoh: setiap barang yang lewat, pilih tempat sampahnya. Robot belajar dari contohmu.',
+   train:['daun','botol','apel','gelas','kantong','pisang'],test:['daun','apel','pisang','botol','gelas','kantong','apel','botol','daun','gelas']},
+  {id:2,name:'Contoh Keliru',cls:['organik','plastik'],feat:['kilap','berat'],need:.9,given:1,wrong:[0,2,4],
+   say:'Temanmu sudah memberi 10 contoh, tapi beberapa labelnya salah. Lihat peta otak: titik yang warnanya nyasar ke kelompok lain. Ketuk untuk memperbaiki.',
+   train:['daun','botol','apel','gelas','pisang','kantong','daun','botol','apel','gelas'],test:['daun','apel','pisang','botol','gelas','kantong','pisang','kantong','apel','gelas']},
+  {id:3,name:'Contoh Beragam',cls:['organik','plastik'],feat:['kilap','berat'],need:1,pick:4,
+   say:'Robot baru kenal daun dan botol. Pilih 4 barang lagi untuk diajarkan. Ujiannya berisi barang yang beragam, jadi ajari dia barang yang belum pernah ia lihat.',
+   base:['daun','botol','daun','botol'],pool:['daun','botol','apel','kantong','daun','botol','pisang','gelas'],test:['apel','botol','pisang','gelas','apel','kantong','daun','botol','apel','gelas']},
+  {id:4,name:'Pilih Sensor',cls:['plastik','logam'],feat:null,need:.95,given:1,choose:1,
+   say:'Robot punya 5 sensor, tapi otaknya hanya muat 2. Pilih 2 sensor yang paling bisa membedakan plastik dan logam. Lihat apakah titiknya terpisah.',
+   train:['botol','kaleng','gelas','paku','kantong','tutup','botol','kaleng'],test:['botol','kaleng','gelas','paku','kantong','tutup','kaleng','botol','tutup','gelas','kaleng','kantong']},
+  {id:5,name:'Tiga Tempat Sampah',cls:['organik','plastik','logam'],feat:null,need:.85,choose:1,
+   say:'Tugas besar! Tiga tempat sampah. Ajari robot dengan 9 contoh, lalu pilih 2 sensor terbaik. Kamu sekarang seorang pelatih AI.',
+   train:['daun','botol','kaleng','apel','gelas','paku','pisang','kantong','tutup'],test:['daun','botol','kaleng','apel','gelas','paku','pisang','kantong','tutup','kaleng','apel','botol']}
+];
+let aiResults=[],AL=AILV[0],aiTrain=[],aiTest=[],aiPool=[],aiStage='train',aiIdx=0,aiFeat=['kilap','berat'],aiRun=null,aiDone=false,aiHL=null,aiArm=0;
+function aiS(){if(!S.ai)S.ai={unlocked:1,stars:{},lv:1};return S.ai}
+function knn(x,k=3){const fi=aiFeat.map(f=>FEAT.indexOf(f)),pts=aiTrain.filter(p=>p.lab);
+  const d=pts.map(p=>({p,d:Math.hypot(...fi.map(i=>p.f[i]-x.f[i]))})).sort((a,b)=>a.d-b.d).slice(0,k);
+  const vote={};d.forEach((o,i)=>vote[o.p.lab]=(vote[o.p.lab]||0)+1+(i===0?.1:0));
+  return{c:Object.keys(vote).sort((a,b)=>vote[b]-vote[a])[0],nb:d}}
+function aiAcc(){let ok=0;aiTest.forEach(t=>{if(knn(t).c===t.c)ok++});return ok/aiTest.length}
+
+/* ---------- gambar barang ---------- */
+function itemSVG(t,s=1){const g={
+  daun:'<path d="M-16 10 C-14 -14 10 -18 18 -14 C16 4 0 14 -16 10Z" fill="#4b8b3b" stroke="#1b1a17" stroke-width="2.5"/><path d="M-12 7 L12 -10" stroke="#2f5d25" stroke-width="2"/>',
+  apel:'<path d="M-10 -12 C-16 -6 -16 8 -10 14 L10 14 C16 8 16 -6 10 -12 C6 -8 -6 -8 -10 -12Z" fill="#f2e6b8" stroke="#1b1a17" stroke-width="2.5"/><path d="M-10 -12 C-4 -16 4 -16 10 -12" fill="#c92a26" stroke="#1b1a17" stroke-width="2.5"/><path d="M-10 14 C-4 18 4 18 10 14" fill="#c92a26" stroke="#1b1a17" stroke-width="2.5"/><path d="M0 -15 v-6" stroke="#6b4a2b" stroke-width="3"/>',
+  pisang:'<path d="M-18 -6 C-10 16 12 16 18 -4 C10 6 -6 6 -18 -6Z" fill="#ffd23f" stroke="#1b1a17" stroke-width="2.5"/><path d="M-18 -6 l-4 -4M18 -4 l3 -5" stroke="#6b4a2b" stroke-width="3"/>',
+  botol:'<rect x="-8" y="-12" width="16" height="28" rx="5" fill="#9fd8ff" stroke="#1b1a17" stroke-width="2.5"/><rect x="-4" y="-20" width="8" height="8" fill="#2b59c3" stroke="#1b1a17" stroke-width="2"/><rect x="-8" y="-2" width="16" height="8" fill="#fff" opacity=".7"/>',
+  gelas:'<path d="M-12 -14 H12 L8 16 H-8Z" fill="#ffe0ef" stroke="#1b1a17" stroke-width="2.5"/><path d="M-11 -6 H11" stroke="#ff5a7a" stroke-width="3"/>',
+  kantong:'<path d="M-14 -6 H14 L12 16 H-12Z" fill="#f3ead6" stroke="#1b1a17" stroke-width="2.5"/><path d="M-8 -6 C-8 -18 -2 -18 -2 -6 M2 -6 C2 -18 8 -18 8 -6" fill="none" stroke="#1b1a17" stroke-width="2.5"/>',
+  kaleng:'<rect x="-10" y="-14" width="20" height="30" rx="3" fill="#c7cdd3" stroke="#1b1a17" stroke-width="2.5"/><rect x="-10" y="-4" width="20" height="10" fill="#c92a26"/><ellipse cx="0" cy="-14" rx="10" ry="3" fill="#e9eef2" stroke="#1b1a17" stroke-width="2"/>',
+  paku:'<rect x="-2.5" y="-12" width="5" height="26" fill="#8f98a3" stroke="#1b1a17" stroke-width="2"/><rect x="-8" y="-16" width="16" height="5" fill="#8f98a3" stroke="#1b1a17" stroke-width="2"/><path d="M-2.5 14 L0 20 L2.5 14" fill="#8f98a3" stroke="#1b1a17" stroke-width="2"/>',
+  tutup:'<circle r="13" fill="#d9b44a" stroke="#1b1a17" stroke-width="2.5"/><circle r="8" fill="none" stroke="#8a6a0b" stroke-width="2" stroke-dasharray="3 3"/>'
+}[t];return`<g transform="scale(${s})">${g}</g>`}
+
+/* ---------- papan ---------- */
+const MAPX=500,MAPY=86,MAPS=360;
+function binX(i,n){return n===2?[150,330][i]:[110,240,370][i]}
+function renderAi(){
+  const n=AL.cls.length;let s=`<rect width="900" height="560" fill="#1f2a44"/>`;
+  // conveyor
+  s+=`<rect x="20" y="250" width="440" height="40" fill="#2b2925" stroke="#000" stroke-width="3"/>`;
+  for(let x=20;x<460;x+=22)s+=`<rect class="belt" x="${x}" y="254" width="10" height="32" fill="#3d3a33"/>`;
+  s+=`<circle cx="30" cy="270" r="16" fill="#5b6670" stroke="#000" stroke-width="3"/><circle cx="450" cy="270" r="16" fill="#5b6670" stroke="#000" stroke-width="3"/>`;
+  // scanner robot
+  s+=`<g transform="translate(240 120)"><rect x="-60" y="-50" width="120" height="70" rx="12" fill="#2b59c3" stroke="#1b1a17" stroke-width="4"/><rect x="-46" y="-38" width="92" height="46" rx="8" fill="#fff"/>
+    <g id="aiEyes" fill="none" stroke="#1d2b5e" stroke-width="5" stroke-linecap="round"><path d="M-26 -14 q8 -10 16 0 M10 -14 q8 -10 16 0"/></g>
+    <rect x="-14" y="20" width="28" height="30" fill="#3b4a5a" stroke="#1b1a17" stroke-width="3"/><path id="aiBeam" d="M-30 50 L30 50 L60 120 L-60 120Z" fill="#9fe8ff" opacity="0"/>
+    <line x1="0" y1="-50" x2="0" y2="-70" stroke="#1b1a17" stroke-width="4"/><circle cx="0" cy="-74" r="7" fill="#ffc21a" stroke="#1b1a17" stroke-width="3"/></g>`;
+  // bins
+  AL.cls.forEach((c,i)=>{const x=binX(i,n),col=CLS[c].col;s+=`<g class="bin2" data-c="${c}" transform="translate(${x} 420)" style="cursor:pointer"><path d="M-55 -40 H55 L46 60 H-46Z" fill="${col}" stroke="#1b1a17" stroke-width="4"/><rect x="-60" y="-52" width="120" height="14" rx="3" fill="${col}" stroke="#1b1a17" stroke-width="4"/>
+    <text y="20" text-anchor="middle" font-family="Bungee,sans-serif" font-size="17" fill="#fff">${CLS[c].n.toUpperCase()}</text><text id="bc_${c}" y="44" text-anchor="middle" font-family="Bungee,sans-serif" font-size="14" fill="#ffffffcc"></text></g>`});
+  s+=`<g id="aiItem"></g><g id="aiFly"></g>`;
+  // feature map
+  s+=`<text x="${MAPX}" y="${MAPY-30}" font-family="Bungee,sans-serif" font-size="16" fill="#9fb0c8">PETA OTAK ROBOT</text><g id="aiMap"></g>`;
+  s+=`<text x="884" y="548" text-anchor="end" font-family="Bungee,sans-serif" font-size="18" fill="#fff" opacity=".35">IQROBOTIC</text>`;
+  $('aiBoard').innerHTML=s;renderMap();renderCur();binCounts();
+}
+function mp(it){const fi=aiFeat.map(f=>FEAT.indexOf(f));return[MAPX+8+it.f[fi[0]]*(MAPS-16),MAPY+MAPS-8-it.f[fi[1]]*(MAPS-16)]}
+function renderMap(extra){
+  let s=`<rect x="${MAPX}" y="${MAPY}" width="${MAPS}" height="${MAPS}" fill="#f7f2e4" stroke="#1b1a17" stroke-width="4"/>`;
+  for(let i=1;i<4;i++)s+=`<path d="M${MAPX+i*MAPS/4} ${MAPY}V${MAPY+MAPS}M${MAPX} ${MAPY+i*MAPS/4}H${MAPX+MAPS}" stroke="#e1d8c2" stroke-width="2"/>`;
+  s+=`<text x="${MAPX+MAPS/2}" y="${MAPY+MAPS+26}" text-anchor="middle" font-family="Bungee,sans-serif" font-size="14" fill="#fff">${FEAT_N[aiFeat[0]]} →</text><text transform="translate(${MAPX-14} ${MAPY+MAPS/2}) rotate(-90)" text-anchor="middle" font-family="Bungee,sans-serif" font-size="14" fill="#fff">${FEAT_N[aiFeat[1]]} →</text>`;
+  if(extra)s+=extra;
+  aiTrain.forEach((p,i)=>{if(!p.lab)return;const[x,y]=mp(p);s+=`<g class="dot" data-i="${i}" transform="translate(${x} ${y})" style="cursor:${AL.given&&!AL.choose?'pointer':'default'}"><circle r="15" fill="${CLS[p.lab].col}" stroke="#1b1a17" stroke-width="2.5"/>${itemSVG(p.t,.45)}</g>`});
+  const m=$('aiMap');if(m)m.innerHTML=s;
+}
+function renderCur(){const g=$('aiItem');if(!g)return;let it=null;
+  if(aiStage==='train'&&!AL.given&&!AL.pick)it=aiTrain[aiIdx];
+  g.innerHTML=it?`<g transform="translate(240 262)" class="pop">${itemSVG(it.t,1.7)}</g>`:''}
+function binCounts(){AL.cls.forEach(c=>{const el=document.getElementById('bc_'+c);if(el)el.textContent=aiTrain.filter(p=>p.lab===c).length+' contoh'})}
+function aiEyes(m){const e=$('aiEyes');if(!e)return;e.innerHTML={idle:'<path d="M-26 -14 q8 -10 16 0 M10 -14 q8 -10 16 0"/>',think:'<circle cx="-18" cy="-16" r="4" fill="#1d2b5e"/><circle cx="18" cy="-18" r="4" fill="#1d2b5e"/>',happy:'<path d="M-28 -12 q10 -16 20 0 M8 -12 q10 -16 20 0"/>',sad:'<path d="M-26 -20 l14 6 M26 -20 l-14 6"/>'}[m]}
+
+/* ---------- panel ---------- */
+function aiSay(t,m='idle'){const b=$('bub4');if(b.textContent===t)return;b.textContent=t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');$('mascot4').innerHTML=mascotSVG(m==='sad'?'worry':m)}
+function renderAiPanel(){
+  const p=$('aiCtl');let h='';
+  if(aiStage==='train'&&!AL.given&&!AL.pick&&!aiTrain[aiIdx])h='<p class="lbl">Robot sedang belajar dari contohmu…</p>';
+  else if(aiStage==='train'&&!AL.given&&!AL.pick){const it=aiTrain[aiIdx];
+    h=`<p class="lbl">Contoh ${aiIdx+1} dari ${aiTrain.length}: <b style="font-family:Nunito">${ITYPE[it.t].n}</b>. Masuk tempat sampah mana?</p><div class="row">${AL.cls.map(c=>`<button class="go" data-lab="${c}" style="background:${CLS[c].col};color:#fff">${CLS[c].n.toUpperCase()}</button>`).join('')}</div>`}
+  else if(aiStage==='train'&&AL.pick){const left=AL.pick-aiTrain.filter(p=>p.picked).length;
+    h=`<p class="lbl">Pilih ${AL.pick} barang untuk diajarkan (sisa ${left}):</p><div class="aipool">${aiPool.map((it,i)=>`<button class="aip${it.used?' used':''}" data-pi="${i}" ${it.used||!left?'disabled':''}><svg viewBox="-24 -24 48 48">${itemSVG(it.t)}</svg><span>${ITYPE[it.t].n}</span></button>`).join('')}</div>`+(left?'':`<button class="go" data-next="1">LANJUT ▸</button>`)}
+  else if(aiStage==='train'&&AL.given){h=`<p class="lbl">Ketuk titik di peta otak untuk mengganti labelnya.</p><button class="go" data-next="1">${AL.choose?'LANJUT KE SENSOR ▸':'UJI ROBOT ▶'}</button>`}
+  if(aiStage==='feat'){h=`<p class="lbl">Pilih tepat 2 sensor:</p><div class="row">${FEAT.map(f=>`<button class="chip${aiFeat.includes(f)?' on':''}" data-f="${f}">${FEAT_N[f]}</button>`).join('')}</div><button class="go" data-next="1" ${aiFeat.length===2?'':'disabled'}>UJI ROBOT ▶</button>`}
+  if(aiStage==='test')h=`<div class="aiscore"><span>Ujian</span><b id="aiScore">${aiResults.filter(x=>x).length}/${aiTest.length}</b></div><div class="aitests" id="aiTests">${aiTest.map((t,i)=>`<i id="at${i}" class="${aiResults[i]===true?'ok':aiResults[i]===false?'no':''}"><svg viewBox="-24 -24 48 48">${itemSVG(t.t)}</svg></i>`).join('')}</div>`;
+  p.innerHTML=h;
+  $('aiGoal').innerHTML=`<li class="${aiDone?'ok':''}"><i></i>Robot menebak benar minimal ${Math.round(AL.need*100)}% di ujian</li>`;
+}
+$('aiCtl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||aiRun)return;ac();
+  if(b.dataset.lab){const it=aiTrain[aiIdx];it.lab=b.dataset.lab;SFX.snap();flyToBin(it,b.dataset.lab);aiIdx++;renderMap();binCounts();
+    if(aiIdx>=aiTrain.length){aiSay('Robot sudah belajar dari semua contohmu. Lihat peta otaknya: barang yang mirip berkumpul berdekatan.','happy');setTimeout(()=>{aiStage=AL.choose?'feat':'ready';if(aiStage==='ready')startAiTest();else renderAiPanel()},700)}
+    else renderCur();renderAiPanel();return}
+  if(b.dataset.pi!=null){const it=aiPool[+b.dataset.pi];it.used=true;const c=mkItem(it.t,Math.random);c.lab=c.c;c.picked=true;aiTrain.push(c);SFX.snap();flyToBin(c,c.lab);renderMap();binCounts();renderAiPanel();return}
+  if(b.dataset.f){const f=b.dataset.f;if(aiFeat.includes(f))aiFeat=aiFeat.filter(x=>x!==f);else{if(aiFeat.length>=2)aiFeat.shift();aiFeat.push(f)}SFX.tick();
+    if(aiFeat.length===2){renderMap();sepHint()}renderAiPanel();return}
+  if(b.dataset.next){if(aiStage==='train'&&AL.choose){aiStage='feat';aiFeat=[];renderAiPanel();aiSay('Pilih 2 sensor. Setiap kali kamu memilih, peta otak berubah. Sensor yang bagus membuat warna-warna titik terpisah jelas.','think');return}startAiTest()}
+});
+function sepHint(){// seberapa terpisah kelompok di peta: pakai ketepatan silang (leave-one-out)
+  const pts=aiTrain.filter(p=>p.lab);let ok=0;pts.forEach(p=>{const keep=aiTrain;aiTrain=pts.filter(q=>q!==p);if(knn(p).c===p.lab)ok++;aiTrain=keep});const r=ok/pts.length;
+  aiSay(r>.95?`${FEAT_N[aiFeat[0]]} + ${FEAT_N[aiFeat[1]]}: titik-titiknya terpisah rapi. Pilihan bagus!`:r>.75?`${FEAT_N[aiFeat[0]]} + ${FEAT_N[aiFeat[1]]}: sebagian titik masih bercampur. Mungkin ada sensor yang lebih baik.`:`${FEAT_N[aiFeat[0]]} + ${FEAT_N[aiFeat[1]]}: titik-titiknya campur aduk. Robot akan sering salah tebak.`,r>.95?'happy':'think')}
+$('aiBoard').addEventListener('click',e=>{const d=e.target.closest('.dot');if(!d||!AL.given||aiStage!=='train'||aiRun)return;const p=aiTrain[+d.dataset.i],i=AL.cls.indexOf(p.lab);p.lab=AL.cls[(i+1)%AL.cls.length];SFX.snap();
+  const[x,y]=svgC($('aiBoard'),...mp(p));burst(x,y,{n:8,col:[CLS[p.lab].col,'#fff'],sp:140,size:4});renderMap()});
+$('aiBoard').addEventListener('click',e=>{const b=e.target.closest('.bin2');if(!b||aiStage!=='train'||AL.given||AL.pick)return;const btn=$('aiCtl').querySelector(`[data-lab="${b.dataset.c}"]`);if(btn)btn.click()});
+function flyToBin(it,c){const g=$('aiFly');if(!g)return;const i=AL.cls.indexOf(c),tx=binX(i,AL.cls.length);const el=document.createElementNS('http://www.w3.org/2000/svg','g');el.innerHTML=itemSVG(it.t,1.5);g.appendChild(el);
+  const t0=performance.now();(function step(t){const k=Math.min(1,(t-t0)/450),x=240+(tx-240)*k,y=262+(380-262)*k-Math.sin(k*Math.PI)*90;el.setAttribute('transform',`translate(${x} ${y}) rotate(${k*200}) scale(${1-k*.4})`);if(k<1)requestAnimationFrame(step);else{el.remove();const[cx,cy]=svgC($('aiBoard'),tx,385);burst(cx,cy,{n:8,col:[CLS[c].col,'#fff'],sp:150,size:4,up:80})}})(t0)}
+/* ---------- ujian ---------- */
+function startAiTest(){aiResults=[];aiStage='test';renderAiPanel();aiRun={i:0,t:0,ok:0};aiSay('Ujian dimulai! Robot menebak sendiri berdasarkan contoh yang paling mirip.','think');aiEyes('think')}
+function aiFrame(dt){
+  document.querySelectorAll('#aiBoard .belt').forEach((b,i)=>{});// sabuk statis; gerak ditiru dengan geser barang
+  if(!aiRun)return;aiRun.t+=dt;const R=aiRun,it=aiTest[R.i];
+  const g=$('aiItem');if(!g)return;
+  if(R.t<.5){const x=30+R.t/.5*210;g.innerHTML=`<g transform="translate(${x} 262)">${itemSVG(it.t,1.7)}</g>`;$('aiBeam').setAttribute('opacity','0');return}
+  if(!R.res){R.res=knn(it);const[x,y]=mp(it);
+    renderMap(R.res.nb.map(o=>{const[a,b]=mp(o.p);return`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="#1b1a17" stroke-width="2.5" stroke-dasharray="5 4"/>`}).join('')+`<g transform="translate(${x} ${y})"><circle r="19" fill="#fff" stroke="#ff5a1f" stroke-width="4"/>${itemSVG(it.t,.55)}</g>`);
+    $('aiBeam').setAttribute('opacity','.45');SFX.tick()}
+  if(R.t<1.15)return;
+  if(!R.flown){R.flown=true;$('aiBeam').setAttribute('opacity','0');g.innerHTML='';flyToBin(it,R.res.c);const ok=R.res.c===it.c;if(ok){R.ok++;SFX.ok();aiEyes('happy')}else{SFX.bad();aiEyes('sad')}
+    aiResults[R.i]=ok;const cell=$('at'+R.i);if(cell)cell.classList.add(ok?'ok':'no');$('aiScore').textContent=`${R.ok}/${aiTest.length}`;
+    if(!ok)aiSay(`Robot mengira ${ITYPE[it.t].n.toLowerCase()} itu ${CLS[R.res.c].n.toLowerCase()}, padahal ${CLS[it.c].n.toLowerCase()}. Tiga contoh terdekatnya di peta menipu dia.`,'sad')}
+  if(R.t<1.6)return;
+  R.i++;R.t=0;R.res=null;R.flown=false;aiEyes('think');
+  if(R.i>=aiTest.length){aiRun=null;aiEnd(R.ok/aiTest.length)}
+}
+function aiEnd(acc){
+  aiEyes(acc>=AL.need?'happy':'sad');renderMap();
+  const box=$('aiRes');box.hidden=false;const pct=Math.round(acc*100);
+  if(acc<AL.need){SFX.fail();
+    const tip=AL.id===1?'Periksa lagi contohmu: apakah ada yang masuk tempat sampah yang salah? Contoh yang salah membuat robot salah.':AL.id===2?'Masih ada titik yang labelnya salah. Cari titik hijau di tengah kelompok biru, atau sebaliknya.':AL.id===3?'Robot belum kenal sebagian barang di ujian. Pilih contoh yang belum ada, misalnya buah dan botol.':'Coba pasangan sensor lain. Pilih yang membuat warna titik terpisah jelas di peta.';
+    aiSay(tip,'worry');box.innerHTML=`<b>Ketepatan ${pct}%. Butuh ${Math.round(AL.need*100)}%.</b><span class="tip">${tip}</span><div class="row" style="margin-top:10px"><button class="go" id="aiRetry">COBA LAGI</button></div>`;
+    $('aiRetry').onclick=()=>loadAi(AL.id);return}
+  aiDone=true;const L=aiS(),n=acc>=1?3:acc>=.9?2:1,prevS=L.stars[AL.id]||0;if(prevS<n)L.stars[AL.id]=n;if(AL.id===L.unlocked&&L.unlocked<AILV.length)L.unlocked++;save();grantXP(prevS,n);
+  SFX.win();musDuck();setTimeout(SFX.stampS,350);
+  aiSay(['Robotmu belajar dari contoh, persis seperti AI sungguhan dilatih.','Data yang salah membuat AI salah. Kamu baru saja membersihkan data!','Contoh yang beragam membuat AI siap menghadapi barang baru.','Memilih sensor yang tepat adalah separuh kecerdasan robot.','Selamat, pelatih AI! Robotmu siap memilah sampah di sekolah.'][AL.id-1],'happy');
+  const next=AL.id<AILV.length;box.innerHTML=`<div class="stamp">LULUS<svg viewBox="0 0 66 20">${[0,1,2].map(i=>`<path transform="translate(${4+i*21} 1)" d="M9 0l2.4 5.3 5.7.6-4.3 3.9 1.2 5.6L9 12.6 4 15.4l1.2-5.6L.9 5.9l5.7-.6z" fill="${i<n?'#c92a26':'none'}" stroke="#c92a26" stroke-width="1.6"/>`).join('')}</svg></div>
+   <b>Ketepatan robot ${pct}%.</b><span class="tip">${n===3?'Sempurna, semua tebakan benar.':'Bintang 3 butuh 100% benar.'}</span><div class="row" style="margin-top:10px;clear:both">${next?`<button class="go" id="aiNext">LEVEL ${AL.id+1} ▸</button>`:'<button class="go" id="aiHome">KEMBALI KE PLAZA</button>'}<button id="aiAgain">ULANGI</button></div>`;
+  winBurst(box);if(innerWidth<900)box.scrollIntoView({block:'center',behavior:'smooth'});
+  const nx=$('aiNext');if(nx)nx.onclick=()=>loadAi(AL.id+1);const hm=$('aiHome');if(hm)hm.onclick=()=>goScreen('hub');$('aiAgain').onclick=()=>loadAi(AL.id);renderAiLvls();renderAiPanel();
+}
+function renderAiLvls(){const L=aiS();$('aiLvls').innerHTML=AILV.map((l,i)=>{const st=L.stars[l.id]||0,lock=l.id>L.unlocked;
+  return`<button data-l="${l.id}" style="--r:${[-1.5,1,-.5,1.5,-1][i]}deg" aria-current="${l.id===AL.id}" ${lock?'disabled':''}>${l.id}. ${l.name}<small>${lock?'TERKUNCI':miniStars(st)}</small></button>`}).join('')}
+$('aiLvls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;SFX.click();loadAi(+b.dataset.l)});
+function loadAi(id){aiResults=[];const L=aiS();L.lv=id;save();AL=AILV[id-1];aiRun=null;aiDone=false;aiIdx=0;const R=rnd(id*97+7);
+  aiFeat=AL.feat?AL.feat.slice():['warna','bentuk'];aiStage='train';
+  if(AL.pick){aiTrain=AL.base.map(t=>{const x=mkItem(t,R);x.lab=x.c;return x});aiPool=AL.pool.map(t=>({t,used:false}))}
+  else{aiTrain=AL.train.map(t=>mkItem(t,R));if(AL.given)aiTrain.forEach((x,i)=>{x.lab=x.c;if(AL.wrong&&AL.wrong.includes(i))x.lab=AL.cls.find(c=>c!==x.c)})}
+  aiTest=AL.test.map(t=>mkItem(t,R));
+  renderAi();renderAiPanel();renderAiLvls();$('aiRes').hidden=true;aiSay(AL.say,'idle');aiEyes('idle')}
+function aiEnter(){const L=aiS();loadAi(Math.min(L.lv||1,L.unlocked))}
+$('aiHub').onclick=()=>goScreen('hub');
+window.__AI={setLv:(i,o)=>Object.assign(AILV[i-1],o),load:loadAi,acc:()=>aiAcc(),label:(fn)=>{aiTrain.forEach(p=>{p.lab=fn(p)})},feat:f=>{aiFeat=f},state:()=>({stage:aiStage,done:aiDone,res:$('aiRes').innerText.slice(0,80),n:aiTrain.length}),test:startAiTest,
+  loo:()=>{const pts=aiTrain.filter(p=>p.lab);let ok=0;pts.forEach(p=>{const keep=aiTrain;aiTrain=pts.filter(q=>q!==p);if(knn(p).c===p.lab)ok++;aiTrain=keep});return ok/pts.length}};
+
+/* =====================================================================
+   PAPAN PERINGKAT (Firebase: Anonymous Auth + Firestore REST, tanpa SDK)
+   Data pemain: nama panggilan, kode kelas, sekolah (awalan kode), XP, LV, bintang, avatar.
+   Tidak ada nama asli, email, foto, atau nomor HP.
+   ===================================================================== */
+const FB={apiKey:'AIzaSyDvIHkJXSzPpV3syW2wcd7hgL7Fl6hVf_w',projectId:'iq-robotik-park'};
+const FS=()=>`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents`;
+const netOn=()=>!!(FB.apiKey&&FB.projectId);
+function net(){if(!S.net)S.net={uid:'',rt:'',kelas:'',tok:'',exp:0};return S.net}
+const KODE_RE=/^[A-Z0-9]{2,8}-[A-Z0-9]{1,8}$/;
+async function idToken(){
+  const N=net();if(N.tok&&Date.now()<N.exp-60000)return N.tok;
+  let r;
+  if(N.rt){r=await fetch(`https://securetoken.googleapis.com/v1/token?key=${FB.apiKey}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(N.rt)});
+    if(r.ok){const j=await r.json();N.tok=j.id_token;N.rt=j.refresh_token;N.uid=j.user_id;N.exp=Date.now()+(+j.expires_in)*1000;save();return N.tok}}
+  r=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${FB.apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({returnSecureToken:true})});
+  if(!r.ok)throw new Error('auth '+r.status);const j=await r.json();N.uid=j.localId;N.rt=j.refreshToken;N.tok=j.idToken;N.exp=Date.now()+(+j.expiresIn)*1000;save();return N.tok;
+}
+const fv=v=>typeof v==='number'?{integerValue:String(Math.round(v))}:{stringValue:String(v)};
+const pv=f=>f.integerValue!=null?+f.integerValue:f.stringValue!=null?f.stringValue:f.timestampValue||null;
+let syncT=0,syncing=false;
+function netSync(){if(!netOn()||!net().kelas)return;clearTimeout(syncT);syncT=setTimeout(doSync,600)}
+async function doSync(){
+  if(syncing)return;syncing=true;
+  try{const t=await idToken(),N=net(),R=rpg(),d={name:(R.name||'KAMU').slice(0,12),kelas:N.kelas,sekolah:N.kelas.split('-')[0],xp:R.xp,lv:lvOf(R.xp),stars:totalStars(),ava:JSON.stringify(R.ava).slice(0,200)};
+    const fields={};for(const k in d)fields[k]=fv(d[k]);fields.t={timestampValue:new Date().toISOString()};
+    const mask=Object.keys(fields).map(k=>'updateMask.fieldPaths='+k).join('&');
+    const r=await fetch(`${FS()}/players/${N.uid}?${mask}`,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({fields})});
+    if(!r.ok)throw new Error('sync '+r.status);N.last=Date.now();save();
+  }catch(e){console.warn('[IQR] sinkron gagal',e.message)}finally{syncing=false}
+}
+async function query(sq){const r=await fetch(`${FS()}:runQuery`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:sq})});
+  if(!r.ok)throw new Error('query '+r.status);const j=await r.json();
+  return j.filter(x=>x.document).map(x=>{const o={id:x.document.name.split('/').pop()};for(const k in x.document.fields)o[k]=pv(x.document.fields[k]);return o})}
+async function classBoard(kode){const rows=await query({from:[{collectionId:'players'}],where:{fieldFilter:{field:{fieldPath:'kelas'},op:'EQUAL',value:{stringValue:kode}}},limit:300});
+  return rows.sort((a,b)=>b.xp-a.xp||b.stars-a.stars)}
+async function schoolBoard(){const rows=await query({from:[{collectionId:'players'}],orderBy:[{field:{fieldPath:'xp'},direction:'DESCENDING'}],limit:800});
+  const m={};rows.forEach(p=>{const s=m[p.sekolah]||(m[p.sekolah]={sekolah:p.sekolah,n:0,xp:0,stars:0,kelas:new Set()});s.n++;s.xp+=p.xp;s.stars+=p.stars;s.kelas.add(p.kelas)});
+  return Object.values(m).map(s=>({...s,avg:Math.round(s.xp/s.n),kelas:s.kelas.size})).sort((a,b)=>b.avg-a.avg||b.n-a.n)}
+
+/* ---------- UI ---------- */
+let lbTab='kelas';
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function openBoard(){ac();$('lb').hidden=false;$('lb').classList.remove('out');SFX.ok();renderBoardUI()}
+$('lbBtn').onclick=openBoard;
+$('lbClose').onclick=()=>{$('lb').classList.add('out');setTimeout(()=>{$('lb').hidden=true},300);SFX.click()};
+$('lbTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lbTab=b.dataset.t;SFX.click();renderBoardUI()});
+function medal(i){const c=['#ffc21a','#c7cdd3','#d08a4a'][i];return c?`<span class="md" style="background:${c}">${i+1}</span>`:`<span class="md n">${i+1}</span>`}
+async function renderBoardUI(){
+  $('lbTabs').innerHTML=[['kelas','KELAS SAYA'],['sekolah','ANTAR-SEKOLAH']].map(([k,n])=>`<button data-t="${k}" aria-current="${k===lbTab}">${n}</button>`).join('');
+  const body=$('lbBody'),N=net();
+  if(!netOn()){body.innerHTML='<p class="fact">Papan peringkat sedang disiapkan. Segera aktif.</p>';return}
+  if(lbTab==='kelas'&&!N.kelas){body.innerHTML=`<div class="join"><p class="fact">Masukkan kode kelas dari tutor IQ Robotic, misalnya <b>SDMP-5A</b>. Kamu akan bersaing dengan teman sekelas.</p>
+    <div class="row"><input id="kodeIn" maxlength="17" placeholder="KODE-KELAS" autocomplete="off" spellcheck="false" aria-label="Kode kelas"><button class="go" id="kodeGo">GABUNG</button></div>
+    <p class="mini">Yang disimpan hanya nama robot, kode kelas, XP, bintang, dan tampilan avatar. Tidak ada nama asli atau nomor HP.</p></div>`;
+    $('kodeIn').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g,'')});
+    $('kodeGo').onclick=async()=>{const k=$('kodeIn').value.trim();if(!KODE_RE.test(k)){$('kodeIn').classList.remove('shake');void $('kodeIn').offsetWidth;$('kodeIn').classList.add('shake');SFX.bad();return}
+      N.kelas=k;save();SFX.boot();$('kodeGo').disabled=true;$('kodeGo').textContent='MENYAMBUNG…';await doSync();renderBoardUI()};return}
+  body.innerHTML='<p class="fact">Memuat papan…</p>';
+  try{
+    if(lbTab==='kelas'){const rows=await classBoard(N.kelas);const me=rows.findIndex(r=>r.id===N.uid);
+      body.innerHTML=`<div class="lbhead"><b>${esc(N.kelas)}</b><span>${rows.length} pemain</span><button id="kodeX">GANTI KELAS</button></div>
+      <ol class="lbl2">${rows.slice(0,50).map((r,i)=>`<li class="${r.id===N.uid?'me':''}">${medal(i)}<canvas data-ava='${esc(r.ava||'{}')}'></canvas><span class="nm">${esc(r.name)}<small>LV ${r.lv} · ${esc(titleOf(r.lv))}</small></span><span class="st">${r.stars}★</span><span class="xp">${r.xp} XP</span></li>`).join('')}</ol>
+      ${me>=50?`<p class="fact">Posisimu: ${me+1}</p>`:''}${rows.length?'':'<p class="fact">Belum ada pemain. Jadilah yang pertama!</p>'}
+      <button id="lbDel" class="mini">Hapus dataku dari papan</button>`;
+      body.querySelectorAll('canvas').forEach(cv=>{let c;try{c=JSON.parse(cv.dataset.ava)}catch(e){}if(!c||!c.body)c={body:'#ff5a1f',head:'kotak',ant:'bola',move:'rantai'};cv.style.width='40px';cv.style.height='40px';drawPortrait(cv,cv.getContext('2d'),40/96,c)});
+      $('kodeX').onclick=()=>{N.kelas='';save();renderBoardUI()};
+      $('lbDel').onclick=async()=>{try{const t=await idToken();await fetch(`${FS()}/players/${N.uid}`,{method:'DELETE',headers:{Authorization:'Bearer '+t}});N.kelas='';save();SFX.click();renderBoardUI()}catch(e){}};
+    }else{const rows=await schoolBoard();const mine=(N.kelas||'').split('-')[0];
+      body.innerHTML=`<p class="mini">Diurutkan dari rata-rata XP per pemain, supaya sekolah kecil tetap bisa juara.</p><ol class="lbl2">${rows.slice(0,30).map((r,i)=>`<li class="${r.sekolah===mine?'me':''}">${medal(i)}<span class="nm">${esc(r.sekolah)}<small>${r.n} pemain · ${r.kelas} kelas</small></span><span class="st">${r.stars}★</span><span class="xp">${r.avg} XP rata²</span></li>`).join('')}</ol>${rows.length?'':'<p class="fact">Belum ada sekolah.</p>'}`}
+  }catch(e){body.innerHTML=`<p class="fact">Papan tidak bisa dimuat. Periksa koneksi internet, lalu coba lagi.</p><button id="lbRetry">COBA LAGI</button>`;$('lbRetry').onclick=renderBoardUI}
+}
+
 /* ================= MAIN LOOP ================= */
 function frame(ts){
   const dt=Math.min(.05,lastTs?(ts-lastTs)/1000:.016);lastTs=ts;
   if(screen==='hub'){hubUpdate(dt);hubDraw()}
   else if(screen==='lab'){labFrame(dt)}
   else if(screen==='logic'){lgFrame(dt)}
+  else if(screen==='ai'){aiFrame(dt)}
   else{
     if(running){const sub=10;for(let i=0;i<sub;i++){const res=simStep(robot,dt/sub);if(res){finishRun(res);break}}
       const tr=robot.trail;if(!tr.length||Math.hypot(robot.x-tr[tr.length-1][0],robot.y-tr[tr.length-1][1])>5)tr.push([robot.x,robot.y]);

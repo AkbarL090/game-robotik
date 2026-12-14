@@ -1,11 +1,25 @@
 # PROJECT_STATE — IQ Robotik Park (game edukasi robotik)
 
-Terakhir diperbarui: 14 Des 2026 · Versi: v0.5 (RPG offline: XP, level, gelar, garasi avatar)
+Terakhir diperbarui: 14 Des 2026 · Versi: v0.6 (4 game lengkap + papan peringkat online Firebase)
 
 ## Lokasi
 - Game baru (artifact, privat): https://claude.ai/artifact/XBdQcmR8yAxAd7qMLiWbWr (slug f46e08c2-e3eb-4e42-a3cd-303ae5ab5d83)
 - Source code terbaru: dokumen Project `iqpark/index.html` (satu file HTML, tanpa library eksternal selain Google Fonts)
 - Game lama (referensi, publik, tidak diubah): https://claude.ai/artifact/8H7j21WuJnM5nhjq5PA71w ("Jalur Garis robot")
+
+## Perubahan v0.6 (14 Des 2026)
+- **Game ke-4 Robot Cerdas** (kurikulum Level 7, AI dasar): robot pemilah sampah belajar dari contoh dengan k-tetangga terdekat (k=3). Layar: ban berjalan + robot pemindai + tempat sampah, dan "PETA OTAK ROBOT" (2 sensor = 2 sumbu, contoh = titik berwarna, saat ujian garis ke 3 contoh terdekat).
+  Barang: daun, sisa apel, kulit pisang (organik); botol, gelas, kantong (plastik); kaleng aluminium, paku, tutup botol (logam). Sensor: warna, kilap, berat, magnet, bentuk.
+  1 Ajari Robot (beri label 6 contoh, lulus ≥80%) · 2 Contoh Keliru (3 label salah → 50%; harus diperbaiki, lulus ≥90%) · 3 Contoh Beragam (robot hanya kenal daun & botol → 90%; pilih 4 contoh beragam, lulus 100%) · 4 Pilih Sensor (plastik vs logam, 12 ujian, lulus ≥95%; jebakan: magnet+berat 92% karena kaleng aluminium tidak bermagnet) · 5 Tiga Tempat Sampah (label 9 + pilih sensor, lulus ≥85%).
+  Semua angka diuji otomatis lewat `window.__AI` (acc, loo, label, feat). Bintang: 100% = 3, ≥90% = 2.
+- Gedung ROBOT CERDAS kini buka. Total bintang 57 (12+15+15+15). Suku cadang baru "Biru Neon AI" (tamatkan Robot Cerdas). Tema musik baru "ai".
+- **Papan peringkat online** (tombol PERINGKAT di plaza):
+  - Firebase proyek **iq-robotik-park** (akun Google AkbarL), dibuat 14 Des 2026: Anonymous Auth aktif; Firestore Standard, lokasi asia-southeast2 (Jakarta), mode production; aturan keamanan di file `firestore.rules` (baca publik; tulis hanya dokumen milik sendiri; validasi nama ≤12, kode kelas `^[A-Z0-9]{2,8}-[A-Z0-9]{1,8}$`, XP ≤3000, bintang ≤57). Google Analytics, Gemini, dan Developer Program dimatikan.
+  - Web app "IQ Robotik Park Web"; config di kode: apiKey AIzaSyDvIHkJXSzPpV3syW2wcd7hgL7Fl6hVf_w, projectId iq-robotik-park (kunci web Firebase memang publik; keamanan ada di rules).
+  - Klien tanpa SDK (REST): identitytoolkit signUp → token; securetoken refresh; Firestore PATCH `players/{uid}` (name, kelas, sekolah=awalan kode, xp, lv, stars, ava, t). Sinkron otomatis setelah dapat XP, simpan garasi, dan masuk plaza.
+  - Tab KELAS SAYA (masukkan kode kelas dari tutor, mis. SDMP-5A; urut XP; baris sendiri disorot; tombol hapus data) dan ANTAR-SEKOLAH (urut rata-rata XP per pemain; jumlah pemain & kelas).
+  - Catatan: di dalam pratinjau claude.ai papan tidak bisa memuat (aturan keamanan pratinjau memblokir koneksi luar); berjalan di GitHub Pages dan nanti di aplikasi Play Store.
+  - Belum ada: daftar kode kelas resmi (sekarang kode bebas asal formatnya benar), dasbor guru, validasi skor di server (perlu Cloud Functions / paket Blaze), filter kata kasar pada nama.
 
 ## Perubahan v0.5 (14 Des 2026)
 - **Musik v0.4.1**: semua tema kunci mayor (I–V–vi–IV), tempo 112–136, bass memantul, tepuk tangan, melodi di tiap tempat (lebih pelan di Lab & Logika).
@@ -81,6 +95,6 @@ Kekurangan utama: mentor baru ada di Lab Listrik (belum di Bengkel Garis); papan
 ## Langkah berikutnya (prioritas)
 1. Mentor NPC di bengkel (mis. "Pak Tono" atau robot kecil) yang memandu langkah pertama lewat aksi, bukan teks panjang.
 2. Mode tantangan bebas + papan juara lokal per lintasan; replay ghost terbaik.
-3. Game ke-4: Robot Cerdas (Level 7: AI dasar) — bangunan sudah ada di plaza.
+3. ~~Game ke-4 Robot Cerdas~~ (selesai v0.6). Plaza bisa diperluas untuk level kurikulum lain (1, 3, 6, 8–12).
 4. Persiapan Play Store: bundel font lokal (tanpa internet), bungkus dengan Capacitor (Android), orientasi lanskap, ikon & splash, simpan progres di Preferences, uji di HP Android murah, kebijakan privasi (tanpa data pribadi), rating usia anak (Families policy).
 5. Sinkronkan nama komponen dengan isi kit IQ Robot Kit sebenarnya.
