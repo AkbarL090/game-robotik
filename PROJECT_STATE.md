@@ -1,11 +1,23 @@
 # PROJECT_STATE — IQ Robotik Park (game edukasi robotik)
 
-Terakhir diperbarui: 14 Des 2026 · Versi: v0.3 (hub + Bengkel Garis + Lab Listrik + watermark IQROBOTIC)
+Terakhir diperbarui: 14 Des 2026 · Versi: v0.4 (lobby baru + musik + partikel + Studio Logika)
 
 ## Lokasi
 - Game baru (artifact, privat): https://claude.ai/artifact/XBdQcmR8yAxAd7qMLiWbWr (slug f46e08c2-e3eb-4e42-a3cd-303ae5ab5d83)
 - Source code terbaru: dokumen Project `iqpark/index.html` (satu file HTML, tanpa library eksternal selain Google Fonts)
 - Game lama (referensi, publik, tidak diubah): https://claude.ai/artifact/8H7j21WuJnM5nhjq5PA71w ("Jalur Garis robot")
+
+## Perubahan v0.4 (14 Des 2026)
+- **Layar pembuka**: judul huruf-per-huruf jatuh, maskot muncul, tombol MULAI (sekaligus membuka izin audio browser). Setelah MULAI, kamera menyapu dari tampilan seluruh plaza ke avatar.
+- **Lobby lebih hidup**: 3 robot NPC berkeliaran dan sesekali memberi tips dalam balon kata; daun jatuh dari pohon; kupu-kupu; bayangan awan; cahaya hangat dan kilau di depan pintu yang buka; papan nama berpendar; debu langkah avatar; panah kuning di atas gedung misi berikutnya + panah di tepi layar jika gedung di luar layar; catatan "MISI BERIKUTNYA" kiri bawah (urutan: Lab Listrik → Studio Logika → Bengkel Garis).
+- **Animasi masuk gedung**: avatar berjalan masuk pintu sambil memudar dan kamera zoom ke pintu, lalu pintu rolling. Saat kembali, avatar keluar dari pintu gedung itu.
+- **Animasi masuk layar game**: bar atas jatuh, papan permainan memantul masuk, panel kayu meluncur, pita level jatuh berurutan, maskot meloncat.
+- **Musik generatif** (WebAudio, tanpa file dan tanpa lagu berhak cipta), tema berbeda: plaza (riang, ada melodi), Bengkel Garis (cepat), Lab Listrik (tenang), Studio Logika (bip-bip). Tombol musik ♪ terpisah dari tombol efek suara. Musik meredup sesaat saat menang.
+- **Partikel global** (kanvas #fx): bintang + cincin dari stempel LULUS; percikan + asap saat LED putus; percikan biru saat saklar; debu saat robot gagal; debu roda, bintang +1 saat ambil baterai, percikan saat menabrak di Studio Logika. Dimatikan otomatis jika perangkat meminta "reduced motion".
+- **Game ke-3 Studio Logika** (kurikulum Level 4): pemrograman blok (Maju, Belok kiri/kanan, Ambil, Ulangi n, Selama belum sampai, Jika…selain itu dengan sensor: dinding di depan / jalan kanan terbuka / lantai ada baterai). Blok bisa bersarang; ketuk "+ taruh blok di sini" untuk memilih tempat. Robot gudang berjalan per petak, blok yang sedang jalan disorot, sinar sensor terlihat. Kecepatan 1×/2×/4×.
+  1 Urutan (par 8) · 2 Ulangi (maks 8 blok, solusi 6) · 3 Sensor Jarak (2 ruang; program hafalan lulus Ruang A tapi menabrak di Ruang B) · 4 Ambil Baterai (2 ruang, dok menolak jika baterai tertinggal) · 5 Labirin (aturan tangan kanan, Jika bersarang, 2 ruang).
+  Semua solusi diuji otomatis lewat `window.__LG.sim()` dan lulus di semua ruang. Bintang: ≤ par blok = 3, ≤ par+3 = 2.
+- Total bintang plaza: 42 (12 + 15 + 15). Bangunan ROBOT CERDAS (LV 7) masih "segera".
 
 ## Perubahan v0.3 (14 Des 2026)
 - Bangunan plaza disesuaikan dengan kurikulum 12 level di iqrobotic.my.id/level, masing-masing berpapan "LV n":
@@ -18,8 +30,9 @@ Terakhir diperbarui: 14 Des 2026 · Versi: v0.3 (hub + Bengkel Garis + Lab Listr
 - Semua 5 tantangan diuji otomatis lewat hook `window.__LAB` dan lulus; korsleting, LED terbalik, dan seri vs paralel memicu pesan mentor yang tepat. Tidak ada error konsol. Tap-to-place diuji di layar 390 px.
 
 ## GitHub
-- Pengguna memilih menyimpan setiap perubahan ke GitHub lewat **browser bawaan** (login manual; formulir login otomatis tidak tersedia di komputer ini). Rencana repo: privat `iq-robotik-park`, isi: index.html, PROJECT_STATE.md, README.md.
-- Status 14 Des: menunggu pengguna login GitHub di browser bawaan. Alternatif yang lebih andal: hubungkan GitHub di pengaturan claude.ai.
+- Repo: **https://github.com/AkbarL090/game-robotik** (PUBLIK sejak 14 Des 2026, branch main).
+- Link main (GitHub Pages, otomatis ikut terbarui tiap commit ke main, jeda ±1 menit): **https://akbarl090.github.io/game-robotik/** Isi: index.html, PROJECT_STATE.md, README.md. Commit pertama 14 Des 2026 (v0.3).
+- Cara simpan perubahan: lewat Chrome pengguna (ekstensi Claude in Chrome, sudah login sebagai AkbarL090) → buka github.com/AkbarL090/game-robotik/upload/main → unggah file dari workspace dengan alat file_upload → commit ke main. Tidak perlu menyalin isi file manual.
 
 ## Konsep
 "Game dalam game" ala Roblox: pemain menjalankan avatar robot di plaza **IQ Robotik Park**. Tiap bangunan = satu mini-game.
@@ -47,7 +60,7 @@ Simpan progres: localStorage key `iqr-park-v1`.
 - Belum diuji: perangkat sentuh sungguhan, Safari iOS, performa di HP murah, suara di perangkat nyata. Google Fonts diblokir di lingkungan uji, jadi screenshot memakai font cadangan.
 
 ## Skor rubrik (penilaian internal, jujur)
-v0.2: 75/100. v0.3: Edukasi 18/20 · Gameplay 16/20 · Art 12/15 · Animasi 11/15 · UI/UX 8/10 · Progresi 8/10 · Suara 3/5 · Teknis 4/5 = **80/100**. Belum mencapai target 85.
+v0.2: 75/100. v0.3: 80/100. v0.4: Edukasi 18/20 · Gameplay 17/20 · Art 13/15 · Animasi 13/15 · UI/UX 8/10 · Progresi 9/10 · Suara 4/5 · Teknis 4/5 = **86/100** (penilaian sendiri, belum diuji pemain sungguhan).
 Kekurangan utama: mentor baru ada di Lab Listrik (belum di Bengkel Garis); papan rangkai kecil di HP potret; belum diuji di perangkat nyata; papan sirkuit belum bisa dioperasikan dengan keyboard.
 
 ## Bug/known issues
@@ -58,6 +71,6 @@ Kekurangan utama: mentor baru ada di Lab Listrik (belum di Bengkel Garis); papan
 ## Langkah berikutnya (prioritas)
 1. Mentor NPC di bengkel (mis. "Pak Tono" atau robot kecil) yang memandu langkah pertama lewat aksi, bukan teks panjang.
 2. Mode tantangan bebas + papan juara lokal per lintasan; replay ghost terbaik.
-3. Game ke-3: Studio Logika (Level 4: logika & sensor) atau Robot Cerdas (Level 7).
+3. Game ke-4: Robot Cerdas (Level 7: AI dasar) — bangunan sudah ada di plaza.
 4. Persiapan Play Store: bundel font lokal (tanpa internet), bungkus dengan Capacitor (Android), orientasi lanskap, ikon & splash, simpan progres di Preferences, uji di HP Android murah, kebijakan privasi (tanpa data pribadi), rating usia anak (Families policy).
 5. Sinkronkan nama komponen dengan isi kit IQ Robot Kit sebenarnya.
