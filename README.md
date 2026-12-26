@@ -4,15 +4,21 @@ Game belajar robotik 3D dari IQ Robotic School, "game dalam game": pemain mengis
 
 **Main:** https://akbarl090.github.io/game-robotik/
 
-## Game yang sudah buka
-1. Kota Mini (Level 1): menyusun balok dan kartu arah
-2. Lab Listrik (Level 2): rangkaian listrik dengan simulasi hukum Ohm
-3. Studio Logika (Level 4): pemrograman blok
-4. Drone (Level 5): arah putar baling-baling dan latihan terbang
-5. Bengkel Garis (Level 6): rakit, kalibrasi, dan program robot pengikut garis
-6. Robot Cerdas (Level 7): melatih AI memilah sampah
+## 12 game, satu untuk tiap level
+1. Kota Mini: balok dan kartu arah
+2. Lab Listrik: rangkaian listrik dengan simulasi hukum Ohm
+3. Lampu Merah: LED dan lampu lalu lintas Arduino
+4. Studio Logika: pemrograman blok
+5. Drone: arah baling-baling dan latihan terbang
+6. Bengkel Garis: robot pengikut garis
+7. Robot Cerdas: melatih AI memilah sampah
+8. Lengan Robot: gigi, servo, dan rekam gerak
+9. Kode Lanjut: ulangan, interupsi, penjadwalan, mesin keadaan
+10. Gudang AGV: odometri, PID, rute, dan jadwal
+11. Pabrik Pintar: PLC, kamera AI, keselamatan, dan lini produksi
+12. Lab Profesor: percobaan, fusi sensor, SLAM, dan riset akhir
 
-Level 3, 8, 9, 10, 11, dan 12 segera menyusul. Setiap game yang tamat memberi sertifikat atas nama pemain. Nama lengkap hanya disimpan di perangkat pemain.
+Setiap game yang tamat memberi sertifikat atas nama pemain, ditambah satu sertifikat akhir. Nama lengkap hanya disimpan di perangkat pemain.
 
 ## Untuk pengembang
 - Kode ada di `src/`. Rakit dengan `python3 build.py`, hasilnya `index.html`.

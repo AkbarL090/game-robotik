@@ -1,6 +1,6 @@
 # PROJECT_STATE — IQ Robotik Park (game edukasi robotik)
 
-Terakhir diperbarui: 26 Des 2026 · Versi: v0.7 (plaza 3D 12 gedung, 6 game buka, nama pemain + sertifikat)
+Terakhir diperbarui: 26 Des 2026 · Versi: v1.0 uji coba (12 game lengkap, semuanya 2.5D/3D)
 
 ## Lokasi
 - Main (publik): https://akbarl090.github.io/game-robotik/ · Repo: https://github.com/AkbarL090/game-robotik
@@ -17,21 +17,34 @@ Terakhir diperbarui: 26 Des 2026 · Versi: v0.7 (plaza 3D 12 gedung, 6 game buka
 - Alat guru yang diminta: dasbor kemajuan per kelas, kode kelas resmi, panduan mengajar per game. Tidak perlu tes awal/akhir.
 - Suara pemandu memakai suara bawaan perangkat (bahasa Indonesia).
 
-## Peta 12 game
-| Lv | Game | Status | Tampilan |
+## Peta 12 game (semua buka, total 59 tantangan, 177 bintang)
+| Lv | Game | File | Isi tantangan |
 |---|---|---|---|
-| 1 | Kota Mini (balok, kartu arah) | buka v0.7 | 3D |
-| 2 | Lab Listrik | buka | 2.5D |
-| 3 | Lampu Merah | segera | |
-| 4 | Studio Logika | buka | 3D |
-| 5 | Drone | buka v0.7 | 3D |
-| 6 | Bengkel Garis | buka | rakit 2.5D, lintasan 3D |
-| 7 | Robot Cerdas | buka | 2.5D |
-| 8 | Lengan Robot | segera | |
-| 9 | Kode Lanjut | segera | |
-| 10 | Gudang AGV | segera | |
-| 11 | Pabrik Pintar | segera | |
-| 12 | Lab Profesor | segera | |
+| 1 | Kota Mini | 71-kota.js | balok, kartu arah, cari kartu salah, jembatan |
+| 2 | Lab Listrik (2.5D) | 40-lab.js | rangkaian, saklar, LED aman, paralel, roda robot |
+| 3 | Lampu Merah | 73-lampu.js | kabel ke pin Arduino, LED berlari, satu lampu, simpang dua arah, simpang ramai |
+| 4 | Studio Logika | 50-logic.js | urutan, ulangi, sensor jarak, baterai, labirin |
+| 5 | Drone | 72-drone.js | arah baling, melayang, empat arah, gerbang, kirim paket |
+| 6 | Bengkel Garis | 30-lf.js | rakit, kalibrasi, program, 4 lintasan |
+| 7 | Robot Cerdas (2.5D) | 70-ai.js | beri label, contoh keliru, contoh beragam, pilih sensor, tiga tempat sampah |
+| 8 | Lengan Robot | 74-lengan.js | gigi & torsi, gerak servo, ambil & taruh, rekam gerak, beban berat |
+| 9 | Kode Lanjut | 75-kode.js | ulangan, ulangan bersarang, interupsi, penjadwalan RTOS, mesin keadaan |
+| 10 | Gudang AGV | 76-agv.js | odometri, PID, rute terpendek, dua AGV, jadwal + isi daya |
+| 11 | Pabrik Pintar | 77-pabrik.js | logika PLC, waktu tunda, ambang kamera AI, K3, keseimbangan lini |
+| 12 | Lab Profesor | 78-profesor.js | percobaan adil, fusi sensor, overfitting, SLAM, riset akhir + makalah |
+
+## Perubahan v1.0 (26 Des 2026)
+- Enam game baru: L3, L8, L9, L10, L11, L12, masing-masing 5 tantangan. Alat bersama ada di `28-alat.js` (`regGame`, penggeser, kode isian, grafik, waktu simulasi).
+- Sertifikat akhir "ke-12 level" keluar setelah semua game tamat.
+- Hadiah avatar baru: Hijau Jalan (L3), Roda Gigi (L8), Hijau Kode (L9), Radar (L10), Helm Proyek (L11), Topi Wisuda (L12).
+- HP tegak: panggung permainan tetap terlihat di atas saat panel digulir (berlaku di semua game).
+- **Firebase** (izin pemilik 26 Des 2026): batas XP 8000, bintang 180, kolom baru `prog` = "lulus/bintang" untuk 12 game. Diuji langsung: data benar 200; bintang berlebih, prog ngawur, nama panjang, dan data orang lain 403. Data uji sudah dihapus.
+- **Tab KEMAJUAN** di Papan Juara: tabel kelas × 12 level untuk guru, memakai nama robot. Siapa pun yang tahu kode kelas bisa melihatnya.
+
+## Hasil uji v1.0 (Chrome tanpa layar, otomatis)
+- Ke-12 game dimainkan sampai tamat pada versi yang diterbitkan, tanpa error. Game baru lewat tombol, penggeser, dan ketukan asli. Drone lewat nilai tuas; Lab Listrik, sebagian Studio Logika dan Robot Cerdas lewat hook uji.
+- Layar baru dicek di 390×844, 844×390, 820×1180, 1366×768.
+- **Belum diuji**: HP/tablet sungguhan, Safari/iPad, suara pemandu, hasil cetak, dan anak-anak sungguhan (tingkat kesulitan L9–L12 adalah perkiraan).
 
 ## Perubahan v0.7 (26 Des 2026)
 - **Perbaikan penting:** Bengkel Garis rusak di v0.4 sampai v0.6 (terbit 14–26 Des). Dua fungsi bernama sama (`renderProg`) membuat panel PROGRAM kosong, jadi pemain baru tidak bisa menamatkannya. Uji lama tidak menangkapnya karena memakai data yang sudah terisi. Pencegahan: build.py menolak nama bentrok, dan tiap game sekarang diuji dari nol.
@@ -50,13 +63,15 @@ Terakhir diperbarui: 26 Des 2026 · Versi: v0.7 (plaza 3D 12 gedung, 6 game buka
 - **Belum diuji**: HP/tablet sungguhan (kelancaran 3D, suara pemandu, tuas sentuh dua jari), Safari/iPad, hasil cetak di printer.
 
 ## Batas yang perlu diingat
-- Aturan Firestore masih membatasi XP ≤3000 dan bintang ≤57; klien memotong nilainya, jadi skor di papan bisa lebih kecil dari di game (total bintang kini 87). Menaikkannya + menambah kolom kemajuan untuk dasbor guru = ubah aturan keamanan, perlu izin pemilik dulu.
+- Skor papan peringkat dihitung di perangkat pemain, jadi masih bisa dicurangi oleh yang paham teknis. Validasi di server perlu paket Firebase berbayar.
+- Kode kelas masih bebas asal formatnya benar; belum ada daftar resmi.
+- Tanpa WebGL hanya 4 game yang jalan: Lab Listrik, Studio Logika, Bengkel Garis, Robot Cerdas.
 
 ## Langkah berikutnya
-1. Uji di HP Android dan PC lab sungguhan.
-2. Enam game sisa: L3, L8, L9, L10, L11, L12.
-3. Dasbor guru, kode kelas resmi, panduan mengajar per game; lalu akses kode sekolah.
-4. Pembungkusan Play Store (Capacitor), ikon, kebijakan privasi.
+1. Uji dengan siswa sungguhan di HP Android dan PC lab, catat tantangan yang macet.
+2. Panduan mengajar per game, daftar kode kelas resmi, lalu akses dengan kode sekolah.
+3. Keputusan pemilik yang belum dijawab: alur cerita, buku komponen, kaitan ke IQ Robot Kit, lomba mingguan, tanggal target.
+4. Pembungkusan Play Store.
 
 ---
 # Riwayat
