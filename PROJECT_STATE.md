@@ -1,11 +1,65 @@
 # PROJECT_STATE — IQ Robotik Park (game edukasi robotik)
 
-Terakhir diperbarui: 14 Des 2026 · Versi: v0.6 (4 game lengkap + papan peringkat online Firebase)
+Terakhir diperbarui: 26 Des 2026 · Versi: v0.7 (plaza 3D 12 gedung, 6 game buka, nama pemain + sertifikat)
 
 ## Lokasi
-- Game baru (artifact, privat): https://claude.ai/artifact/XBdQcmR8yAxAd7qMLiWbWr (slug f46e08c2-e3eb-4e42-a3cd-303ae5ab5d83)
-- Source code terbaru: dokumen Project `iqpark/index.html` (satu file HTML, tanpa library eksternal selain Google Fonts)
-- Game lama (referensi, publik, tidak diubah): https://claude.ai/artifact/8H7j21WuJnM5nhjq5PA71w ("Jalur Garis robot")
+- Main (publik): https://akbarl090.github.io/game-robotik/ · Repo: https://github.com/AkbarL090/game-robotik
+- Artifact (privat): https://claude.ai/artifact/XBdQcmR8yAxAd7qMLiWbWr (slug f46e08c2-e3eb-4e42-a3cd-303ae5ab5d83)
+- **Kode sumber sekarang dipecah di folder `src/`**. JANGAN edit `index.html` langsung; ubah `src/`, lalu jalankan `python3 build.py`. Skrip itu berhenti kalau ada nama fungsi/variabel yang bentrok antar modul.
+- File yang wajib ikut terbit: index.html, three-iqr.js (mesin 3D, 557 KB), font-*.woff2 (5 file). Tidak ada lagi ketergantungan ke Google Fonts.
+
+## Keputusan pemilik (26 Des 2026)
+- Total 12 game = 12 level kurikulum revisi Des 2026, satu game per level. **Semua game harus 2.5D atau 3D.**
+- Sasaran: TK sampai SMP. Perangkat: HP Android menengah ke atas, laptop/PC lab, tablet.
+- Sertifikat tiap game tamat (12) + 1 sertifikat akhir. Penanda tangan: Mohd Iqbal, S.T., M.Kom (Pimpinan IQ Robotic). Status "sertifikat game saja", bukan sertifikat kelulusan kelas.
+- **Nama lengkap siswa hanya disimpan di perangkat**, tidak dikirim ke server. Papan peringkat tetap memakai nama robot.
+- Masa uji: gratis untuk semua. Setelah matang: akses dengan kode sekolah.
+- Alat guru yang diminta: dasbor kemajuan per kelas, kode kelas resmi, panduan mengajar per game. Tidak perlu tes awal/akhir.
+- Suara pemandu memakai suara bawaan perangkat (bahasa Indonesia).
+
+## Peta 12 game
+| Lv | Game | Status | Tampilan |
+|---|---|---|---|
+| 1 | Kota Mini (balok, kartu arah) | buka v0.7 | 3D |
+| 2 | Lab Listrik | buka | 2.5D |
+| 3 | Lampu Merah | segera | |
+| 4 | Studio Logika | buka | 3D |
+| 5 | Drone | buka v0.7 | 3D |
+| 6 | Bengkel Garis | buka | rakit 2.5D, lintasan 3D |
+| 7 | Robot Cerdas | buka | 2.5D |
+| 8 | Lengan Robot | segera | |
+| 9 | Kode Lanjut | segera | |
+| 10 | Gudang AGV | segera | |
+| 11 | Pabrik Pintar | segera | |
+| 12 | Lab Profesor | segera | |
+
+## Perubahan v0.7 (26 Des 2026)
+- **Perbaikan penting:** Bengkel Garis rusak di v0.4 sampai v0.6 (terbit 14–26 Des). Dua fungsi bernama sama (`renderProg`) membuat panel PROGRAM kosong, jadi pemain baru tidak bisa menamatkannya. Uji lama tidak menangkapnya karena memakai data yang sudah terisi. Pencegahan: build.py menolak nama bentrok, dan tiap game sekarang diuji dari nol.
+- **Layar nama**: pemain mengisi nama lengkap sebelum main; satu perangkat bisa dipakai banyak siswa (GANTI PEMAIN), progres terpisah. Data pemain lama otomatis dipindah ke pemain pertama.
+- **Sertifikat** PNG (simpan/cetak A4) otomatis saat game tamat; bisa dibuka lagi dari PETA GAME.
+- **Plaza 3D** (three.js, gaya kartun bergaris tinta), 12 gedung, avatar 3D, NPC, drone patroli. PETA GAME untuk memilih game langsung.
+- **Kota Mini** (5 tantangan): susun balok, ke sekolah, dua tujuan, cari kartu salah, jembatan + rumah.
+- **Drone** (5 misi): arah putar baling-baling, melayang, empat arah, lima gerbang, kirim paket melawan angin dengan baterai. Kendali dua tuas sentuh atau keyboard (WASD + panah).
+- Kualitas gambar 3D turun otomatis kalau perangkat lambat. Tanpa WebGL: Lab Listrik, Studio Logika, Bengkel Garis, Robot Cerdas tetap jalan lewat PETA GAME; Kota Mini dan Drone bertanda "Butuh 3D".
+- Tata letak baru untuk HP mendatar (papan kiri, panel kanan).
+
+## Hasil uji v0.7 (Chrome tanpa layar, otomatis)
+- 6 game dimainkan sampai tamat dari pemain baru, sertifikat keluar, tidak ada error. Kota Mini dan Bengkel Garis lewat klik/geser asli; Drone lewat nilai tuas; Lab Listrik, sebagian Studio Logika dan Robot Cerdas lewat hook uji yang memanggil fungsi yang sama.
+  Pengecualian: Robot Cerdas level 5 dicek lewat ketepatan (kilap+berat = 100%), tidak sampai layar menang.
+- Layar dicek: 1366×768, 820×1180, 390×844, 844×390. Simpanan pemain lama terbaca. Mode tanpa 3D dicek.
+- **Belum diuji**: HP/tablet sungguhan (kelancaran 3D, suara pemandu, tuas sentuh dua jari), Safari/iPad, hasil cetak di printer.
+
+## Batas yang perlu diingat
+- Aturan Firestore masih membatasi XP ≤3000 dan bintang ≤57; klien memotong nilainya, jadi skor di papan bisa lebih kecil dari di game (total bintang kini 87). Menaikkannya + menambah kolom kemajuan untuk dasbor guru = ubah aturan keamanan, perlu izin pemilik dulu.
+
+## Langkah berikutnya
+1. Uji di HP Android dan PC lab sungguhan.
+2. Enam game sisa: L3, L8, L9, L10, L11, L12.
+3. Dasbor guru, kode kelas resmi, panduan mengajar per game; lalu akses kode sekolah.
+4. Pembungkusan Play Store (Capacitor), ikon, kebijakan privasi.
+
+---
+# Riwayat
 
 ## Perubahan v0.6 (14 Des 2026)
 - **Game ke-4 Robot Cerdas** (kurikulum Level 7, AI dasar): robot pemilah sampah belajar dari contoh dengan k-tetangga terdekat (k=3). Layar: ban berjalan + robot pemindai + tempat sampah, dan "PETA OTAK ROBOT" (2 sensor = 2 sumbu, contoh = titik berwarna, saat ujian garis ke 3 contoh terdekat).

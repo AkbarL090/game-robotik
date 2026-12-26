@@ -1,17 +1,22 @@
 # Game Robotik — IQ Robotik Park
 
-Game edukasi robotik dari IQ Robotic School. Konsepnya "game dalam game": pemain menjalankan avatar robot di plaza, lalu masuk ke bangunan-bangunan permainan yang mengikuti kurikulum 12 level IQ Robotic.
+Game belajar robotik 3D dari IQ Robotic School, "game dalam game": pemain mengisi nama, merakit avatar robot, lalu menjelajah plaza berisi 12 gedung yang mengikuti 12 level kurikulum IQ Robotic.
 
-## Isi
-- **Bengkel Garis** (Level 5, line follower): rakit robot, kalibrasi sensor, program roda, uji di 4 lintasan.
-- **Lab Listrik** (Level 2, elektronika dasar): 5 tantangan rangkaian dengan simulasi hukum Ohm.
-- Studio Logika (Level 4) dan Robot Cerdas (Level 7): segera.
+**Main:** https://akbarl090.github.io/game-robotik/
 
-## Cara main
-Buka `index.html` di browser (HP atau komputer). Semua dalam satu file, tanpa instalasi.
+## Game yang sudah buka
+1. Kota Mini (Level 1): menyusun balok dan kartu arah
+2. Lab Listrik (Level 2): rangkaian listrik dengan simulasi hukum Ohm
+3. Studio Logika (Level 4): pemrograman blok
+4. Drone (Level 5): arah putar baling-baling dan latihan terbang
+5. Bengkel Garis (Level 6): rakit, kalibrasi, dan program robot pengikut garis
+6. Robot Cerdas (Level 7): melatih AI memilah sampah
 
-## File
-- `index.html`: seluruh game (HTML, CSS, JS)
-- `PROJECT_STATE.md`: catatan pengembangan, keputusan desain, hasil uji, dan langkah berikutnya
+Level 3, 8, 9, 10, 11, dan 12 segera menyusul. Setiap game yang tamat memberi sertifikat atas nama pemain. Nama lengkap hanya disimpan di perangkat pemain.
+
+## Untuk pengembang
+- Kode ada di `src/`. Rakit dengan `python3 build.py`, hasilnya `index.html`.
+- `three-iqr.js` berisi mesin 3D three.js (lisensi MIT). Font: Bungee, Kalam, Nunito (lisensi SIL OFL).
+- Catatan lengkap: `PROJECT_STATE.md`
 
 © IQ Robotic School · Batam
