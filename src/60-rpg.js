@@ -6,9 +6,9 @@ function lvOf(xp){let L=1;while(xp>=XP_AT(L+1))L++;return L}
 const TITLES=['','Perakit Pemula','Perakit Pemula','Teknisi Dasar','Teknisi Dasar','Insinyur Muda','Insinyur Muda','Ahli Robot','Ahli Robot','Profesor Robot'];
 const titleOf=L=>TITLES[Math.min(L,9)];
 const PARTS2={
-  body:[{id:'#ff5a1f',n:'Oranye IQ'},{id:'#2b59c3',n:'Biru Maskot',req:{lv:2}},{id:'#23804a',n:'Hijau PCB',req:{lv:3}},{id:'#ffc21a',n:'Kuning Pita',req:{lv:4}},{id:'#d6336c',n:'Merah Balok',req:{game:'kota'}},{id:'#6b3fa0',n:'Ungu Langit',req:{game:'drone'}},{id:'#e8e4da',n:'Putih Lab',req:{game:'lab'}},{id:'#3b4a5a',n:'Baja',req:{lv:5}},{id:'#00a6d6',n:'Biru Neon AI',req:{game:'ai'}}],
-  head:[{id:'kotak',n:'Kotak'},{id:'bulat',n:'Bulat',req:{lv:2}},{id:'tv',n:'Layar Lebar',req:{lv:4}},{id:'helm',n:'Helm Balap',req:{game:'lf'}}],
-  ant:[{id:'bola',n:'Bola LED'},{id:'baling',n:'Baling-baling',req:{game:'drone'}},{id:'petir',n:'Petir',req:{game:'lab'}},{id:'ganda',n:'Sensor Ganda',req:{game:'logic'}}],
+  body:[{id:'#ff5a1f',n:'Oranye IQ'},{id:'#2b59c3',n:'Biru Maskot',req:{lv:2}},{id:'#23804a',n:'Hijau PCB',req:{lv:3}},{id:'#ffc21a',n:'Kuning Pita',req:{lv:4}},{id:'#d6336c',n:'Merah Balok',req:{game:'kota'}},{id:'#6b3fa0',n:'Ungu Langit',req:{game:'drone'}},{id:'#e8e4da',n:'Putih Lab',req:{game:'lab'}},{id:'#3b4a5a',n:'Baja',req:{lv:5}},{id:'#00a6d6',n:'Biru Neon AI',req:{game:'ai'}},{id:'#3fb950',n:'Hijau Jalan',req:{game:'lampu'}},{id:'#7cff6b',n:'Hijau Kode',req:{game:'kode'}}],
+  head:[{id:'kotak',n:'Kotak'},{id:'bulat',n:'Bulat',req:{lv:2}},{id:'tv',n:'Layar Lebar',req:{lv:4}},{id:'helm',n:'Helm Balap',req:{game:'lf'}},{id:'proyek',n:'Helm Proyek',req:{game:'pabrik'}},{id:'toga',n:'Topi Wisuda',req:{game:'profesor'}}],
+  ant:[{id:'bola',n:'Bola LED'},{id:'baling',n:'Baling-baling',req:{game:'drone'}},{id:'petir',n:'Petir',req:{game:'lab'}},{id:'ganda',n:'Sensor Ganda',req:{game:'logic'}},{id:'gir',n:'Roda Gigi',req:{game:'lengan'}},{id:'radar',n:'Radar',req:{game:'agv'}}],
   move:[{id:'rantai',n:'Rantai'},{id:'roda',n:'Roda',req:{lv:3}},{id:'hover',n:'Melayang',req:{stars:30}}]
 };
 const SLOT_N={body:'Badan',head:'Kepala',ant:'Antena',move:'Penggerak'};

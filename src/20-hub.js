@@ -4,16 +4,16 @@
 const GAMES=[
   {lv:1,id:'kota',n:'Kota Mini',sub:'Balok & kartu perintah',fase:'Pemula',max:5,open:true,st:()=>gS('kota').stars,x:-20,row:0,col:0xc92a26,css:'#c92a26',learn:'menyusun bangunan yang kokoh, mengenal arah, dan menyusun langkah perintah secara berurutan'},
   {lv:2,id:'lab',n:'Lab Listrik',sub:'Elektronika dasar',fase:'Pemula',max:5,open:true,st:()=>labS().stars,x:-7.8,row:0,col:0x2f6fb0,css:'#2f6fb0',learn:'merangkai rangkaian seri dan paralel, memilih resistor, serta memakai saklar, LED, dan motor dengan aman'},
-  {lv:3,id:'lampu',n:'Lampu Merah',sub:'Traffic light Arduino',fase:'Pemula',max:5,open:false,x:7.8,row:0,col:0x23804a,css:'#23804a'},
+  {lv:3,id:'lampu',n:'Lampu Merah',sub:'Traffic light Arduino',fase:'Pemula',max:5,open:true,st:()=>gS('lampu').stars,x:7.8,row:0,col:0x23804a,css:'#23804a',learn:'merangkai LED ke Arduino, memprogram lampu berurutan, dan mengatur lampu lalu lintas yang aman di persimpangan'},
   {lv:4,id:'logic',n:'Studio Logika',sub:'Mobil robot & sensor jarak',fase:'Dasar',max:5,open:true,st:()=>lgS().stars,x:20,row:0,col:0xb8860b,css:'#b8860b',learn:'menyusun program dengan urutan, perulangan, dan percabangan memakai sensor jarak'},
   {lv:5,id:'drone',n:'Drone',sub:'Rakit & terbangkan drone',fase:'Dasar',max:5,open:true,st:()=>gS('drone').stars,x:20,row:1,col:0x6b3fa0,css:'#6b3fa0',learn:'mengenal bagian drone dan arah putar baling-baling, serta menerbangkannya dengan stabil dan aman'},
   {lv:6,id:'lf',n:'Bengkel Garis',sub:'Robot pengikut garis',fase:'Dasar',max:4,open:true,st:()=>S.stars,x:7.8,row:1,col:0xff5a1f,css:'#ff5a1f',learn:'merakit robot pengikut garis, mengkalibrasi sensor inframerah, dan mengatur kecepatan dua motor'},
   {lv:7,id:'ai',n:'Robot Cerdas',sub:'AI dasar',fase:'Menengah',max:5,open:true,st:()=>aiS().stars,x:-7.8,row:1,col:0x0a8fb8,css:'#0a8fb8',learn:'melatih AI dengan contoh, membersihkan data yang keliru, dan memilih sensor yang tepat'},
-  {lv:8,id:'lengan',n:'Lengan Robot',sub:'Mekatronika menengah',fase:'Menengah',max:5,open:false,x:-20,row:1,col:0xd98a00,css:'#d98a00'},
-  {lv:9,id:'kode',n:'Kode Lanjut',sub:'Pemrograman lanjutan',fase:'Menengah',max:5,open:false,x:-20,row:2,col:0x3b4a5a,css:'#3b4a5a'},
-  {lv:10,id:'agv',n:'Gudang AGV',sub:'Sistem robot otonom',fase:'Lanjut',max:5,open:false,x:-7.8,row:2,col:0x23804a,css:'#23804a'},
-  {lv:11,id:'pabrik',n:'Pabrik Pintar',sub:'Robot industri & AI',fase:'Lanjut',max:5,open:false,x:7.8,row:2,col:0x8a5a2b,css:'#8a5a2b'},
-  {lv:12,id:'profesor',n:'Lab Profesor',sub:'Riset & profesional',fase:'Profesor',max:5,open:false,x:20,row:2,col:0x1d2b5e,css:'#1d2b5e'}
+  {lv:8,id:'lengan',n:'Lengan Robot',sub:'Mekatronika menengah',fase:'Menengah',max:5,open:true,st:()=>gS('lengan').stars,x:-20,row:1,col:0xd98a00,css:'#d98a00',learn:'menghitung perbandingan gigi, menggerakkan sendi servo, dan merekam gerakan lengan robot dengan aman'},
+  {lv:9,id:'kode',n:'Kode Lanjut',sub:'Pemrograman lanjutan',fase:'Menengah',max:5,open:true,st:()=>gS('kode').stars,x:-20,row:2,col:0x3b4a5a,css:'#3b4a5a',learn:'memakai perulangan bersarang, interupsi, penjadwalan tugas, dan mesin keadaan pada program robot'},
+  {lv:10,id:'agv',n:'Gudang AGV',sub:'Sistem robot otonom',fase:'Lanjut',max:5,open:true,st:()=>gS('agv').stars,x:-7.8,row:2,col:0x23804a,css:'#23804a',learn:'menghitung odometri, menyetel PID, merencanakan rute, dan mengatur lalu lintas robot AGV di gudang'},
+  {lv:11,id:'pabrik',n:'Pabrik Pintar',sub:'Robot industri & AI',fase:'Lanjut',max:5,open:true,st:()=>gS('pabrik').stars,x:7.8,row:2,col:0x8a5a2b,css:'#8a5a2b',learn:'memprogram logika PLC, waktu tunda, ambang kamera AI, keselamatan kerja, dan keseimbangan lini produksi'},
+  {lv:12,id:'profesor',n:'Lab Profesor',sub:'Riset & profesional',fase:'Profesor',max:5,open:true,st:()=>gS('profesor').stars,x:20,row:2,col:0x1d2b5e,css:'#1d2b5e',learn:'merancang percobaan yang adil, menggabungkan data sensor, melatih model AI, memetakan ruang, dan menulis hasil riset'}
 ];
 function gS(id){if(!S.g)S.g={};if(!S.g[id])S.g[id]={unlocked:1,stars:{},lv:1};return S.g[id]}
 const gameOf=id=>GAMES.find(g=>g.id===id);
@@ -54,19 +54,23 @@ function mkAvatar(c){
   if(c.head==='bulat'){hd.add(sph(.55,INK,0,.45,0,0));const f=sph(.47,0x2b2925,0,.45,.13,0);hd.add(f);ez=.57;ey=.47;top=.98}
   else if(c.head==='tv'){hd.add(rbox(1.5,.86,.62,INK,0,.43,0,.1,0));scr(1.3,.66,.31,0x1d3f8f);ez=.36;top=.86}
   else if(c.head==='helm'){hd.add(half(.68,B,0,.12,0,.05),box(1.34,.1,1.34,0xffffff,0,.1,0,.03));ey=.36;hd.add(rbox(.96,.36,.24,0x2b2925,0,ey,.54,.08,.03));ez=.68;top=.8}
-  else{hd.add(rbox(1.16,.86,.74,INK,0,.43,0,.12,0));scr(.96,.62,.37,0x2b2925);ez=.42}
+  else{hd.add(rbox(1.16,.86,.74,INK,0,.43,0,.12,0));scr(.96,.62,.37,0x2b2925);ez=.42;
+    if(c.head==='proyek'){hd.add(half(.6,0xffc21a,0,.84,0,.03),cyl(.74,.76,.08,0xffc21a,0,.86,.06,24,.03),box(.16,.5,1.02,0xffe28a,0,1.08,0,0));top=1.42}
+    if(c.head==='toga'){hd.add(box(.8,.24,.62,0x1d2b5e,0,.96,0,.03));const t=box(1.3,.08,1.3,0x1d2b5e,0,1.12,0,.03);t.rotation.y=.5;hd.add(t,cyl(.02,.02,.5,0xffc21a,.62,.9,.3,6,0),sph(.08,0xffc21a,.62,.64,.3,.015));top=1.14}}
   const ec=c.head==='tv'?0x9fe8ff:0xffd23f;[-.22,.22].forEach(x=>{const e=new T3.Mesh(new T3.SphereGeometry(.115,12,10),glowMat(ec));e.scale.set(1,1.45,.4);e.position.set(x,ey,ez);hd.add(e);P.eyes.push(e)});P.ey=ey;
   const an=new T3.Group();an.position.y=top;hd.add(an);P.ant=an;
   if(c.ant==='ganda')[-1,1].forEach(s=>{const a=cyl(.03,.03,.42,INK,s*.24,.2,0,8,0);a.rotation.z=-s*.25;an.add(a,sph(.11,0x9fe8ff,s*.3,.44,0,.03))});
   else{an.add(cyl(.035,.035,.4,INK,0,.2,0,8,0));
     if(c.ant==='baling'){const b=box(1,.05,.16,0xff5a1f,0,.42,0,.03);an.add(b,sph(.07,INK,0,.44,0,0));P.spin=b}
     else if(c.ant==='petir')an.add((()=>{const z=grp(box(.12,.3,.1,0xffd23f,.05,.58,0,.03),box(.12,.3,.1,0xffd23f,-.05,.4,0,.03));z.rotation.z=.35;return z})());
+    else if(c.ant==='gir'){const w=grp(cyl(.22,.22,.1,0xffc21a,0,0,0,16,.02));for(let i=0;i<8;i++){const a=i/8*6.283,b=box(.1,.1,.1,0xffc21a,Math.cos(a)*.26,0,Math.sin(a)*.26,.015);b.rotation.y=-a;w.add(b)}w.rotation.x=Math.PI/2;w.position.y=.55;an.add(w)}
+    else if(c.ant==='radar'){const d=grp(half(.26,0x9fe8ff,0,0,0,.03),sph(.06,0xff5a1f,0,.0,0,0));d.rotation.x=Math.PI;d.position.y=.66;const w=grp(d);an.add(w);P.spin=w;P.slow=1}
     else{const b=sph(.13,0xff5a1f,0,.46,0,.03);an.add(b)}}
   g.traverse(m=>{if(m.isMesh&&!m.userData.ink&&m.material.isMeshToonMaterial)m.castShadow=true});
   return P}
 function animAvatar(P,o,dt){const w=Math.sin(o.walk);P.arms[0].rotation.x=o.moving?w*.7:Math.sin(hubT*2)*.06;P.arms[1].rotation.x=o.moving?-w*.7:-Math.sin(hubT*2)*.06;
   P.up.position.y=P.hover?.28+Math.sin(hubT*3)*.08:o.moving?Math.abs(w)*.06:Math.sin(hubT*2)*.012;P.head.rotation.z=o.moving?w*.04:Math.sin(hubT*1.3)*.03;
-  if(P.spin)P.spin.rotation.y+=dt*16;if(P.c.move==='roda'&&o.moving)P.wheels.forEach(x=>x.rotation.x+=dt*9);const b=o.blink<0?.15:1.45;P.eyes.forEach(e=>e.scale.y=b)}
+  if(P.spin)P.spin.rotation.y+=dt*(P.slow?2:16);if(P.c.move==='roda'&&o.moving)P.wheels.forEach(x=>x.rotation.x+=dt*9);const b=o.blink<0?.15:1.45;P.eyes.forEach(e=>e.scale.y=b)}
 /* potret avatar 3D untuk kartu, garasi, dan papan peringkat */
 const PT3={};
 function portrait3(cv,cx,c,rot){

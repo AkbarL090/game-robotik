@@ -7,6 +7,7 @@ function frame(ts){
   else if(screen==='ai')aiFrame(dt);
   else if(screen==='kota')kotaFrame(dt);
   else if(screen==='drone')droneFrame(dt);
+  else if(GM[screen])GM[screen].frame(dt);
   else{
     if(running){const sub=10;for(let i=0;i<sub;i++){const res=simStep(robot,dt/sub);if(res){finishRun(res);break}}
       const tr=robot.trail;if(!tr.length||Math.hypot(robot.x-tr[tr.length-1][0],robot.y-tr[tr.length-1][1])>5)tr.push([robot.x,robot.y]);

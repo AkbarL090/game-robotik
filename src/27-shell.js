@@ -8,10 +8,12 @@ function mkShell(id,levels,load){
   <main class="lfmain"><section class="stagewrap"><div class="mat m3"><div class="hud3"></div></div></section><aside class="board"><div class="mentor"><svg viewBox="0 0 120 136" aria-hidden="true"></svg><div class="bub" role="status"></div></div><ul class="goals"></ul><div class="pane ctl"></div><div class="res" hidden role="status"></div></aside></main>`;
   const q=s=>el.querySelector(s),X={id,el,mat:q('.mat'),hud:q('.hud3'),ctl:q('.ctl'),res:q('.res'),cur:levels[0],done:false,goals:[]};
   X.say=(t,m='idle')=>{const b=q('.bub');if(b.textContent===t)return;voc(t);b.textContent=t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');q('.mentor svg').innerHTML=mascotSVG(m)};
+  X.hush=(t,m)=>{q('.bub').textContent=t;q('.mentor svg').innerHTML=mascotSVG(m)};
   X.goal=a=>{X.goals=a;q('.goals').innerHTML=a.map(g=>`<li class="${g.ok?'ok':''}"><i></i>${g.t}</li>`).join('')};
   X.tick=i=>{if(X.goals[i]&&!X.goals[i].ok){X.goals[i].ok=true;X.goal(X.goals);SFX.ok()}};
   X.tabs=()=>{const s=st();q('.lvls').innerHTML=levels.map((l,i)=>{const lock=l.id>s.unlocked;return`<button data-l="${l.id}" style="--r:${[-1.5,1,-.5,1.5,-1][i%5]}deg" aria-current="${l.id===X.cur.id}" ${lock?'disabled':''}>${l.id}. ${l.name}<small>${lock?'TERKUNCI':miniStars(s.stars[l.id]||0)}</small></button>`}).join('')};
-  X.go=i=>{const s=st();s.lv=i;save();X.cur=levels[i-1];X.done=false;X.res.hidden=true;X.tabs();load(X.cur)};
+  X.tabIn=()=>{const n=q('.lvls'),a=n.querySelector('[aria-current=true]');if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-24};
+  X.go=i=>{const s=st();s.lv=i;save();X.cur=levels[i-1];X.done=false;X.res.hidden=true;X.tabs();X.tabIn();load(X.cur)};
   X.enter=()=>{G3.mount(X.mat);const s=st();X.go(Math.min(s.lv||1,s.unlocked))};
   X.fail=(what,tip,btn)=>{SFX.fail();X.say(tip,'worry');X.res.hidden=false;X.res.innerHTML=`<b>${what}</b><span class="tip">${tip}</span>${btn?`<div class="row" style="margin-top:10px"><button class="go">${btn[0]}</button></div>`:''}`;if(btn)X.res.querySelector('button').onclick=()=>{X.res.hidden=true;btn[1]()};if(innerWidth<900)X.res.scrollIntoView({block:'nearest',behavior:'smooth'})};
   X.win=(n,head,tip,say)=>{if(X.done)return;X.done=true;const s=st(),i=X.cur.id,p=s.stars[i]||0,last=i>=levels.length;if(p<n)s.stars[i]=n;if(i===s.unlocked&&!last)s.unlocked++;save();SFX.win();musDuck();setTimeout(SFX.stampS,350);X.say(say,'happy');

@@ -22,7 +22,7 @@ let syncT=0,syncing=false;
 function netSync(){if(!netOn()||!net().kelas)return;clearTimeout(syncT);syncT=setTimeout(doSync,600)}
 async function doSync(){
   if(syncing)return;syncing=true;
-  try{const t=await idToken(),N=net(),R=rpg(),d={name:(R.name||'KAMU').slice(0,12),kelas:N.kelas,sekolah:N.kelas.split('-')[0],xp:Math.min(3000,R.xp),lv:lvOf(R.xp),stars:Math.min(57,totalStars()),ava:JSON.stringify(R.ava).slice(0,200)};
+  try{const t=await idToken(),N=net(),R=rpg(),d={name:(R.name||'KAMU').slice(0,12),kelas:N.kelas,sekolah:N.kelas.split('-')[0],xp:Math.min(8000,R.xp),lv:lvOf(R.xp),stars:Math.min(180,totalStars()),ava:JSON.stringify(R.ava).slice(0,200),prog:GAMES.map(g=>doneCount(g)+'/'+starSum(g)).join(',')};
     const fields={};for(const k in d)fields[k]=fv(d[k]);fields.t={timestampValue:new Date().toISOString()};
     const mask=Object.keys(fields).map(k=>'updateMask.fieldPaths='+k).join('&');
     const r=await fetch(`${FS()}/players/${N.uid}?${mask}`,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({fields})});
@@ -47,18 +47,21 @@ $('lbClose').onclick=()=>{$('lb').classList.add('out');setTimeout(()=>{$('lb').h
 $('lbTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lbTab=b.dataset.t;SFX.click();renderBoardUI()});
 function medal(i){const c=['#ffc21a','#c7cdd3','#d08a4a'][i];return c?`<span class="md" style="background:${c}">${i+1}</span>`:`<span class="md n">${i+1}</span>`}
 async function renderBoardUI(){
-  $('lbTabs').innerHTML=[['kelas','KELAS SAYA'],['sekolah','ANTAR-SEKOLAH']].map(([k,n])=>`<button data-t="${k}" aria-current="${k===lbTab}">${n}</button>`).join('');
+  $('lbTabs').innerHTML=[['kelas','KELAS SAYA'],['maju','KEMAJUAN'],['sekolah','ANTAR-SEKOLAH']].map(([k,n])=>`<button data-t="${k}" aria-current="${k===lbTab}">${n}</button>`).join('');
   const body=$('lbBody'),N=net();
   if(!netOn()){body.innerHTML='<p class="fact">Papan peringkat sedang disiapkan. Segera aktif.</p>';return}
-  if(lbTab==='kelas'&&!N.kelas){body.innerHTML=`<div class="join"><p class="fact">Masukkan kode kelas dari tutor IQ Robotic, misalnya <b>SDMP-5A</b>. Kamu akan bersaing dengan teman sekelas.</p>
+  if(lbTab!=='sekolah'&&!N.kelas){body.innerHTML=`<div class="join"><p class="fact">Masukkan kode kelas dari tutor IQ Robotic, misalnya <b>SDMP-5A</b>. Kamu akan bersaing dengan teman sekelas.</p>
     <div class="row"><input id="kodeIn" maxlength="17" placeholder="KODE-KELAS" autocomplete="off" spellcheck="false" aria-label="Kode kelas"><button class="go" id="kodeGo">GABUNG</button></div>
-    <p class="mini">Yang disimpan hanya nama robot, kode kelas, XP, bintang, dan tampilan avatar. Tidak ada nama asli atau nomor HP.</p></div>`;
+    <p class="mini">Yang disimpan hanya nama robot, kode kelas, XP, bintang, game yang tamat, dan tampilan avatar. Tidak ada nama asli atau nomor HP.</p></div>`;
     $('kodeIn').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g,'')});
     $('kodeGo').onclick=async()=>{const k=$('kodeIn').value.trim();if(!KODE_RE.test(k)){$('kodeIn').classList.remove('shake');void $('kodeIn').offsetWidth;$('kodeIn').classList.add('shake');SFX.bad();return}
       N.kelas=k;save();SFX.boot();$('kodeGo').disabled=true;$('kodeGo').textContent='MENYAMBUNG…';await doSync();renderBoardUI()};return}
   body.innerHTML='<p class="fact">Memuat papan…</p>';
   try{
-    if(lbTab==='kelas'){const rows=await classBoard(N.kelas);const me=rows.findIndex(r=>r.id===N.uid);
+    if(lbTab==='maju'){const rows=(await classBoard(N.kelas)).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+      body.innerHTML=`<div class="lbhead"><b>${esc(N.kelas)}</b><span>${rows.length} pemain</span></div><p class="mini">Untuk guru: angka = tantangan yang sudah lulus di tiap level. Hijau berarti gamenya tamat.</p>
+      <div class="prog12"><table><thead><tr><th>Robot</th>${GAMES.map(g=>`<th title="${g.n}">L${g.lv}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>{const P=String(r.prog||'').split(',');return`<tr><td>${esc(r.name)}</td>${GAMES.map((g,i)=>{const d=parseInt(P[i])||0;return`<td class="${d>=g.max?'f':d?'p':''}">${r.prog?d:'–'}</td>`}).join('')}</tr>`}).join('')}</tbody></table></div>${rows.length?'':'<p class="fact">Belum ada pemain.</p>'}`}
+    else if(lbTab==='kelas'){const rows=await classBoard(N.kelas);const me=rows.findIndex(r=>r.id===N.uid);
       body.innerHTML=`<div class="lbhead"><b>${esc(N.kelas)}</b><span>${rows.length} pemain</span><button id="kodeX">GANTI KELAS</button></div>
       <ol class="lbl2">${rows.slice(0,50).map((r,i)=>`<li class="${r.id===N.uid?'me':''}">${medal(i)}<canvas data-ava='${esc(r.ava||'{}')}'></canvas><span class="nm">${esc(r.name)}<small>LV ${r.lv} · ${esc(titleOf(r.lv))}</small></span><span class="st">${r.stars}★</span><span class="xp">${r.xp} XP</span></li>`).join('')}</ol>
       ${me>=50?`<p class="fact">Posisimu: ${me+1}</p>`:''}${rows.length?'':'<p class="fact">Belum ada pemain. Jadilah yang pertama!</p>'}

@@ -140,14 +140,16 @@ const STAR='<svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6 .7-4.5 4.1 1.2 6
 
 /* ================= SCREEN SWITCH (rolling shutter) ================= */
 let screen='hub';
-const SCREENS=['hub','lf','lab','logic','ai','kota','drone'];
-function goScreen(to){if(!G3.ok&&(to==='kota'||to==='drone'))return;
+const SCREENS=['hub','lf','lab','logic','ai','kota','drone','lampu','lengan','kode','agv','pabrik','profesor'];
+const need3D=id=>['kota','drone','lampu','lengan','kode','agv','pabrik','profesor'].includes(id);
+const TEMA={lampu:'kota',lengan:'lf',kode:'logic',agv:'drone',pabrik:'lf',profesor:'ai'};
+function goScreen(to){if(!G3.ok&&need3D(to))return;
   const sh=$('shutter');SFX.shutter();sh.classList.add('down');vocStop();
   setTimeout(()=>{
     SCREENS.forEach(k=>$(k).hidden=to!==k);if(to!=='hub'&&intro.on){$('intro').hidden=true;intro.on=false}screen=to;stopRun();humStop();stopLg();
-    const sc=$(to);sc.classList.remove('enter');void sc.offsetWidth;if(to!=='hub')sc.classList.add('enter');music(to==='hub'?'plaza':MUSIC[to]?to:'plaza');
+    const sc=$(to);sc.classList.remove('enter');void sc.offsetWidth;if(to!=='hub')sc.classList.add('enter');music(to==='hub'?'plaza':MUSIC[TEMA[to]||to]?TEMA[to]||to:'plaza');
     if(to==='hub'){G3.mount($('hubc'));hubUI();hubReturn()}
-    else{G3.unmount();({lf:lfEnter,lab:labEnter,logic:lgEnter,ai:aiEnter,kota:kotaEnter,drone:droneEnter})[to]()}
+    else{G3.unmount();(GM[to]?GM[to].enter:{lf:lfEnter,lab:labEnter,logic:lgEnter,ai:aiEnter,kota:kotaEnter,drone:droneEnter}[to])()}
     setTimeout(()=>sh.classList.remove('down'),120);
   },430);
 }

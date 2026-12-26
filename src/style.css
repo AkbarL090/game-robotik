@@ -397,3 +397,45 @@ p.mini{text-decoration:none}
   .hint{bottom:18px}
 }
 @media (max-width:620px){#intro .ttl p{font-size:16px}}
+/* ===== alat game 3, 8-12 ===== */
+#lampu{background:#3e5a4a;background-image:repeating-linear-gradient(90deg,#ffffff0a 0 3px,transparent 3px 60px)}
+#lengan{background:#7a5a24;background-image:repeating-linear-gradient(45deg,#0000 0 30px,#0000001a 30px 34px)}
+#kode{background:#23302a;background-image:repeating-linear-gradient(0deg,#ffffff08 0 2px,transparent 2px 26px)}
+#agv{background:#35505c;background-image:repeating-linear-gradient(90deg,#ffffff0d 0 2px,transparent 2px 54px),repeating-linear-gradient(0deg,#ffffff0d 0 2px,transparent 2px 54px)}
+#pabrik{background:#5a4632;background-image:repeating-linear-gradient(135deg,#0000 0 40px,#00000018 40px 80px)}
+#profesor{background:#27356b;background-image:radial-gradient(#ffffff16 2px,transparent 2.4px);background-size:34px 34px}
+#lampu,#lengan,#kode,#agv,#pabrik,#profesor{display:flex;flex-direction:column}
+.sld{display:block;background:#fffbe8;border:3px solid var(--ink);padding:7px 11px 3px}
+.sld span{display:flex;justify-content:space-between;font:800 15px Nunito}.sld b{font:400 16px Bungee}
+.sld input{width:100%;height:32px}
+.opt{display:flex;flex-direction:column;gap:5px}.opt>span{font:800 15px Nunito}
+.opt>div{display:flex;flex-wrap:wrap;gap:7px}.opt button{flex:1 1 auto;min-width:62px;padding:8px 9px;background:#fffbe8;font:800 15px Nunito;min-height:46px}
+.opt button[aria-pressed=true]{background:var(--tape);outline:4px solid var(--orange)}
+.code{background:#16211b;border:3px solid var(--ink);padding:10px 8px;color:#d6f5dd;font:700 15px/1.2 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
+.code .ln{padding:3px 0 3px calc(var(--in)*7px);white-space:nowrap;min-height:28px;display:flex;align-items:center;gap:5px}
+.code em{font-style:normal;color:#ffb86b}.code i{font-style:normal;color:#86a690}
+.code .ln.act{background:#ffd23f2e;outline:2px solid var(--tape)}
+.tok{font:700 15px ui-monospace,Menlo,Consolas,monospace;background:var(--tape);color:var(--ink);border:2px solid #fff;padding:4px 5px;min-height:36px;max-width:min(290px,62vw);border-radius:0}
+.tok:focus-visible{outline:3px solid var(--orange)}
+.gph{position:absolute;right:10px;top:10px;width:min(46%,270px);height:104px;background:#1b1a17d9;border:3px solid #fff;pointer-events:none}
+.gph canvas{width:100%;height:100%;display:block}.gph span{position:absolute;left:7px;top:3px;font:400 12px Bungee;color:var(--tape)}
+.bars{display:flex;flex-direction:column;gap:4px;min-width:150px;font:800 13px Nunito}.bars div{display:grid;grid-template-columns:auto 1fr;gap:7px;align-items:center}.bars u{display:block;height:13px;border:2px solid #fff;text-decoration:none}.bars u i{display:block;height:100%;background:#3fd06a}
+.seq{border-collapse:separate;border-spacing:4px;width:100%;table-layout:fixed}.seq th{font:800 13px Nunito;text-align:left;width:66px;padding:0}.seq td{padding:0}
+.seq button{width:100%;min-height:36px;padding:0;background:#2b2925;box-shadow:none;min-width:0}.seq button.on{background:var(--c);box-shadow:0 0 10px var(--c)}
+.seq .cur button{outline:3px solid var(--tape)}.seq .dur{display:flex;align-items:center;justify-content:space-between;font:400 14px Bungee}.seq .dur button{width:32px;min-height:34px;background:#fff;font:800 18px Nunito}
+.seq thead th{text-align:center;width:auto;font:400 13px Bungee}.seq thead th.cur{background:var(--tape)}
+.cable{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.cable button{display:flex;align-items:center;gap:9px;background:#fffbe8;text-align:left;padding:8px;font:800 15px Nunito}.cable i{width:26px;height:26px;border-radius:50%;background:var(--c);border:3px solid var(--ink);flex:none}.cable small{display:block;font:800 12px Nunito;color:#5b5648}
+.cable button[aria-pressed=true]{background:var(--tape);outline:4px solid var(--orange)}
+.poses{display:flex;flex-wrap:wrap;gap:7px;background:#22201c;border:3px solid var(--ink);padding:9px;min-height:66px}.poses button{min-width:50px;padding:6px 8px;background:#fffbe8;font:400 14px Bungee;box-shadow:none}.poses button.act{background:var(--orange)}.poses p{color:#e8dcc0;margin:0;font:700 16px Kalam}
+.stepn{display:flex;gap:7px;align-items:center}.stepn button{flex:1;min-height:52px;padding:0;font:800 17px Nunito;background:#fffbe8}.stepn output{flex:1.6;text-align:center;font:400 28px Bungee;background:#16211b;color:#7cff6b;border:3px solid var(--ink);padding:6px 0 2px}
+.facts{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px}.facts li{background:#fffbe8;border:3px solid var(--ink);padding:6px 9px;font:800 13px/1.25 Nunito}.facts b{display:block;font:400 18px Bungee}
+.paper{background:#fff;border:3px solid var(--ink);padding:14px 16px;font:600 14px/1.45 Nunito;color:#1b1a17}.paper h3{margin:0 0 4px;font:900 17px/1.2 Nunito;text-align:center}.paper p{margin:0 0 7px}.paper .by{text-align:center;color:#5b5648}
+.prog12{overflow-x:auto}.prog12 table{border-collapse:collapse;font:800 13px Nunito;width:100%}.prog12 th,.prog12 td{border:2px solid var(--ink);padding:5px 6px;text-align:center;background:#fffbe8}.prog12 th{background:var(--ink);color:#fff;font:400 12px Bungee}.prog12 td:first-child,.prog12 th:first-child{text-align:left;position:sticky;left:0}.prog12 td.f{background:#7fd694}.prog12 td.p{background:#ffe28a}
+@media (max-width:900px),(max-aspect-ratio:1/1){#lampu,#lengan,#kode,#agv,#pabrik,#profesor{overflow:auto;display:block}:is(#lampu,#lengan,#kode,#agv,#pabrik,#profesor) .mat{aspect-ratio:7/5.8}}
+@media (min-width:901px) and (min-aspect-ratio:1/1){:is(#lampu,#lengan,#kode,#agv,#pabrik,#profesor) .stagewrap{align-items:stretch}:is(#lampu,#lengan,#kode,#agv,#pabrik,#profesor) .mat{width:100%;height:100%;aspect-ratio:auto}}
+@media (max-width:620px){.gph{width:44%;height:82px}}
+.seq button:disabled{opacity:1}
+.board>*{flex-shrink:0}
+#lb .mbox:has(.prog12){width:min(760px,100%)}
+/* HP tegak: panggung tetap terlihat saat panel digulir */
+@media (max-width:900px) and (max-aspect-ratio:1/1){.screen:not(#hub) .stagewrap{position:sticky;top:0;z-index:4}.screen:not(#hub) .mat{box-shadow:0 6px 0 #0000004d}}
