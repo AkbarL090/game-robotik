@@ -1,6 +1,18 @@
 # PROJECT_STATE — IQ Robotik Park (game edukasi robotik)
 
-Terakhir diperbarui: 1 Jan 2027 · Versi: v1.3 uji coba (Level 6 baru sesuai modul)
+Terakhir diperbarui: 1 Jan 2027 · Versi: v1.4 uji coba (Ruang Guru)
+
+## Perubahan v1.4 (1 Jan 2027, disetujui pemilik: admin yang mendaftarkan guru)
+- **Ruang Guru** = `guru.html` (berdiri sendiri, tidak ikut build.py): https://akbarl090.github.io/game-robotik/guru.html . Guru masuk dengan akun Google yang sudah didaftarkan admin. Isi: buku nilai per siswa per level, misi yang paling sering gagal, rincian siswa, unduh Excel, isi nama siswa, tutup/buka kelas, keluarkan siswa, panduan mengajar per pertemuan modul. Tombol "Lihat contoh kelas" jalan tanpa login.
+- **Admin** (tab Admin di halaman yang sama): daftarkan sekolah (kode 2-8 huruf/angka) -> daftarkan guru (email Google) -> salin undangan. Sekolah atau guru bisa dihentikan; kelas sekolah yang dihentikan tidak menerima nilai baru. Ini dasar langganan sekolah nanti.
+- **Menambah admin:** hanya lewat konsol Firebase > Firestore > koleksi `admin` > Add document, ID = email Google huruf kecil. Jangan menulis email admin di repo publik.
+- **Kode kelas resmi** `SEKOLAH-KELAS` (mis. SDMP-5A), dibuat guru. Siswa mengisi kode + **nomor absen** di PAPAN PERINGKAT game. Kode yang tidak terdaftar ditolak.
+- **Nama asli siswa tidak pernah dikirim ke server.** Nama yang diisi guru hanya tersimpan di peramban guru itu; pindah laptop berarti mengisi lagi. Server hanya menyimpan nomor absen, nama robot, XP, nilai, dan jumlah gagal.
+- Data Firestore: `admin/{email}`, `guru/{email}` {nama, sekolah, aktif, t}, `sekolah/{KODE}` {nama, aktif, t}, `kelas/{KODE}` {nama, g, aktif, t}, `kelas/{KODE}/rapor/{uid}` {absen, robot, xp, det, t}; `players/{uid}` tetap papan peringkat publik. Format `det`: `level:nilai.gagal,nilai.gagal;...`.
+- Aturan `firestore.rules` SUDAH diterbitkan ke proyek iq-robotik-park (1 Jan 2027 22:29). Login Google dinyalakan; domain `akbarl090.github.io` diizinkan. Mengubah aturan: edit berkas, uji di emulator, tempel di konsol > Rules > Publish.
+- `26-nilai.js` mencatat jumlah gagal per misi di `S.gg`. Tab KEMAJUAN di game dihapus (pindah ke Ruang Guru).
+- Uji: 59 uji aturan dan alur penuh admin -> guru -> siswa -> nilai di emulator, tanpa error. Excel dibuka di LibreOffice. Level 1-6 dimainkan ulang otomatis. **Belum:** jendela login Google yang asli, HP sungguhan, Safari, kelas sungguhan.
+- Panduan mengajar Level 1-2 belum dikaitkan ke pertemuan karena modulnya belum ada.
 
 ## Perubahan v1.3 (1 Jan 2027, permintaan pemilik)
 - **Level 6 dibuat ulang: ROBOT CERDAS** (id tetap `lf`, file 73a-cerdas.js misi 1-5, 73b-cerdas.js misi 6-9) sesuai "Modul IQ Robotik Level 6" + "Modul Praktikum Level 6" (16 pertemuan). Menggantikan Bengkel Garis. 9 misi:
@@ -98,12 +110,13 @@ Terakhir diperbarui: 1 Jan 2027 · Versi: v1.3 uji coba (Level 6 baru sesuai mod
 
 ## Batas yang perlu diingat
 - Skor papan peringkat dihitung di perangkat pemain, jadi masih bisa dicurangi oleh yang paham teknis. Validasi di server perlu paket Firebase berbayar.
-- Kode kelas masih bebas asal formatnya benar; belum ada daftar resmi.
+- Nilai dan nomor absen dikirim dari perangkat siswa: siswa bisa salah mengisi nomor absen atau curang. Guru bisa mengeluarkan siswa yang salah masuk. Untuk latihan, bukan nilai rapor resmi.
+- Satu perangkat = satu siswa. HP/PC yang dipakai bergantian butuh profil ganda (belum ada).
 - Tanpa WebGL hanya Lab Listrik yang jalan (dari level yang terbuka).
 
 ## Langkah berikutnya
 1. Uji dengan siswa sungguhan di HP Android dan PC lab, catat tantangan yang macet.
-2. Panduan mengajar per game, daftar kode kelas resmi, lalu akses dengan kode sekolah.
+2. Setelah Ruang Guru dicoba satu sekolah: kunci level berdasarkan kode sekolah (langganan).
 3. Keputusan pemilik yang belum dijawab: alur cerita, buku komponen, kaitan ke IQ Robot Kit, lomba mingguan, tanggal target.
 4. Pembungkusan Play Store.
 

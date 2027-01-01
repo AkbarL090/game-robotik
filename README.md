@@ -23,6 +23,12 @@ Level 1 sampai 6 sudah terbuka. Level 7 sampai 12 masih terkunci. Level 1–2 un
 
 Setiap game yang tamat memberi sertifikat atas nama pemain, ditambah satu sertifikat akhir. Nama lengkap hanya disimpan di perangkat pemain.
 
+## Ruang Guru
+
+https://akbarl090.github.io/game-robotik/guru.html
+
+Guru yang sudah didaftarkan IQ Robotic masuk dengan akun Google, membuat kode kelas, lalu melihat nilai siswa, misi yang paling sering gagal, dan panduan mengajar. Siswa bergabung dengan kode kelas dan nomor absen. Nama asli siswa tidak dikirim ke server.
+
 ## Suara pemandu
 Rekaman di folder `suara/` dibuat dengan ElevenLabs (https://elevenlabs.io), paket gratis: wajib mencantumkan sumber dan tidak boleh dipakai untuk tujuan komersial. Sebelum game dijual, buat ulang rekamannya dengan paket berbayar.
 
@@ -30,6 +36,7 @@ Rekaman di folder `suara/` dibuat dengan ElevenLabs (https://elevenlabs.io), pak
 - Kode ada di `src/`. Rakit dengan `python3 build.py`, hasilnya `index.html`.
 - Buka lewat server lokal (`python3 -m http.server`), bukan klik dua kali `index.html`, supaya rekaman suara bisa dimuat.
 - `three-iqr.js` berisi mesin 3D three.js (lisensi MIT). Font: Bungee, Kalam, Nunito (lisensi SIL OFL).
+- `guru.html` berdiri sendiri; `firestore.rules` adalah aturan keamanan basis datanya.
 - Catatan lengkap: `PROJECT_STATE.md`
 
 © IQ Robotic School · Batam
