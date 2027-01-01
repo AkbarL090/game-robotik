@@ -8,7 +8,7 @@ const PRED=v=>v>=85?'Mahir':v>=70?'Cukup':'Mulai berkembang';
 const NLB={3:[100,90],2:[89,75],1:[74,60]};
 let NF={k:'',n:0};
 const nlLv=()=>screen==='lab'?LB.id:screen==='ai'?AL.id:gS(screen).lv;
-function nlFail(){if(screen==='hub')return;const k=screen+':'+nlLv();if(NF.k!==k)NF={k,n:0};NF.n++}
+function nlFail(){if(screen==='hub')return;const k=screen+':'+nlLv();if(NF.k!==k)NF={k,n:0};NF.n++;const G=S.gg||(S.gg={}),a=G[screen]||(G[screen]={}),i=nlLv();a[i]=Math.min(99,(a[i]||0)+1)}
 function nlReset(){NF={k:'',n:0}}
 const nlFails=()=>NF.k===screen+':'+nlLv()?NF.n:0;
 function nlWin(stars,own){const g=screen,i=nlLv(),f=nlFails(),[a,b]=NLB[stars],v=own?own.v:Math.max(b,a-3*f);if(!S.nl)S.nl={};const M=S.nl[g]||(S.nl[g]={}),old=M[i]||0;if(v>old)M[i]=v;nlReset();save();return{v,f,best:Math.max(v,old),own}}

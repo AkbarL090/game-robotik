@@ -484,3 +484,5 @@ p.mini{text-decoration:none}
 .code.ide .ln.bnr6{color:#7fd694}
 .hp6 em{font:800 14px Nunito;font-style:normal;background:#3fd06a;color:var(--ink);padding:2px 9px;min-height:24px}.hp6 em.bhy{background:#ff5a1f}.hp6.lbr b{font-size:25px}.hr6{font:400 20px/1 Bungee;display:block}
 .hp6.kri{right:auto;left:14px}@media (max-width:620px){.hp6.kri{left:8px}}
+#absIn{width:96px;flex:none}.slh6{color:#a3201c}.slh6:empty{display:none}.kred a{color:#1b1a17;font-weight:800}
+@media (max-width:620px){.join #kodeIn{flex:1 1 100%}}
