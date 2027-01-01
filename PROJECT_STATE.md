@@ -11,7 +11,7 @@ Terakhir diperbarui: 1 Jan 2027 · Versi: v1.4 uji coba (Ruang Guru)
 - Data Firestore: `admin/{email}`, `guru/{email}` {nama, sekolah, aktif, t}, `sekolah/{KODE}` {nama, aktif, t}, `kelas/{KODE}` {nama, g, aktif, t}, `kelas/{KODE}/rapor/{uid}` {absen, robot, xp, det, t}; `players/{uid}` tetap papan peringkat publik. Format `det`: `level:nilai.gagal,nilai.gagal;...`.
 - Aturan `firestore.rules` SUDAH diterbitkan ke proyek iq-robotik-park (1 Jan 2027 22:29). Login Google dinyalakan; domain `akbarl090.github.io` diizinkan. Mengubah aturan: edit berkas, uji di emulator, tempel di konsol > Rules > Publish.
 - `26-nilai.js` mencatat jumlah gagal per misi di `S.gg`. Tab KEMAJUAN di game dihapus (pindah ke Ruang Guru).
-- Uji: 59 uji aturan dan alur penuh admin -> guru -> siswa -> nilai di emulator, tanpa error. Excel dibuka di LibreOffice. Level 1-6 dimainkan ulang otomatis. **Belum:** jendela login Google yang asli, HP sungguhan, Safari, kelas sungguhan.
+- Uji: di Firebase asli, permintaan tanpa login dan siswa tanpa kode resmi ditolak, login Google aktif (1 Jan 2027). 59 uji aturan dan alur penuh admin -> guru -> siswa -> nilai di emulator, tanpa error. Excel dibuka di LibreOffice. Level 1-6 dimainkan ulang otomatis. **Belum:** jendela login Google yang asli, HP sungguhan, Safari, kelas sungguhan.
 - Panduan mengajar Level 1-2 belum dikaitkan ke pertemuan karena modulnya belum ada.
 
 ## Perubahan v1.3 (1 Jan 2027, permintaan pemilik)
