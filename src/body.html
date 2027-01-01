@@ -21,70 +21,7 @@
 </div>
 
 <!-- ===================== LINE FOLLOWER ===================== -->
-<div id="lf" class="screen" hidden>
-  <header class="lfbar">
-    <button class="back" id="toHub" aria-label="Kembali ke plaza">‹ PLAZA</button>
-    <nav class="lvls" id="lvls" aria-label="Pilih lintasan"></nav>
-    <button class="snd" data-voc aria-label="Suara pemandu"></button>
-    <button class="snd" data-mus aria-label="Musik"></button>
-    <button class="snd" data-snd aria-label="Suara"></button>
-  </header>
-  <main class="lfmain">
-    <section class="stagewrap">
-      <div class="mat" id="mat"><div class="tag3" id="lfTag" hidden>SERET ROBOT DI SINI</div>
-        <canvas id="arena" width="900" height="560" aria-label="Lintasan robot"></canvas>
-        <svg id="bench" viewBox="0 0 640 400" aria-label="Meja rakit robot" hidden></svg>
-      </div>
-    </section>
-    <aside class="board">
-      <nav class="steps" id="steps" aria-label="Tahap"></nav>
-      <p class="note" id="note"></p>
-
-      <div class="pane" id="pBuild">
-        <div class="tray" id="tray"></div>
-        <p class="fact" id="fact">Seret komponen dari laci ke rangka robot.</p>
-        <button class="go" id="boot" disabled>NYALAKAN ROBOT</button>
-      </div>
-
-      <div class="pane" id="pCal" hidden>
-        <div class="meters" id="meters"></div>
-        <div class="seen">
-          <div>Di lantai<b id="seenF">—</b></div>
-          <div>Di garis<b id="seenL">—</b></div>
-        </div>
-        <label class="lbl" for="th">Ambang batas: <span id="thv"></span></label>
-        <input type="range" id="th" min="0" max="100" step="1">
-        <button class="go" id="calOk">SIMPAN AMBANG</button>
-        <p class="fact" id="calMsg"></p>
-      </div>
-
-      <div class="pane" id="pProg" hidden>
-        <div>
-          <label class="lbl" for="spd">Tenaga motor: <span id="spdv"></span></label>
-          <input type="range" id="spd" min="80" max="300" step="10">
-        </div>
-        <div class="rules" id="rules"></div>
-        <label class="memo" id="memoRow" hidden><input type="checkbox" id="memo"> Ingatan: saat semua sensor kehilangan garis (○○○), ulangi belokan terakhir.</label>
-        <button class="go" id="toRun">UJI DI LINTASAN ▸</button>
-      </div>
-
-      <div class="pane" id="pRun" hidden>
-        <div class="tele">
-          <div class="tbox"><div class="lbl">Sensor</div><div class="leds" id="tLeds"></div></div>
-          <div class="tbox"><div class="lbl">Roda kiri · kanan</div><div class="gauges"><div class="gauge"><i id="gL"></i></div><div class="gauge"><i id="gR"></i></div></div></div>
-          <div class="tbox"><div class="lbl">Waktu</div><div class="big" id="tTime">0,0</div></div>
-          <div class="tbox"><div class="lbl">Putaran</div><div class="big" id="tProg">0%</div><div class="pbar"><i id="tBar"></i></div></div>
-        </div>
-        <div class="row">
-          <button class="go" id="run">JALANKAN</button>
-          <button id="stopB">BERHENTI</button>
-          <button id="fix">UBAH PROGRAM</button>
-        </div>
-        <div class="res" id="res" hidden role="status"></div>
-      </div>
-    </aside>
-  </main>
-</div>
+<div id="lf" class="screen" hidden></div>
 <!-- ===================== LAB LISTRIK ===================== -->
 <div id="lab" class="screen" hidden>
   <header class="lfbar">

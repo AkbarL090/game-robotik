@@ -8,8 +8,8 @@ const GAMES=[
   {lv:3,id:'lampu',n:'Lab Arduino',sub:'Elektronika, mekanik & Arduino',fase:'Pemula',max:9,open:true,st:()=>gS('lampu').stars,x:7.8,row:0,col:0x23804a,css:'#23804a',learn:'merangkai LED, merakit robot beroda, membaca resistor, memprogram Running LED dan traffic light, serta memakai multimeter'},
   {lv:4,id:'logic',n:'Mobil Robot',sub:'Saklar, Arduino & sensor ping',fase:'Dasar',max:9,open:true,st:()=>gS('logic').stars,x:20,row:0,col:0xb8860b,css:'#b8860b',learn:'merakit mobil bersaklar, memprogram mobil Arduino dengan blok, menyusun rute, dan membuat mobil ping yang menghindar sendiri'},
   {lv:5,id:'drone',n:'Drone & Mobil',sub:'Drone, Arduino & mobil pintar',fase:'Dasar',max:9,open:true,st:()=>gS('drone').stars,x:20,row:1,col:0x6b3fa0,css:'#6b3fa0',learn:'menerbangkan drone dengan aman, memprogram traffic light dan Running LED, serta merakit mobil kendali HP dan mobil ping'},
-  {lv:6,id:'lf',n:'Bengkel Garis',sub:'Robot pengikut garis',fase:'Dasar',max:4,open:true,st:()=>S.stars,x:7.8,row:1,col:0xff5a1f,css:'#ff5a1f',learn:'merakit robot pengikut garis, mengkalibrasi sensor inframerah, dan mengatur kecepatan dua motor'},
-  {lv:7,id:'ai',n:'Robot Cerdas',sub:'AI dasar',fase:'Menengah',max:5,open:true,st:()=>aiS().stars,x:-7.8,row:1,col:0x0a8fb8,css:'#0a8fb8',learn:'melatih AI dengan contoh, membersihkan data yang keliru, dan memilih sensor yang tepat'},
+  {lv:6,id:'lf',n:'Robot Cerdas',sub:'IoT, listrik aman & humanoid',fase:'Dasar',max:9,open:true,st:()=>gS('lf').stars,x:7.8,row:1,col:0xff5a1f,css:'#ff5a1f',learn:'mengendalikan lampu dan robot lewat internet, mengenal listrik yang aman, serta memprogram line follower dan humanoid'},
+  {lv:7,id:'ai',n:'Lab AI',sub:'AI dasar',fase:'Menengah',max:5,open:true,st:()=>aiS().stars,x:-7.8,row:1,col:0x0a8fb8,css:'#0a8fb8',learn:'melatih AI dengan contoh, membersihkan data yang keliru, dan memilih sensor yang tepat'},
   {lv:8,id:'lengan',n:'Lengan Robot',sub:'Mekatronika menengah',fase:'Menengah',max:5,open:true,st:()=>gS('lengan').stars,x:-20,row:1,col:0xd98a00,css:'#d98a00',learn:'menghitung perbandingan gigi, menggerakkan sendi servo, dan merekam gerakan lengan robot dengan aman'},
   {lv:9,id:'kode',n:'Kode Lanjut',sub:'Pemrograman lanjutan',fase:'Menengah',max:5,open:true,st:()=>gS('kode').stars,x:-20,row:2,col:0x3b4a5a,css:'#3b4a5a',learn:'memakai perulangan bersarang, interupsi, penjadwalan tugas, dan mesin keadaan pada program robot'},
   {lv:10,id:'agv',n:'Gudang AGV',sub:'Sistem robot otonom',fase:'Lanjut',max:5,open:true,st:()=>gS('agv').stars,x:-7.8,row:2,col:0x23804a,css:'#23804a',learn:'menghitung odometri, menyetel PID, merencanakan rute, dan mengatur lalu lintas robot AGV di gudang'},
@@ -19,9 +19,9 @@ const GAMES=[
 GAMES.forEach(g=>{g.raw=g.st;g.open=g.lv<=BUKA;g.kls=g.lv<=2?'TK & SD kelas 1':g.lv<=6?'SD kelas 2–6':''});
 const akhirId=()=>BUKA<12?'akhir'+BUKA:'semua';
 /* Level 3, 4, dan 5 versi lama diganti isi modul; kemajuan lamanya disimpan terpisah (lampuLama, logicLama, droneLama) */
-const V2=['lampu','logic','drone'];
+const V2=['lampu','logic','drone','lf'];
 function levelBaru(id){const a=S.g[id];S.g[id+'Lama']=a;S.g[id]={unlocked:1,stars:{},lv:1,v2:1};if(S.cert&&S.cert[id]){a.cert=S.cert[id];delete S.cert[id]}if(S.nl)delete S.nl[id];save()}
-function gS(id){if(!S.g)S.g={};if(id==='logic'&&!S.g.logic&&S.lg){S.g.logic=S.lg;delete S.lg}if(!S.g[id])S.g[id]={unlocked:1,stars:{},lv:1,...(V2.includes(id)?{v2:1}:{})};else if(V2.includes(id)&&!S.g[id].v2)levelBaru(id);return S.g[id]}
+function gS(id){if(!S.g)S.g={};if(id==='logic'&&!S.g.logic&&S.lg){S.g.logic=S.lg;delete S.lg}if(id==='lf'&&!S.g.lf&&Object.keys(S.stars||{}).length)S.g.lf={unlocked:S.unlocked,stars:S.stars,lv:S.lv};if(!S.g[id])S.g[id]={unlocked:1,stars:{},lv:1,...(V2.includes(id)?{v2:1}:{})};else if(V2.includes(id)&&!S.g[id].v2)levelBaru(id);return S.g[id]}
 const gameOf=id=>GAMES.find(g=>g.id===id);
 const starSum=g=>g.open?Object.values(g.st()).reduce((a,b)=>a+b,0):0;
 const doneCount=g=>g.open?Object.keys(g.st()).length:0;

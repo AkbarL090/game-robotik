@@ -133,23 +133,24 @@ function ex25(inner,h=6,sh=true,rot=0){const u=inner.replace(/ id="[^"]*"/g,'').
   let s=sh?`<g opacity=".28" style="filter:brightness(0)" transform="${o(h+2,h+5)}">${u}</g>`:'';s+='<g style="filter:brightness(.5)">';for(let i=h;i>=1;i-=2)s+=`<g transform="${o(0,i)}">${u}</g>`;return s+'</g>'+inner}
 const elC=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 function svgC(svg,x,y){const p=svg.createSVGPoint();p.x=x;p.y=y;const q=p.matrixTransform(svg.getScreenCTM());return[q.x,q.y]}
-function canC(cv,x,y,w,h){if(cv.id==='arena'&&G3.host)return G3.toScreen((x-450)/100,.1,(y-280)/100);const r=cv.getBoundingClientRect();return[r.left+x/w*r.width,r.top+y/h*r.height]}
+function canC(cv,x,y,w,h){const r=cv.getBoundingClientRect();return[r.left+x/w*r.width,r.top+y/h*r.height]}
 function winBurst(box){setTimeout(()=>{const st=box.querySelector('.stamp');if(!st)return;const[x,y]=elC(st);burst(x,y,{n:22,shape:'star',size:9,sp:300,col:['#ffd23f','#ff5a1f','#fff'],life:1.1,g:380});ring(x,y,'#c92a26',70)},380)}
 
+function miniStars(n){return`<svg width="48" height="14" viewBox="0 0 48 14" aria-label="${n} dari 3 bintang">${[0,1,2].map(i=>`<path transform="translate(${1+i*16} 0.5)" d="M6.5 0l1.8 4 4.3.4-3.2 2.9.9 4.2-3.8-2.2-3.8 2.2.9-4.2L.4 4.4l4.3-.4z" fill="${i<n?'#ff5a1f':'none'}" stroke="#1b1a17" stroke-width="1.2"/>`).join('')}</svg>`}
 const STAR='<svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L1.4 7.8l6-.7z" fill="#ff5a1f" stroke="#1b1a17" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 
 /* ================= SCREEN SWITCH (rolling shutter) ================= */
 let screen='hub';
 const SCREENS=['hub','lf','lab','logic','ai','kota','drone','lampu','lengan','kode','agv','pabrik','profesor'];
-const need3D=id=>['kota','drone','logic','lampu','lengan','kode','agv','pabrik','profesor'].includes(id);
+const need3D=id=>['lf','kota','drone','logic','lampu','lengan','kode','agv','pabrik','profesor'].includes(id);
 const TEMA={lampu:'kota',lengan:'lf',kode:'logic',agv:'drone',pabrik:'lf',profesor:'ai'};
 function goScreen(to){if(!G3.ok&&need3D(to))return;if(to!=='hub'&&!(gameOf(to)||{}).open)return;
   const sh=$('shutter');SFX.shutter();sh.classList.add('down');vocStop();
   setTimeout(()=>{
-    SCREENS.forEach(k=>$(k).hidden=to!==k);if(to!=='hub'&&intro.on){$('intro').hidden=true;intro.on=false}screen=to;stopRun();humStop();vocStop();
+    SCREENS.forEach(k=>$(k).hidden=to!==k);if(to!=='hub'&&intro.on){$('intro').hidden=true;intro.on=false}screen=to;humStop();vocStop();
     const sc=$(to);sc.classList.remove('enter');void sc.offsetWidth;if(to!=='hub')sc.classList.add('enter');music(to==='hub'?'plaza':MUSIC[TEMA[to]||to]?TEMA[to]||to:'plaza');
     if(to==='hub'){G3.mount($('hubc'));hubUI();hubReturn()}
-    else{G3.unmount();(GM[to]?GM[to].enter:{lf:lfEnter,lab:labEnter,ai:aiEnter,kota:kotaEnter}[to])()}
+    else{G3.unmount();(GM[to]?GM[to].enter:{lab:labEnter,ai:aiEnter,kota:kotaEnter}[to])()}
     setTimeout(()=>sh.classList.remove('down'),120);
   },430);
 }

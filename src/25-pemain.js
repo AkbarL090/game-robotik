@@ -10,7 +10,7 @@ function newPlayer(nama){const id='p'+Date.now().toString(36)+(Math.random()*1e4
   if(!first)S=readSave('-baru-');SKEY=KEY+':'+id;PLY.list.push({id,nama});PLY.active=id;savePly();save();if(first)try{localStorage.removeItem(KEY)}catch(e){}afterSwitch()}
 function usePlayer(id){PLY.active=id;savePly();SKEY=KEY+':'+id;S=readSave(SKEY);afterSwitch()}
 function delPlayer(id){try{localStorage.removeItem(KEY+':'+id)}catch(e){}PLY.list=PLY.list.filter(p=>p.id!==id);if(PLY.active===id){PLY.active='';SKEY=KEY;S=readSave('-baru-')}savePly();afterSwitch()}
-function afterSwitch(){rpg();sndUI();musUI();vocUI();if(musG)musG.gain.value=S.music===false?0:.55;L=LEVELS[Math.min(S.lv,S.unlocked)-1];setAvatar();hubUI()}
+function afterSwitch(){rpg();sndUI();musUI();vocUI();if(musG)musG.gain.value=S.music===false?0:.55;setAvatar();hubUI()}
 let introNew=false;
 function introPlayers(){const el=$('ipl'),has=PLY.list.length>0;
   if(has&&!introNew){el.innerHTML=`<p class="q">Siapa yang main?</p><div class="chips">${PLY.list.slice(-8).map(p=>`<button data-p="${p.id}" aria-pressed="${p.id===PLY.active}">${esc(p.nama)}</button>`).join('')}<button class="nw" data-new="1">+ Pemain baru</button></div>`}

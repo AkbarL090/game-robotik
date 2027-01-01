@@ -64,7 +64,7 @@ addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});addEventListener(
 function hideHint(){$('hint').classList.add('gone');if(!S.seenHint){S.seenHint=true;save()}}
 $('penter').onclick=()=>{if(hub.near&&hub.near.open)enterBld(hub.near)};
 function enterBld(b){if(!b.open||av.enter)return;if(b.id!=='lab'&&b.id!=='ai'&&!G3.ok&&(b.id==='kota'||b.id==='drone')){alert3();return}av.auto=null;av.path=[];av.enter={b,t:0,fired:false};SFX.ok();$('prompt').hidden=true;if(!G3.ok){screenPrev=b.id;av.enter=null;goScreen(b.id)}}
-function alert3(){$('quest').innerHTML='<b>PERANGKAT INI BELUM MENDUKUNG 3D</b><span>Game Lab Listrik, Studio Logika, dan Bengkel Garis tetap bisa dimainkan dari PETA GAME.</span>';$('hint').classList.add('gone')}
+function alert3(){$('quest').innerHTML='<b>PERANGKAT INI BELUM MENDUKUNG 3D</b><span>Game Lab Listrik tetap bisa dimainkan dari PETA GAME.</span>';$('hint').classList.add('gone')}
 function hubUI(){pcardUI();netSync();if(!G3.ok){$('medal').innerHTML=STAR+'<span>'+totalStars()+'/'+maxStars()+'</span>';alert3();return}const q=questTarget();$('quest').innerHTML=q?`<b>MISI BERIKUTNYA</b><span>${q.t}</span>`:'<b>SEMUA SELESAI</b><span>Kamu sudah menamatkan Level 1 sampai '+BUKA+'!</span>';
   $('medal').innerHTML=STAR+'<span>'+totalStars()+'/'+maxStars()+'</span>';if(hub.sc)GAMES.forEach(b=>b.sign&&b.sign.userData.redraw((x,w,h)=>drawSign(x,w,h,b)))}
 function hubReturn(){hub.near=null;const b=gameOf(screenPrev);if(b){av.x=b.dx;av.z=b.dz+1.2;av.dir=0;av.path=[];hub.zoom=.62;hub.cx=av.x;hub.cz=av.z;if(hub.sc)[...Array(6)].forEach((_,i)=>setTimeout(()=>hubDust(),i*60))}av.enter=null}
