@@ -11,7 +11,8 @@ UM={'halo':'Halo! Selamat datang di IQ Robotik Park. Ayo pilih gedungnya!','lagi
 LF={'build':'Rakit robotmu dulu. Pasang semua bagiannya di tempat yang tepat.','cal':'Sekarang kalibrasi. Geser robot melewati garis dan lantai, supaya sensornya bisa membedakan.','prog':'Isi aturan setiap sensor, lalu jalankan robotmu.'}
 L12=sw('71-kota')+['Pilih dulu baloknya di bawah, lalu ketuk bayangannya.','Balok di bawahnya belum ada. Pasang dari bawah dulu supaya tidak jatuh.','Bagus! Sekarang susun kartu untuk mengantar robot ke rumah.']+sw('40-lab')+['Korsleting! Arus mengalir lewat kabel saja tanpa melewati lampu atau resistor. Baterai jadi panas. Lepas kabel pintasnya.','LED-nya tidak menyala. LED hanya mau dilewati arus satu arah: kaki panjang (+) menghadap ke + baterai. Ketuk LED, lalu Balik.']
 T=open('/home/claude/suara/tambahan.txt').read().strip().split('\n')
-B={'umum':list(UM.values())+list(LF.values()),'lv12':L12,'lv3':sw('73-lampu'),'lv4':sw('50-logic'),'lv5':sw('72-drone'),'lanjut':T}
+L6=[x for x in re.findall(r"say:'([^']*)'",rd('73a-cerdas').split('const R6')[0]) if x not in LF.values()]+['Semua materi Level 6 selesai. Hebat!']
+B={'umum':list(UM.values())+list(LF.values()),'lv12':L12,'lv3':sw('73-lampu'),'lv4':sw('50-logic'),'lv5':sw('72-drone'),'lanjut':T,'lv6':L6}
 def ucap(s):
     s=s.replace('HIGH menyala, LOW padam','high menyala, low padam')
     s=s.replace('−.','minus.').replace('+ baterai','kutub plus baterai').replace('(+) ','').replace('ke −','ke minus').replace(':',',').replace('mA','miliampere').replace('polaM','pola m').replace('polaT','pola t').replace('lamaH','lama h').replace('mBlock','em blok').replace('…','.').replace('NodeMCU','Node M C U').replace('Running','ranning').replace('pingmu','ping-mu').replace('HP','ha pe').replace('OFF','off').replace('pinMode','pin mode')
