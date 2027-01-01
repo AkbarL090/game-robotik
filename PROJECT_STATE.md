@@ -1,6 +1,18 @@
 # PROJECT_STATE — IQ Robotik Park (game edukasi robotik)
 
-Terakhir diperbarui: 26 Des 2026 · Versi: v1.0 uji coba (12 game lengkap, semuanya 2.5D/3D)
+Terakhir diperbarui: 1 Jan 2027 · Versi: v1.1 uji coba (Level 1-6 terbuka, Level 7-12 dikunci, nilai 0-100)
+
+## Perubahan v1.1 (1 Jan 2027, permintaan pemilik)
+- **Level 7-12 DIKUNCI.** Gedung tetap terlihat bergembok. Membuka level: naikkan `BUKA` di `src/20-hub.js` (sekarang 6), lalu build. Kode ke-6 game itu utuh dan kemajuan lama pemain tidak dihapus; sertifikat lama Level 7-12 tetap bisa dibuka dari PETA GAME.
+- **Nilai 0-100** (`src/26-nilai.js`), disimpan di `S.nl[game][misi]` sebagai nilai terbaik. 3 bintang 90-100, 2 bintang 75-89, 1 bintang 60-74, tiap gagal -3 tanpa turun rentang. Nilai level = rata-rata misinya. Predikat dari rubrik modul: Mahir >=85, Cukup >=70, di bawahnya Mulai berkembang (batas angkanya usulan Claude, belum disahkan pemilik). Permainan lama tanpa nilai dihitung dari bintang (90/75/60).
+  Tampil di: kotak hasil, tab misi, papan nama gedung, PETA GAME, sertifikat. BELUM dikirim ke server: tab KEMAJUAN masih jumlah misi lulus.
+- **Level 3 dibuat ulang: LAB ARDUINO** (id tetap `lampu`, file 73-lampu.js) sesuai dua dokumen pemilik "Modul IQ Robotik Level 3" dan "Modul Praktikum Level 3" (16 pertemuan). 9 misi:
+  1 Bagian Robot (P1,4) · 2 LED Seri & Paralel (P2-3, breadboard dengan penghitung jalur) · 3 Rakit Robot (P5,7) · 4 Uji Motor (P6) · 5 Kode Resistor (P8) · 6 Running LED (P9-10, pin 2-9) · 7 Lomba Traffic Light (P11-13, 4 babak + juri, rubrik 40/15/15/15/15) · 8 Multimeter (P14-15) · 9 Evaluasi (P16, 10 soal acak dari 3 pos, lulus >=70).
+  Kemajuan Level 3 versi lama dipindah ke `S.g.lampuLama`, pemain mulai lagi dari misi 1; XP tetap.
+- Sertifikat akhir sekarang untuk Level 1 sampai 6 (kunci `akhir6`); saat 12 level dibuka kembali memakai `semua`.
+- Aturan Firestore TIDAK berubah (`prog` tetap cocok; L3 = "9/27").
+- Uji: Level 1-6 dimainkan sampai tamat otomatis tanpa error; Level 3 di 1366x768 dan 390x844, tata letak 844x390 dan 820x1180. Belum diuji: HP sungguhan, Safari, kesulitan dengan siswa.
+- Catatan: video promosi (claude/VIDEO_PROMO.md) menampilkan AI, lengan robot, dan pabrik yang kini terkunci.
 
 ## Lokasi
 - Main (publik): https://akbarl090.github.io/game-robotik/ · Repo: https://github.com/AkbarL090/game-robotik
@@ -17,12 +29,12 @@ Terakhir diperbarui: 26 Des 2026 · Versi: v1.0 uji coba (12 game lengkap, semua
 - Alat guru yang diminta: dasbor kemajuan per kelas, kode kelas resmi, panduan mengajar per game. Tidak perlu tes awal/akhir.
 - Suara pemandu memakai suara bawaan perangkat (bahasa Indonesia).
 
-## Peta 12 game (semua buka, total 59 tantangan, 177 bintang)
+## Peta 12 game (Level 1-6 buka: 33 tantangan, 99 bintang; Level 7-12 terkunci)
 | Lv | Game | File | Isi tantangan |
 |---|---|---|---|
 | 1 | Kota Mini | 71-kota.js | balok, kartu arah, cari kartu salah, jembatan |
 | 2 | Lab Listrik (2.5D) | 40-lab.js | rangkaian, saklar, LED aman, paralel, roda robot |
-| 3 | Lampu Merah | 73-lampu.js | kabel ke pin Arduino, LED berlari, satu lampu, simpang dua arah, simpang ramai |
+| 3 | Lab Arduino | 73-lampu.js | 9 misi sesuai Modul Level 3, lihat v1.1 di atas |
 | 4 | Studio Logika | 50-logic.js | urutan, ulangi, sensor jarak, baterai, labirin |
 | 5 | Drone | 72-drone.js | arah baling, melayang, empat arah, gerbang, kirim paket |
 | 6 | Bengkel Garis | 30-lf.js | rakit, kalibrasi, program, 4 lintasan |

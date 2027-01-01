@@ -5,9 +5,12 @@ Game belajar robotik 3D dari IQ Robotic School, "game dalam game": pemain mengis
 **Main:** https://akbarl090.github.io/game-robotik/
 
 ## 12 game, satu untuk tiap level
+
+Level 1 sampai 6 sudah terbuka. Level 7 sampai 12 masih terkunci. Setiap misi dan level punya nilai 0–100.
+
 1. Kota Mini: balok dan kartu arah
 2. Lab Listrik: rangkaian listrik dengan simulasi hukum Ohm
-3. Lampu Merah: LED dan lampu lalu lintas Arduino
+3. Lab Arduino: LED, rakit robot, motor, resistor, Running LED, traffic light, multimeter
 4. Studio Logika: pemrograman blok
 5. Drone: arah baling-baling dan latihan terbang
 6. Bengkel Garis: robot pengikut garis
