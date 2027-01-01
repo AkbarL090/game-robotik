@@ -1,6 +1,18 @@
 # PROJECT_STATE — IQ Robotik Park (game edukasi robotik)
 
-Terakhir diperbarui: 1 Jan 2027 · Versi: v1.1 uji coba (Level 1-6 terbuka, Level 7-12 dikunci, nilai 0-100)
+Terakhir diperbarui: 1 Jan 2027 · Versi: v1.2 uji coba (Level 4 dan 5 baru, rekaman suara pemandu)
+
+## Perubahan v1.2 (1 Jan 2027, permintaan pemilik)
+- **Sasaran kelas:** Level 1-2 = TK & SD kelas 1; Level 3-6 = SD kelas 2-6 (`g.kls` di 20-hub.js; tampil di PETA GAME dan di depan gedung).
+- **Level 4 dibuat ulang: MOBIL ROBOT** (id tetap `logic`, 50-logic.js) sesuai "Modul IQ Robotik Level 4" + "Modul Praktikum Level 4". 9 misi: Mobil Bata (P1), Saklar DPDT (P2-3), Lomba Mobil Switch (P4, rubrik 40/20/20/20), Blok & Driver (P5-6), Mobil Arduino (P7-8), Kartu Rute (P9), Mobil Ping (P10-13, TRIG 10 ECHO 9, rubrik 40/20/20/20), Kode Teks (P14-15), Evaluasi 4 pos (P16).
+- **Level 5 dibuat ulang: DRONE & MOBIL** (id tetap `drone`, 72-drone.js misi 1-3, 72-mobil.js misi 4-9) sesuai "Modul IQ Robotik Level 5" + "Modul Praktikum Level 5". 9 misi: Kenal Drone, Kalibrasi & Remote, Terbang Aman, Traffic Light Lanjut, Running LED, Mobil Beroda, Mobil Kendali HP, Lomba Mobil Ping (rubrik 35/20/15/15/15), Evaluasi 3 pos.
+- Kemajuan lama Level 4 dan 5 dipindah ke `S.g.logicLama` / `S.g.droneLama`; pemain mulai dari misi 1, XP tetap.
+- **Suara pemandu = rekaman** (ElevenLabs, suara "Shofi", model eleven_v4), BUKAN lagi suara bawaan perangkat. 116 kalimat, 6 berkas di `suara/`, indeks di `src/24-suara.js`, pemutar di `src/25-pemain.js`. Kalimat tanpa rekaman memakai pujian/ajakan umum. Musik mengecil saat pemandu bicara.
+  - **LISENSI:** paket gratis ElevenLabs = tidak boleh untuk tujuan komersial dan wajib mencantumkan elevenlabs.io (sudah tampil di layar nama dan PETA GAME). Sebelum dijual ke sekolah / Play Store berbayar: rekam ulang dengan paket berbayar.
+  - Kuota Jan 2027 tersisa 375 dari 10.000 kredit (1 kredit per huruf).
+  - Menambah rekaman (folder `alat/`, jalan di /home/claude/suara): `daftar.py` mengumpulkan kalimat -> rekam teksnya per berkas -> `potong.py <berkas> <hasil.json>` memotong lewat pengenalan suara lokal (faster-whisper) -> `periksa.py` mendengarkan ulang tiap potongan -> `pasang.py` menulis 24-suara.js -> `build.py`.
+  - Jangan pernah menaruh kunci API di halaman. Nama siswa tidak dikirim ke ElevenLabs.
+- Uji: Level 1-6 dimainkan sampai tamat otomatis tanpa error; Level 4 dan 5 di 1366x768 dan 390x844, tata letak 844x390 dan 820x1180; perpindahan data lama; sertifikat. Rekaman dicek dengan pengenalan suara. Belum: HP sungguhan, Safari, didengar guru, kesulitan dengan siswa.
 
 ## Perubahan v1.1 (1 Jan 2027, permintaan pemilik)
 - **Level 7-12 DIKUNCI.** Gedung tetap terlihat bergembok. Membuka level: naikkan `BUKA` di `src/20-hub.js` (sekarang 6), lalu build. Kode ke-6 game itu utuh dan kemajuan lama pemain tidak dihapus; sertifikat lama Level 7-12 tetap bisa dibuka dari PETA GAME.
@@ -18,25 +30,25 @@ Terakhir diperbarui: 1 Jan 2027 · Versi: v1.1 uji coba (Level 1-6 terbuka, Leve
 - Main (publik): https://akbarl090.github.io/game-robotik/ · Repo: https://github.com/AkbarL090/game-robotik
 - Artifact (privat): https://claude.ai/artifact/XBdQcmR8yAxAd7qMLiWbWr (slug f46e08c2-e3eb-4e42-a3cd-303ae5ab5d83)
 - **Kode sumber sekarang dipecah di folder `src/`**. JANGAN edit `index.html` langsung; ubah `src/`, lalu jalankan `python3 build.py`. Skrip itu berhenti kalau ada nama fungsi/variabel yang bentrok antar modul.
-- File yang wajib ikut terbit: index.html, three-iqr.js (mesin 3D, 557 KB), font-*.woff2 (5 file). Tidak ada lagi ketergantungan ke Google Fonts.
+- File yang wajib ikut terbit: index.html, suara/*.mp3 (6 file), three-iqr.js (mesin 3D, 557 KB), font-*.woff2 (5 file). Tidak ada lagi ketergantungan ke Google Fonts.
 
 ## Keputusan pemilik (26 Des 2026)
 - Total 12 game = 12 level kurikulum revisi Des 2026, satu game per level. **Semua game harus 2.5D atau 3D.**
-- Sasaran: TK sampai SMP. Perangkat: HP Android menengah ke atas, laptop/PC lab, tablet.
+- Sasaran: TK sampai SD (lihat v1.2). Perangkat: HP Android menengah ke atas, laptop/PC lab, tablet.
 - Sertifikat tiap game tamat (12) + 1 sertifikat akhir. Penanda tangan: Mohd Iqbal, S.T., M.Kom (Pimpinan IQ Robotic). Status "sertifikat game saja", bukan sertifikat kelulusan kelas.
 - **Nama lengkap siswa hanya disimpan di perangkat**, tidak dikirim ke server. Papan peringkat tetap memakai nama robot.
 - Masa uji: gratis untuk semua. Setelah matang: akses dengan kode sekolah.
 - Alat guru yang diminta: dasbor kemajuan per kelas, kode kelas resmi, panduan mengajar per game. Tidak perlu tes awal/akhir.
-- Suara pemandu memakai suara bawaan perangkat (bahasa Indonesia).
+- Suara pemandu: rekaman ElevenLabs sejak v1.2 (sebelumnya suara bawaan perangkat).
 
-## Peta 12 game (Level 1-6 buka: 33 tantangan, 99 bintang; Level 7-12 terkunci)
+## Peta 12 game (Level 1-6 buka: 41 misi, 123 bintang; Level 7-12 terkunci)
 | Lv | Game | File | Isi tantangan |
 |---|---|---|---|
 | 1 | Kota Mini | 71-kota.js | balok, kartu arah, cari kartu salah, jembatan |
 | 2 | Lab Listrik (2.5D) | 40-lab.js | rangkaian, saklar, LED aman, paralel, roda robot |
 | 3 | Lab Arduino | 73-lampu.js | 9 misi sesuai Modul Level 3, lihat v1.1 di atas |
-| 4 | Studio Logika | 50-logic.js | urutan, ulangi, sensor jarak, baterai, labirin |
-| 5 | Drone | 72-drone.js | arah baling, melayang, empat arah, gerbang, kirim paket |
+| 4 | Mobil Robot | 50-logic.js | 9 misi sesuai Modul Level 4, lihat v1.2 |
+| 5 | Drone & Mobil | 72-drone.js, 72-mobil.js | 9 misi sesuai Modul Level 5, lihat v1.2 |
 | 6 | Bengkel Garis | 30-lf.js | rakit, kalibrasi, program, 4 lintasan |
 | 7 | Robot Cerdas (2.5D) | 70-ai.js | beri label, contoh keliru, contoh beragam, pilih sensor, tiga tempat sampah |
 | 8 | Lengan Robot | 74-lengan.js | gigi & torsi, gerak servo, ambil & taruh, rekam gerak, beban berat |
@@ -77,7 +89,7 @@ Terakhir diperbarui: 1 Jan 2027 · Versi: v1.1 uji coba (Level 1-6 terbuka, Leve
 ## Batas yang perlu diingat
 - Skor papan peringkat dihitung di perangkat pemain, jadi masih bisa dicurangi oleh yang paham teknis. Validasi di server perlu paket Firebase berbayar.
 - Kode kelas masih bebas asal formatnya benar; belum ada daftar resmi.
-- Tanpa WebGL hanya 4 game yang jalan: Lab Listrik, Studio Logika, Bengkel Garis, Robot Cerdas.
+- Tanpa WebGL hanya Lab Listrik dan Bengkel Garis yang jalan (dari level yang terbuka).
 
 ## Langkah berikutnya
 1. Uji dengan siswa sungguhan di HP Android dan PC lab, catat tantangan yang macet.

@@ -14,8 +14,9 @@ html=f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1d2b5e">
+<link rel="icon" href="data:,">
 <title>IQ Robotik Park</title>
-<meta name="claude:search" content="Game belajar robotik 3D untuk TK sampai SMP. Pemain mengisi nama, merakit avatar robot, lalu menjelajah plaza 3D berisi 12 gedung sesuai 12 level kurikulum. Level 1 sampai 6 sudah terbuka: Kota Mini, Lab Listrik, Lab Arduino, Studio Logika, Drone, dan Bengkel Garis. Ada bintang, nilai 0–100, XP, papan peringkat kelas, suara pemandu, dan sertifikat setiap game tamat. Gaya kartun bergaris tinta, warna oranye, kuning, dan biru.">
+<meta name="claude:search" content="Game belajar robotik 3D untuk TK sampai SD. Pemain mengisi nama, merakit avatar robot, lalu menjelajah plaza 3D berisi 12 gedung sesuai 12 level kurikulum. Level 1 sampai 6 sudah terbuka: Kota Mini, Lab Listrik, Lab Arduino, Mobil Robot, Drone & Mobil, dan Bengkel Garis. Ada bintang, nilai 0–100, XP, papan peringkat kelas, rekaman suara pemandu, dan sertifikat setiap game tamat. Gaya kartun bergaris tinta, warna oranye, kuning, dan biru.">
 <style>
 {open('src/style.css').read()}</style>
 </head>

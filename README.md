@@ -6,13 +6,13 @@ Game belajar robotik 3D dari IQ Robotic School, "game dalam game": pemain mengis
 
 ## 12 game, satu untuk tiap level
 
-Level 1 sampai 6 sudah terbuka. Level 7 sampai 12 masih terkunci. Setiap misi dan level punya nilai 0–100.
+Level 1 sampai 6 sudah terbuka. Level 7 sampai 12 masih terkunci. Level 1–2 untuk TK dan SD kelas 1, Level 3–6 untuk SD kelas 2–6. Setiap misi dan level punya nilai 0–100.
 
 1. Kota Mini: balok dan kartu arah
 2. Lab Listrik: rangkaian listrik dengan simulasi hukum Ohm
 3. Lab Arduino: LED, rakit robot, motor, resistor, Running LED, traffic light, multimeter
-4. Studio Logika: pemrograman blok
-5. Drone: arah baling-baling dan latihan terbang
+4. Mobil Robot: mobil bata, saklar DPDT, mobil Arduino, kartu rute, mobil ping, kode teks
+5. Drone & Mobil: drone, traffic light lanjut, Running LED, mobil beroda, mobil kendali HP, mobil ping
 6. Bengkel Garis: robot pengikut garis
 7. Robot Cerdas: melatih AI memilah sampah
 8. Lengan Robot: gigi, servo, dan rekam gerak
@@ -23,8 +23,12 @@ Level 1 sampai 6 sudah terbuka. Level 7 sampai 12 masih terkunci. Setiap misi da
 
 Setiap game yang tamat memberi sertifikat atas nama pemain, ditambah satu sertifikat akhir. Nama lengkap hanya disimpan di perangkat pemain.
 
+## Suara pemandu
+Rekaman di folder `suara/` dibuat dengan ElevenLabs (https://elevenlabs.io), paket gratis: wajib mencantumkan sumber dan tidak boleh dipakai untuk tujuan komersial. Sebelum game dijual, buat ulang rekamannya dengan paket berbayar.
+
 ## Untuk pengembang
 - Kode ada di `src/`. Rakit dengan `python3 build.py`, hasilnya `index.html`.
+- Buka lewat server lokal (`python3 -m http.server`), bukan klik dua kali `index.html`, supaya rekaman suara bisa dimuat.
 - `three-iqr.js` berisi mesin 3D three.js (lisensi MIT). Font: Bungee, Kalam, Nunito (lisensi SIL OFL).
 - Catatan lengkap: `PROJECT_STATE.md`
 
