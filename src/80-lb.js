@@ -21,8 +21,8 @@ const fv=v=>typeof v==='number'?{integerValue:String(Math.round(v))}:{stringValu
 const pv=f=>f.integerValue!=null?+f.integerValue:f.stringValue!=null?f.stringValue:f.timestampValue||null;
 let syncT=0,syncing=false;
 const ikut=()=>!!(net().kelas&&net().absen);
-/* nilai untuk guru: "level:nilai.gagal,nilai.gagal;…" untuk misi 1, 2, 3, … */
-const raporDet=()=>GAMES.filter(g=>g.open).map(g=>{const G=((S.gg||{})[g.id])||{},a=[...Array(g.max)].map((_,i)=>[nlOf(g,i+1)||0,G[i+1]||0]);return a.some(q=>q[0]||q[1])?g.lv+':'+a.map(q=>q.join('.')).join(','):''}).filter(Boolean).join(';');
+/* nilai untuk guru: "level:nilai.gagal.petunjuk,nilai.gagal;…" (petunjuk hanya ditulis kalau ada) untuk misi 1, 2, 3, … */
+const raporDet=()=>GAMES.filter(g=>g.open).map(g=>{const G=((S.gg||{})[g.id])||{},C=((S.hc||{})[g.id])||{},a=[...Array(g.max)].map((_,i)=>[nlOf(g,i+1)||0,G[i+1]||0,...(C[i+1]?[C[i+1]]:[])]);return a.some(q=>q[0]||q[1])?g.lv+':'+a.map(q=>q.join('.')).join(','):''}).filter(Boolean).join(';');
 function netSync(){if(!netOn()||!ikut())return;clearTimeout(syncT);syncT=setTimeout(doSync,600)}
 async function doSync(){
   if(syncing||!ikut())return;syncing=true;const N=net();
