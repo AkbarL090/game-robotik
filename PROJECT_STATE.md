@@ -39,12 +39,12 @@ Terakhir diperbarui: 1 Jan 2027 · Versi: v1.4 uji coba (Ruang Guru)
 ## Perubahan v1.1 (1 Jan 2027, permintaan pemilik)
 - **Level 7-12 DIKUNCI.** Gedung tetap terlihat bergembok. Membuka level: naikkan `BUKA` di `src/20-hub.js` (sekarang 6), lalu build. Kode ke-6 game itu utuh dan kemajuan lama pemain tidak dihapus; sertifikat lama Level 7-12 tetap bisa dibuka dari PETA GAME.
 - **Nilai 0-100** (`src/26-nilai.js`), disimpan di `S.nl[game][misi]` sebagai nilai terbaik. 3 bintang 90-100, 2 bintang 75-89, 1 bintang 60-74, tiap gagal -3 tanpa turun rentang. Nilai level = rata-rata misinya. Predikat dari rubrik modul: Mahir >=85, Cukup >=70, di bawahnya Mulai berkembang (batas angkanya usulan Claude, belum disahkan pemilik). Permainan lama tanpa nilai dihitung dari bintang (90/75/60).
-  Tampil di: kotak hasil, tab misi, papan nama gedung, PETA GAME, sertifikat. BELUM dikirim ke server: tab KEMAJUAN masih jumlah misi lulus.
+  Tampil di: kotak hasil, tab misi, papan nama gedung, PETA GAME, sertifikat. Sejak v1.4 dikirim ke guru kalau siswa bergabung dengan kode kelas.
 - **Level 3 dibuat ulang: LAB ARDUINO** (id tetap `lampu`, file 73-lampu.js) sesuai dua dokumen pemilik "Modul IQ Robotik Level 3" dan "Modul Praktikum Level 3" (16 pertemuan). 9 misi:
   1 Bagian Robot (P1,4) · 2 LED Seri & Paralel (P2-3, breadboard dengan penghitung jalur) · 3 Rakit Robot (P5,7) · 4 Uji Motor (P6) · 5 Kode Resistor (P8) · 6 Running LED (P9-10, pin 2-9) · 7 Lomba Traffic Light (P11-13, 4 babak + juri, rubrik 40/15/15/15/15) · 8 Multimeter (P14-15) · 9 Evaluasi (P16, 10 soal acak dari 3 pos, lulus >=70).
   Kemajuan Level 3 versi lama dipindah ke `S.g.lampuLama`, pemain mulai lagi dari misi 1; XP tetap.
 - Sertifikat akhir sekarang untuk Level 1 sampai 6 (kunci `akhir6`); saat 12 level dibuka kembali memakai `semua`.
-- Aturan Firestore TIDAK berubah (`prog` tetap cocok; L3 = "9/27").
+- Aturan Firestore tidak berubah di versi ini (`prog` tetap cocok; L3 = "9/27").
 - Uji: Level 1-6 dimainkan sampai tamat otomatis tanpa error; Level 3 di 1366x768 dan 390x844, tata letak 844x390 dan 820x1180. Belum diuji: HP sungguhan, Safari, kesulitan dengan siswa.
 - Catatan: video promosi (claude/VIDEO_PROMO.md) menampilkan AI, lengan robot, dan pabrik yang kini terkunci.
 
@@ -111,7 +111,7 @@ Terakhir diperbarui: 1 Jan 2027 · Versi: v1.4 uji coba (Ruang Guru)
 ## Batas yang perlu diingat
 - Skor papan peringkat dihitung di perangkat pemain, jadi masih bisa dicurangi oleh yang paham teknis. Validasi di server perlu paket Firebase berbayar.
 - Nilai dan nomor absen dikirim dari perangkat siswa: siswa bisa salah mengisi nomor absen atau curang. Guru bisa mengeluarkan siswa yang salah masuk. Untuk latihan, bukan nilai rapor resmi.
-- Satu perangkat = satu siswa. HP/PC yang dipakai bergantian butuh profil ganda (belum ada).
+- Satu perangkat bisa dipakai bergantian lewat GANTI PEMAIN; tiap pemain punya uid, kode kelas, dan rapor sendiri. Kemajuan TIDAK ikut pindah ke perangkat lain: siswa yang main di dua perangkat punya dua rapor dengan nomor absen sama.
 - Tanpa WebGL hanya Lab Listrik yang jalan (dari level yang terbuka).
 
 ## Langkah berikutnya
