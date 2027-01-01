@@ -1,6 +1,15 @@
 # PROJECT_STATE — IQ Robotik Park (game edukasi robotik)
 
-Terakhir diperbarui: 1 Jan 2027 · Versi: v1.4.1 uji coba (Ruang Guru + Pengurus)
+Terakhir diperbarui: 2 Jan 2027 · Versi: v1.5 uji coba (petunjuk berbayar nilai)
+
+## Perubahan v1.5 (2 Jan 2027, permintaan pemilik: anak yang kesulitan diberi petunjuk, dibayar dengan nilainya)
+- **Petunjuk** (`src/29-petunjuk.js`): tombol di bawah pemandu pada semua misi Level 1-6 kecuali misi Evaluasi. Dua tingkat per bagian misi: Petunjuk (-5 nilai), lalu Cara lengkap (-10 nilai). Pertanyaan pilihan ganda hanya punya Petunjuk. Harga ada di `HRG`.
+- Potongan hanya untuk misi itu. Nilai lulus tidak turun di bawah 60; bintang dan XP tidak berkurang. Yang sudah dibeli tetap terbuka sampai misinya lulus (`S.hp`), lalu direset, jadi mengulang tanpa petunjuk bisa mendapat nilai penuh (yang disimpan nilai terbaik).
+- **Petunjuk keselamatan GRATIS** (`gr`): listrik rumah, tempat terbang drone, password dan rahasia di foto.
+- Setelah 3 kali gagal, tombolnya menjadi "Butuh petunjuk?" dan bergoyang.
+- Isi petunjuk dihitung dari soal yang sedang tampil (`PTK[game][misi]()`), termasuk rute Level 1 (dicari otomatis) dan gambar rangkaian Level 2. Kalau mengubah misi, sesuaikan juga PTK-nya; uji dengan `__IQR.ptk()`.
+- Jumlah petunjuk dikirim ke guru sebagai angka ketiga di `det` (`nilai.gagal.petunjuk`), tampil di rincian siswa dan Excel. Aturan Firestore tidak berubah.
+- Uji: Level 3-6 dimainkan sampai tamat sambil membaca semua petunjuk; Level 1-2 diselesaikan dengan mengikuti petunjuknya; 1366x768 dan 390x844. Belum: suara untuk petunjuk (teks saja), HP sungguhan, anak-anak sungguhan. Angka 5 dan 10 adalah usulan Claude.
 
 ## Perubahan v1.4 (1 Jan 2027, disetujui pemilik: admin yang mendaftarkan guru)
 - **Ruang Guru** = `guru.html` (berdiri sendiri, tidak ikut build.py): https://akbarl090.github.io/game-robotik/guru.html . Guru masuk dengan akun Google yang sudah didaftarkan admin. Isi: buku nilai per siswa per level, misi yang paling sering gagal, rincian siswa, unduh Excel, isi nama siswa, tutup/buka kelas, keluarkan siswa, panduan mengajar per pertemuan modul. Tombol "Lihat contoh kelas" jalan tanpa login.

@@ -6,7 +6,7 @@ Game belajar robotik 3D dari IQ Robotic School, "game dalam game": pemain mengis
 
 ## 12 game, satu untuk tiap level
 
-Level 1 sampai 6 sudah terbuka. Level 7 sampai 12 masih terkunci. Level 1–2 untuk TK dan SD kelas 1, Level 3–6 untuk SD kelas 2–6. Setiap misi dan level punya nilai 0–100.
+Level 1 sampai 6 sudah terbuka. Level 7 sampai 12 masih terkunci. Level 1–2 untuk TK dan SD kelas 1, Level 3–6 untuk SD kelas 2–6. Setiap misi dan level punya nilai 0–100. Siswa yang kesulitan bisa membeli petunjuk dengan nilai misinya.
 
 1. Kota Mini: balok dan kartu arah
 2. Lab Listrik: rangkaian listrik dengan simulasi hukum Ohm
