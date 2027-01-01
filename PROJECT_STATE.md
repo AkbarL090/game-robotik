@@ -1,17 +1,18 @@
 # PROJECT_STATE — IQ Robotik Park (game edukasi robotik)
 
-Terakhir diperbarui: 1 Jan 2027 · Versi: v1.4 uji coba (Ruang Guru)
+Terakhir diperbarui: 1 Jan 2027 · Versi: v1.4.1 uji coba (Ruang Guru + Pengurus)
 
 ## Perubahan v1.4 (1 Jan 2027, disetujui pemilik: admin yang mendaftarkan guru)
 - **Ruang Guru** = `guru.html` (berdiri sendiri, tidak ikut build.py): https://akbarl090.github.io/game-robotik/guru.html . Guru masuk dengan akun Google yang sudah didaftarkan admin. Isi: buku nilai per siswa per level, misi yang paling sering gagal, rincian siswa, unduh Excel, isi nama siswa, tutup/buka kelas, keluarkan siswa, panduan mengajar per pertemuan modul. Tombol "Lihat contoh kelas" jalan tanpa login.
 - **Admin** (tab Admin di halaman yang sama): daftarkan sekolah (kode 2-8 huruf/angka) -> daftarkan guru (email Google) -> salin undangan. Sekolah atau guru bisa dihentikan; kelas sekolah yang dihentikan tidak menerima nilai baru. Ini dasar langganan sekolah nanti.
+- **Pengurus (v1.4.1, permintaan pemilik):** peran di bawah admin untuk kawan yang mengurus web. Admin mengangkat lewat tab Admin > Pengurus (email Google + nama), lalu Salin undangan. Pengurus bisa menambah, menghentikan, dan mengaktifkan sekolah serta guru. TIDAK bisa melihat nilai siswa, mengubah kelas guru, atau mengangkat/menghentikan pengurus. Admin bisa menghentikan pengurus kapan saja. Data: `pengurus/{email}` {nama, aktif, t}.
 - **Menambah admin:** hanya lewat konsol Firebase > Firestore > koleksi `admin` > Add document, ID = email Google huruf kecil. Jangan menulis email admin di repo publik.
 - **Kode kelas resmi** `SEKOLAH-KELAS` (mis. SDMP-5A), dibuat guru. Siswa mengisi kode + **nomor absen** di PAPAN PERINGKAT game. Kode yang tidak terdaftar ditolak.
 - **Nama asli siswa tidak pernah dikirim ke server.** Nama yang diisi guru hanya tersimpan di peramban guru itu; pindah laptop berarti mengisi lagi. Server hanya menyimpan nomor absen, nama robot, XP, nilai, dan jumlah gagal.
 - Data Firestore: `admin/{email}`, `guru/{email}` {nama, sekolah, aktif, t}, `sekolah/{KODE}` {nama, aktif, t}, `kelas/{KODE}` {nama, g, aktif, t}, `kelas/{KODE}/rapor/{uid}` {absen, robot, xp, det, t}; `players/{uid}` tetap papan peringkat publik. Format `det`: `level:nilai.gagal,nilai.gagal;...`.
-- Aturan `firestore.rules` SUDAH diterbitkan ke proyek iq-robotik-park (1 Jan 2027 22:29). Login Google dinyalakan; domain `akbarl090.github.io` diizinkan. Mengubah aturan: edit berkas, uji di emulator, tempel di konsol > Rules > Publish.
+- Aturan `firestore.rules` SUDAH diterbitkan ke proyek iq-robotik-park (terakhir 1 Jan 2027 23:24, termasuk pengurus). Login Google dinyalakan; domain `akbarl090.github.io` diizinkan. Mengubah aturan: edit berkas, uji di emulator, tempel di konsol > Rules > Publish.
 - `26-nilai.js` mencatat jumlah gagal per misi di `S.gg`. Tab KEMAJUAN di game dihapus (pindah ke Ruang Guru).
-- Uji: di Firebase asli, permintaan tanpa login dan siswa tanpa kode resmi ditolak, login Google aktif (1 Jan 2027). 59 uji aturan dan alur penuh admin -> guru -> siswa -> nilai di emulator, tanpa error. Excel dibuka di LibreOffice. Level 1-6 dimainkan ulang otomatis. **Belum:** jendela login Google yang asli, HP sungguhan, Safari, kelas sungguhan.
+- Uji: di Firebase asli, permintaan tanpa login dan siswa tanpa kode resmi ditolak, login Google aktif (1 Jan 2027). 84 uji aturan dan alur penuh admin -> guru -> siswa -> nilai di emulator, tanpa error. Excel dibuka di LibreOffice. Level 1-6 dimainkan ulang otomatis. Login Google asli, pendaftaran sekolah, dan pendaftaran guru sudah dicoba pemilik (1 Jan 2027). **Belum:** HP sungguhan, Safari, kelas sungguhan.
 - Panduan mengajar Level 1-2 belum dikaitkan ke pertemuan karena modulnya belum ada.
 
 ## Perubahan v1.3 (1 Jan 2027, permintaan pemilik)
