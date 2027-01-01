@@ -1,10 +1,11 @@
 /* =====================================================================
    DAFTAR 12 GAME (satu game = satu level kurikulum, revisi Desember 2026)
    ===================================================================== */
+const BUKA=6;// level yang sudah dibuka; naikkan angka ini untuk membuka level berikutnya
 const GAMES=[
   {lv:1,id:'kota',n:'Kota Mini',sub:'Balok & kartu perintah',fase:'Pemula',max:5,open:true,st:()=>gS('kota').stars,x:-20,row:0,col:0xc92a26,css:'#c92a26',learn:'menyusun bangunan yang kokoh, mengenal arah, dan menyusun langkah perintah secara berurutan'},
   {lv:2,id:'lab',n:'Lab Listrik',sub:'Elektronika dasar',fase:'Pemula',max:5,open:true,st:()=>labS().stars,x:-7.8,row:0,col:0x2f6fb0,css:'#2f6fb0',learn:'merangkai rangkaian seri dan paralel, memilih resistor, serta memakai saklar, LED, dan motor dengan aman'},
-  {lv:3,id:'lampu',n:'Lampu Merah',sub:'Traffic light Arduino',fase:'Pemula',max:5,open:true,st:()=>gS('lampu').stars,x:7.8,row:0,col:0x23804a,css:'#23804a',learn:'merangkai LED ke Arduino, memprogram lampu berurutan, dan mengatur lampu lalu lintas yang aman di persimpangan'},
+  {lv:3,id:'lampu',n:'Lab Arduino',sub:'Elektronika, mekanik & Arduino',fase:'Pemula',max:9,open:true,st:()=>gS('lampu').stars,x:7.8,row:0,col:0x23804a,css:'#23804a',learn:'merangkai LED, merakit robot beroda, membaca resistor, memprogram Running LED dan traffic light, serta memakai multimeter'},
   {lv:4,id:'logic',n:'Studio Logika',sub:'Mobil robot & sensor jarak',fase:'Dasar',max:5,open:true,st:()=>lgS().stars,x:20,row:0,col:0xb8860b,css:'#b8860b',learn:'menyusun program dengan urutan, perulangan, dan percabangan memakai sensor jarak'},
   {lv:5,id:'drone',n:'Drone',sub:'Rakit & terbangkan drone',fase:'Dasar',max:5,open:true,st:()=>gS('drone').stars,x:20,row:1,col:0x6b3fa0,css:'#6b3fa0',learn:'mengenal bagian drone dan arah putar baling-baling, serta menerbangkannya dengan stabil dan aman'},
   {lv:6,id:'lf',n:'Bengkel Garis',sub:'Robot pengikut garis',fase:'Dasar',max:4,open:true,st:()=>S.stars,x:7.8,row:1,col:0xff5a1f,css:'#ff5a1f',learn:'merakit robot pengikut garis, mengkalibrasi sensor inframerah, dan mengatur kecepatan dua motor'},
@@ -15,13 +16,18 @@ const GAMES=[
   {lv:11,id:'pabrik',n:'Pabrik Pintar',sub:'Robot industri & AI',fase:'Lanjut',max:5,open:true,st:()=>gS('pabrik').stars,x:7.8,row:2,col:0x8a5a2b,css:'#8a5a2b',learn:'memprogram logika PLC, waktu tunda, ambang kamera AI, keselamatan kerja, dan keseimbangan lini produksi'},
   {lv:12,id:'profesor',n:'Lab Profesor',sub:'Riset & profesional',fase:'Profesor',max:5,open:true,st:()=>gS('profesor').stars,x:20,row:2,col:0x1d2b5e,css:'#1d2b5e',learn:'merancang percobaan yang adil, menggabungkan data sensor, melatih model AI, memetakan ruang, dan menulis hasil riset'}
 ];
-function gS(id){if(!S.g)S.g={};if(!S.g[id])S.g[id]={unlocked:1,stars:{},lv:1};return S.g[id]}
+GAMES.forEach(g=>{g.raw=g.st;g.open=g.lv<=BUKA});
+const akhirId=()=>BUKA<12?'akhir'+BUKA:'semua';
+/* versi pertama Level 3 (5 tantangan lampu merah) diganti isi modul; kemajuan lamanya disimpan terpisah */
+function lampuBaru(){const a=S.g&&S.g.lampu;if(a&&!a.v2){S.g.lampuLama=a;S.g.lampu={unlocked:1,stars:{},lv:1,v2:1};if(S.cert&&S.cert.lampu){a.cert=S.cert.lampu;delete S.cert.lampu}if(S.nl)delete S.nl.lampu;save()}}
+function gS(id){if(!S.g)S.g={};if(id==='lampu'){if(!S.g.lampu)S.g.lampu={unlocked:1,stars:{},lv:1,v2:1};else if(!S.g.lampu.v2)lampuBaru()}if(!S.g[id])S.g[id]={unlocked:1,stars:{},lv:1};return S.g[id]}
 const gameOf=id=>GAMES.find(g=>g.id===id);
 const starSum=g=>g.open?Object.values(g.st()).reduce((a,b)=>a+b,0):0;
 const doneCount=g=>g.open?Object.keys(g.st()).length:0;
 const totalStars=()=>GAMES.reduce((a,g)=>a+starSum(g),0);
 const maxStars=()=>GAMES.reduce((a,g)=>a+(g.open?g.max*3:0),0);
 function gameDone(id){const g=gameOf(id);return!!g&&g.open&&doneCount(g)>=g.max}
+const rawDone=id=>{const g=gameOf(id);return!!g&&Object.keys(g.raw()).length>=g.max};
 function questTarget(){for(const g of GAMES)if(g.open&&!gameDone(g.id))return{id:g.id,t:`${g.n}: tantangan ${doneCount(g)+1} dari ${g.max}`};return null}
 function rnd(seed){let s=seed;return()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0)>>>0)/4294967296}
 
@@ -112,9 +118,10 @@ function mkBuilding(b){
   const sg=signPlane(7.4,1.15,(x,w,h)=>drawSign(x,w,h,b),120);sg.position.set(0,H-.32,BD/2+(o?1.4:1.25));if(o){dyn.add(box(7.6,1.35,.16,INK,0,H-.32,BD/2+1.3,0));sg.position.y=H+.35;dyn.children[dyn.children.length-1].position.y=H+.35}else dyn.add(box(7.6,1.35,.1,INK,0,H-.32,BD/2+1.18,0));dyn.add(sg);b.sign=sg;
   const all=grp(f,dyn);all.position.set(b.x,0,b.z);b.tick=o?R.tick:null;return all}
 function drawSign(x,w,h,b){const o=b.open;x.fillStyle=o?b.css:'#6f6a5e';x.fillRect(0,0,w,h);x.fillStyle='#1b1a17';x.fillRect(0,0,h*1.35,h);x.fillStyle='#ffd23f';x.textAlign='center';x.textBaseline='middle';x.font=`${h*.26}px Bungee`;x.fillText('LEVEL',h*.67,h*.26);x.font=`${h*.56}px Bungee`;x.fillText(b.lv,h*.67,h*.66);
-  x.fillStyle='#fff';x.textAlign='left';fitText(x,b.n.toUpperCase(),h*1.52,h*.38,w-h*1.7,h*.52);
-  if(o){const n=starSum(b),m=b.max*3;x.fillStyle='#ffd23f';for(let i=0;i<b.max;i++){const r=b.st()[i+1]||0;for(let k=0;k<3;k++){x.globalAlpha=k<r?1:.28;starPathAt(x,h*1.62+(i*3+k)*h*.24+i*h*.12,h*.8,h*.12);x.fill()}}x.globalAlpha=1}
-  else{x.fillStyle='#ffd23f';x.font=`${h*.26}px Bungee`;x.fillText('SEGERA DIBUKA',h*1.52,h*.8)}}
+  x.fillStyle='#fff';x.textAlign='left';fitText(x,b.n.toUpperCase(),h*1.52,h*.38,w-h*(o&&nlGame(b)?2.8:1.7),h*.52);
+  if(o){const R=nlGame(b),k9=Math.min(1,(w-h*1.62-(R?h*1.3:h*.2))/(h*(b.max*.84)));x.fillStyle='#ffd23f';for(let i=0;i<b.max;i++){const r=b.st()[i+1]||0;for(let k=0;k<3;k++){x.globalAlpha=k<r?1:.28;starPathAt(x,h*1.62+((i*3+k)*h*.24+i*h*.12)*k9,h*.8,h*.12*Math.min(1,k9*1.15));x.fill()}}x.globalAlpha=1;
+    if(R){x.fillStyle='#1b1a17';x.fillRect(w-h*1.12,h*.1,h*1.02,h*.8);x.fillStyle='#ffd23f';x.textAlign='center';x.font=`${h*.2}px Bungee`;x.fillText('NILAI',w-h*.61,h*.28);x.font=`${h*.46}px Bungee`;x.fillText(R.v,w-h*.61,h*.64)}}
+  else{x.fillStyle='#ffd23f';const q=h*1.52,y=h*.64;x.fillRect(q,y+h*.1,h*.26,h*.2);x.strokeStyle='#ffd23f';x.lineWidth=h*.05;x.beginPath();x.arc(q+h*.13,y+h*.1,h*.08,Math.PI,0);x.stroke();x.font=`${h*.26}px Bungee`;x.fillText('TERKUNCI',h*1.9,h*.8)}}
 function mkDrone(col=0xff5a1f){// dipakai plaza dan game Drone; depan = -z
   const g=new T3.Group(),props=[],rot=[];g.add(rbox(.62,.2,.86,col,0,0,0,.09,.03),rbox(.4,.14,.44,INK,0,.14,.04,.06,0),sph(.1,0x9fe8ff,0,-.04,-.46,.02),box(.3,.05,.06,0xffd23f,0,.05,-.44,0));
   [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sz],i)=>{const arm=box(.1,.07,.72,INK,sx*.34,.02,sz*.36,0);arm.rotation.y=Math.atan2(sx,sz);g.add(arm);const mx=sx*.62,mz=sz*.62;g.add(cyl(.09,.1,.18,0x9aa5b0,mx,.06,mz,12,.02),cyl(.05,.03,.2,INK,mx,-.14,mz,8,0));

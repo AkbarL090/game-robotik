@@ -26,7 +26,7 @@ function openBook(){ac();$('book').hidden=false;$('book').classList.remove('out'
 function closeM(id){$(id).classList.add('out');setTimeout(()=>{$(id).hidden=true},280)}
 function renderBook(){const n=Object.keys(S.cert||{}).length;
   $('bkTop').innerHTML=`<div><b>${esc(plyName()||'Pemain')}</b><span>${totalStars()} dari ${maxStars()} bintang · ${n} sertifikat</span></div><button id="bkGanti">GANTI PEMAIN</button><button class="snd" data-voc aria-label="Suara pemandu"></button>`;
-  $('bkList').innerHTML=GAMES.map(g=>{const d=doneCount(g),ok=gameDone(g.id);return`<li class="${g.open?'':'off'}" style="--c:${g.css}"><i>${g.lv}</i><div><b>${g.n}</b><span>${g.sub}</span>${g.open?`<em><u style="width:${d/g.max*100}%"></u></em>`:''}</div>${g.open?`<div class="ac">${ok?`<button data-c="${g.id}">SERTIFIKAT</button>`:`<span>${d}/${g.max}</span>`}${!G3.ok&&need3D(g.id)?'<span class="sg">Butuh 3D</span>':`<button class="go" data-g="${g.id}">MAIN</button>`}</div>`:'<span class="sg">Segera</span>'}</li>`}).join('');
+  $('bkList').innerHTML=GAMES.map(g=>{const d=doneCount(g),ok=gameDone(g.id),R=nlGame(g);return`<li class="${g.open?'':'off'}" style="--c:${g.css}"><i>${g.lv}</i><div><b>${g.n}</b><span>${g.sub}</span>${g.open?`<em><u style="width:${d/g.max*100}%"></u></em>${R?`<span class="nlb"><b>${R.v}</b>${PRED(R.v)}${ok?'':' (sementara)'}</span>`:''}`:''}</div>${g.open?`<div class="ac">${ok?`<button data-c="${g.id}">SERTIFIKAT</button>`:`<span>${d}/${g.max}</span>`}${!G3.ok&&need3D(g.id)?'<span class="sg">Butuh 3D</span>':`<button class="go" data-g="${g.id}">MAIN</button>`}</div>`:`<div class="ac">${(S.cert||{})[g.id]?`<button data-c="${g.id}">SERTIFIKAT</button>`:''}<span class="sg"><svg class="lk" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7" fill="#1b1a17"/><path d="M3 6V4a3 3 0 0 1 6 0v2" stroke="#1b1a17" stroke-width="2" fill="none"/></svg> Terkunci</span></div>`}</li>`}).join('');
   $('bkGanti').onclick=()=>{closeM('book');$('intro').hidden=false;intro.on=true;introPlayers();$('prompt').hidden=true;SFX.click()};vocUI()}
 $('bkList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SFX.click();if(b.dataset.c){showCert(b.dataset.c);return}closeM('book');const g=gameOf(b.dataset.g);if(!G3.ok){screenPrev=g.id;enterBld(g);return}av.x=g.dx;av.z=g.dz+2;av.path=[];hub.cx=av.x;hub.cz=av.z;setTimeout(()=>enterBld(g),250)});
 $('bkBtn').onclick=openBook;$('bkClose').onclick=()=>{closeM('book');SFX.click()};
@@ -34,12 +34,12 @@ $('bkDel').onclick=()=>{const b=$('bkDel');if(b.dataset.y){delPlayer(PLY.active)
 
 /* ---------- sertifikat ---------- */
 let certQ=[];
-function certCheck(delay){if(!S.cert)S.cert={};const fresh=[];GAMES.forEach(g=>{if(gameDone(g.id)&&!S.cert[g.id]){S.cert[g.id]=Date.now();fresh.push(g.id)}});if(GAMES.every(g=>gameDone(g.id))&&!S.cert.semua){S.cert.semua=Date.now();fresh.push('semua')}
+function certCheck(delay){if(!S.cert)S.cert={};const fresh=[];GAMES.forEach(g=>{if(gameDone(g.id)&&!S.cert[g.id]){S.cert[g.id]=Date.now();fresh.push(g.id)}});{const k=akhirId();if(GAMES.every(g=>!g.open||gameDone(g.id))&&!S.cert[k]){S.cert[k]=Date.now();fresh.push(k)}}
   if(!fresh.length)return;save();certQ.push(...fresh);setTimeout(nextCert,delay||0)}
 function nextCert(){if(!certQ.length)return;if(document.querySelector('.modal:not([hidden])')){setTimeout(nextCert,700);return}showCert(certQ.shift(),true)}
 const TGL=t=>new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
 function drawCert(id){
-  const c=document.createElement('canvas');c.width=1600;c.height=1131;const g=c.getContext('2d'),W2=1600,H2=1131,G=id==='semua'?null:gameOf(id),col=G?G.css:'#ff5a1f',R=(x,y,w,h,f)=>{g.fillStyle=f;g.fillRect(x,y,w,h)};
+  const c=document.createElement('canvas');c.width=1600;c.height=1131;const g=c.getContext('2d'),W2=1600,H2=1131,G=gameOf(id)||null,AK=+String(id).slice(5)||12,col=G?G.css:'#ff5a1f',R=(x,y,w,h,f)=>{g.fillStyle=f;g.fillRect(x,y,w,h)};
   R(0,0,W2,H2,'#fbf4e2');g.strokeStyle='#efe3c4';g.lineWidth=2;for(let x=40;x<W2;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x,H2);g.stroke()}for(let y=40;y<H2;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(W2,y);g.stroke()}
   R(0,0,W2,210,col);R(0,210,W2,12,'#1b1a17');g.fillStyle='#ffffff14';for(let i=-3;i<20;i++){g.beginPath();g.moveTo(i*120,210);g.lineTo(i*120+60,210);g.lineTo(i*120+270,0);g.lineTo(i*120+210,0);g.fill()}
   g.lineWidth=14;g.strokeStyle='#1b1a17';g.strokeRect(7,7,W2-14,H2-14);
@@ -47,19 +47,21 @@ function drawCert(id){
   g.textAlign='left';g.fillStyle='#fff';g.font='46px Bungee';g.fillText('IQ ROBOTIC SCHOOL',216,88);g.font='800 28px Nunito';g.fillText('Batam · game belajar IQ Robotik Park',218,138);
   g.textAlign='center';g.fillStyle='#1b1a17';g.font='74px Bungee';g.fillText('SERTIFIKAT GAME',W2/2,318);g.font='800 32px Nunito';g.fillText('diberikan kepada',W2/2,392);
   g.fillStyle='#1b1a17';fitText(g,plyName()||'Pemain',W2/2,486,1240,104,'Kalam');R(W2/2-460,546,920,6,col);
-  g.font='800 34px Nunito';g.fillText(G?`karena telah menamatkan game Level ${G.lv}`:'karena telah menamatkan ke-12 level',W2/2,606);
+  g.font='800 34px Nunito';g.fillText(G?`karena telah menamatkan game Level ${G.lv}`:`karena telah menamatkan Level 1 sampai ${AK}`,W2/2,606);
   g.fillStyle=col;fitText(g,G?G.n.toUpperCase():'IQ ROBOTIK PARK',W2/2,680,1200,78);
-  g.fillStyle='#1b1a17';g.font='800 30px Nunito';const tx='dan telah berlatih '+(G?G.learn:'merakit, memprogram, dan melatih robot dari tingkat Pemula sampai Profesor')+'.';let line='',y=754;tx.split(' ').forEach(w=>{const t=line+w+' ';if(g.measureText(t).width>1180){g.fillText(line.trim(),W2/2,y);line=w+' ';y+=42}else line=t});g.fillText(line.trim(),W2/2,y);
+  g.fillStyle='#1b1a17';g.font='800 30px Nunito';const tx='dan telah berlatih '+(G?G.learn:AK<12?'menyusun perintah, merangkai elektronika, memprogram Arduino, menerbangkan drone, dan merakit robot pengikut garis':'merakit, memprogram, dan melatih robot dari tingkat Pemula sampai Profesor')+'.';let line='',y=754;tx.split(' ').forEach(w=>{const t=line+w+' ';if(g.measureText(t).width>1180){g.fillText(line.trim(),W2/2,y);line=w+' ';y+=42}else line=t});g.fillText(line.trim(),W2/2,y);
   // bintang
-  const n=G?starSum(G):totalStars(),m=G?G.max*3:maxStars();g.textAlign='left';g.fillStyle='#ffc21a';g.strokeStyle='#1b1a17';g.lineWidth=5;starPathAt(g,150,930,44);g.fill();g.stroke();g.fillStyle='#1b1a17';g.font='54px Bungee';g.fillText(`${n}/${m}`,212,934);g.font='800 26px Nunito';g.fillText('bintang terkumpul',108,1002);
+  const n=G?Object.values(G.raw()).reduce((p,q)=>p+q,0):totalStars(),m=G?G.max*3:maxStars(),NV=G?(nlGame(G)||{v:0}).v:nlAll();
+  R(96,838,190,160,'#1b1a17');g.fillStyle='#ffd23f';g.textAlign='center';g.font='26px Bungee';g.fillText('NILAI',191,866);g.font='92px Bungee';g.fillText(NV,191,938);
+  g.textAlign='left';g.fillStyle='#1b1a17';fitText(g,PRED(NV).toUpperCase(),306,880,270,38);g.fillStyle='#ffc21a';g.strokeStyle='#1b1a17';g.lineWidth=4;starPathAt(g,326,942,22);g.fill();g.stroke();g.fillStyle='#1b1a17';g.font='800 30px Nunito';g.fillText(`${n}/${m} bintang`,358,944);
   g.textAlign='center';g.font='800 26px Nunito';g.fillText(TGL((S.cert||{})[id]||Date.now()),W2/2,934);R(W2/2-150,956,300,3,'#1b1a17');g.fillText('Tanggal',W2/2,984);
   g.fillText('Pimpinan IQ Robotic',1290,870);R(1080,958,420,3,'#1b1a17');g.font='800 32px Nunito';g.fillText('Mohd Iqbal, S.T., M.Kom',1290,990);
   g.fillStyle='#6a5d3c';g.font='600 22px Nunito';g.fillText('Sertifikat pencapaian di dalam game. Bukan sertifikat kelulusan level kelas IQ Robotic.',W2/2,1078);
   return c}
-function showCert(id,fresh){const c=drawCert(id),G=gameOf(id);$('ctImg').src=c.toDataURL('image/png');$('ctImg').alt='Sertifikat '+(G?G.n:'semua level')+' untuk '+plyName();$('ctHead').textContent=fresh?'SELAMAT, KAMU TAMAT!':'SERTIFIKATMU';$('cert').hidden=false;$('cert').classList.remove('out');$('cert').dataset.id=id;
-  if(fresh){SFX.win();musDuck(3);voc('Selamat, '+plyName()+'! Kamu dapat sertifikat '+(G?G.n:'semua level')+'.');const[x,y]=[innerWidth/2,innerHeight*.35];burst(x,y,{n:34,shape:'star',size:9,sp:360,life:1.4});ring(x,y,'#ffd23f',130)}}
+function showCert(id,fresh){const c=drawCert(id),G=gameOf(id);$('ctImg').src=c.toDataURL('image/png');$('ctImg').alt='Sertifikat '+(G?G.n:'Level 1 sampai '+BUKA)+' untuk '+plyName();$('ctHead').textContent=fresh?'SELAMAT, KAMU TAMAT!':'SERTIFIKATMU';$('cert').hidden=false;$('cert').classList.remove('out');$('cert').dataset.id=id;
+  if(fresh){SFX.win();musDuck(3);voc('Selamat, '+plyName()+'! Kamu dapat sertifikat '+(G?G.n:'Level 1 sampai '+BUKA)+', nilaimu '+(G?nlGame(G).v:nlAll())+'.');const[x,y]=[innerWidth/2,innerHeight*.35];burst(x,y,{n:34,shape:'star',size:9,sp:360,life:1.4});ring(x,y,'#ffd23f',130)}}
 $('ctClose').onclick=()=>{closeM('cert');SFX.click();setTimeout(nextCert,500)};
-$('ctSave').onclick=()=>{const id=$('cert').dataset.id,a=document.createElement('a');a.href=$('ctImg').src;a.download=`Sertifikat IQ Robotic - ${id==='semua'?'Semua Level':gameOf(id).n} - ${plyName()}.png`.replace(/[^\p{L}0-9 ._-]/gu,'');a.click();SFX.ok()};
+$('ctSave').onclick=()=>{const id=$('cert').dataset.id,a=document.createElement('a');a.href=$('ctImg').src;a.download=`Sertifikat IQ Robotic - ${gameOf(id)?gameOf(id).n:'Level 1 sampai '+BUKA} - ${plyName()}.png`.replace(/[^\p{L}0-9 ._-]/gu,'');a.click();SFX.ok()};
 $('ctPrint').onclick=()=>{SFX.click();document.body.classList.add('cetak');try{print()}catch(e){}setTimeout(()=>document.body.classList.remove('cetak'),800)};
 
 /* ---------- suara pemandu (suara bawaan perangkat, bahasa Indonesia) ---------- */

@@ -87,10 +87,10 @@ function ctxOf(){
 function resolveAll(ev){
   sim=solve();
   // LED burn-out
-  for(const p of parts)if(p.type==='led'&&!p.burned&&sim&&sim.I[p.id]>.035){const mA=Math.round(sim.I[p.id]*1000);p.burned=true;penalty.burn=true;SFX.pop();{const[mx,my]=edgeMid(p.edge),[cx,cy]=svgC($('board'),mx,my);burst(cx,cy,{n:18,shape:'spark',col:['#ffd23f','#ff5a1f','#fff'],sp:300,g:250,life:.6});burst(cx,cy,{n:6,shape:'smoke',col:['#8f877a'],sp:30,g:-60,life:1.4,size:8})}
+  for(const p of parts)if(p.type==='led'&&!p.burned&&sim&&sim.I[p.id]>.035){const mA=Math.round(sim.I[p.id]*1000);p.burned=true;penalty.burn=true;nlFail();SFX.pop();{const[mx,my]=edgeMid(p.edge),[cx,cy]=svgC($('board'),mx,my);burst(cx,cy,{n:18,shape:'spark',col:['#ffd23f','#ff5a1f','#fff'],sp:300,g:250,life:.6});burst(cx,cy,{n:6,shape:'smoke',col:['#8f877a'],sp:30,g:-60,life:1.4,size:8})}
     say(`Duh, LED-nya putus! Arusnya ${mA} mA, padahal LED cuma tahan sekitar 30 mA. Tambah hambatan supaya arusnya kecil.`,'worry');sim=solve();ev=null}
   const bt=parts.find(p=>p.type==='batt'),bi=sim&&bt?sim.I[bt.id]:0;
-  if(bi>1.5){if(!sim.short){SFX.sizzle();penalty.short=true;say('Korsleting! Arus mengalir lewat kabel saja tanpa melewati lampu atau resistor. Baterai jadi panas. Lepas kabel pintasnya.','worry')}sim.short=true}
+  if(bi>1.5){if(!sim.short){SFX.sizzle();penalty.short=true;nlFail();say('Korsleting! Arus mengalir lewat kabel saja tanpa melewati lampu atau resistor. Baterai jadi panas. Lepas kabel pintasnya.','worry')}sim.short=true}
   checkGoals(ev);renderBoard();
 }
 /* ---------- goals ---------- */
@@ -192,7 +192,7 @@ function renderGoals(){
 function renderLabLvls(){
   const L=labS();
   $('labLvls').innerHTML=LABLV.map((l,i)=>{const st=L.stars[l.id]||0,lock=l.id>L.unlocked;
-    return`<button data-l="${l.id}" style="--r:${[-1.5,1,-.5,1.5,-1][i]}deg" aria-current="${l.id===LB.id}" ${lock?'disabled':''}>${l.id}. ${l.name}<small>${lock?'TERKUNCI':miniStars(st)}</small></button>`}).join('');
+    return`<button data-l="${l.id}" style="--r:${[-1.5,1,-.5,1.5,-1][i]}deg" aria-current="${l.id===LB.id}" ${lock?'disabled':''}>${l.id}. ${l.name}<small>${lock?'TERKUNCI':miniStars(st)+nlTag('lab',l.id)}</small></button>`}).join('');
 }
 /* ---------- per-frame: current flow dots + motor ---------- */
 function labFrame(dt){

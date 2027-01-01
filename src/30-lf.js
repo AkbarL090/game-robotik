@@ -370,7 +370,7 @@ function setStage(s){
 function miniStars(n){return`<svg width="48" height="14" viewBox="0 0 48 14" aria-label="${n} dari 3 bintang">${[0,1,2].map(i=>`<path transform="translate(${1+i*16} 0.5)" d="M6.5 0l1.8 4 4.3.4-3.2 2.9.9 4.2-3.8-2.2-3.8 2.2.9-4.2L.4 4.4l4.3-.4z" fill="${i<n?'#ff5a1f':'none'}" stroke="#1b1a17" stroke-width="1.2"/>`).join('')}</svg>`}
 function renderLvls(){
   $('lvls').innerHTML=LEVELS.map((l,i)=>{const st=S.stars[l.id]||0,lock=l.id>S.unlocked;
-    return`<button data-l="${l.id}" style="--r:${[-1.5,1,-.5,1.5][i]}deg" aria-current="${l.id===L.id}" ${lock?'disabled aria-label="Terkunci"':''}>${l.id}. ${l.name}<small>${lock?'TERKUNCI':miniStars(st)}</small></button>`}).join('');
+    return`<button data-l="${l.id}" style="--r:${[-1.5,1,-.5,1.5][i]}deg" aria-current="${l.id===L.id}" ${lock?'disabled aria-label="Terkunci"':''}>${l.id}. ${l.name}<small>${lock?'TERKUNCI':miniStars(st)+nlTag('lf',l.id)}</small></button>`}).join('');
 }
 $('lvls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;SFX.click();loadLevel(+b.dataset.l)});
 function loadLevel(id){

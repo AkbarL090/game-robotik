@@ -153,7 +153,7 @@ function aiEnd(acc){
   const nx=$('aiNext');if(nx)nx.onclick=()=>loadAi(AL.id+1);const hm=$('aiHome');if(hm)hm.onclick=()=>goScreen('hub');$('aiAgain').onclick=()=>loadAi(AL.id);renderAiLvls();renderAiPanel();
 }
 function renderAiLvls(){const L=aiS();$('aiLvls').innerHTML=AILV.map((l,i)=>{const st=L.stars[l.id]||0,lock=l.id>L.unlocked;
-  return`<button data-l="${l.id}" style="--r:${[-1.5,1,-.5,1.5,-1][i]}deg" aria-current="${l.id===AL.id}" ${lock?'disabled':''}>${l.id}. ${l.name}<small>${lock?'TERKUNCI':miniStars(st)}</small></button>`}).join('')}
+  return`<button data-l="${l.id}" style="--r:${[-1.5,1,-.5,1.5,-1][i]}deg" aria-current="${l.id===AL.id}" ${lock?'disabled':''}>${l.id}. ${l.name}<small>${lock?'TERKUNCI':miniStars(st)+nlTag('ai',l.id)}</small></button>`}).join('')}
 $('aiLvls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;SFX.click();loadAi(+b.dataset.l)});
 function loadAi(id){aiResults=[];const L=aiS();L.lv=id;save();AL=AILV[id-1];aiRun=null;aiDone=false;aiIdx=0;const R=rnd(id*97+7);
   aiFeat=AL.feat?AL.feat.slice():['warna','bentuk'];aiStage='train';

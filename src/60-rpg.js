@@ -18,8 +18,8 @@ function rpg(){
     let xp=0;[S.stars,(S.lab||{}).stars||{},(S.lg||{}).stars||{},(S.ai||{}).stars||{}].forEach(o=>Object.values(o).forEach(n=>xp+=40+20*n));
     S.rpg={xp,name:'',ava:{body:'#ff5a1f',head:'kotak',ant:'bola',move:'rantai'},named:false};save()}
   return S.rpg}
-function partOpen(p){const r=p.req;if(!r)return true;if(r.lv)return lvOf(rpg().xp)>=r.lv;if(r.game)return gameDone(r.game);if(r.stars)return totalStars()>=r.stars;return false}
-function reqText(p){const r=p.req;if(r.lv)return'Capai LV '+r.lv;if(r.game)return'Tamatkan '+GAME_N[r.game];if(r.stars)return'Kumpulkan '+r.stars+' bintang';return''}
+function partOpen(p){const r=p.req;if(!r)return true;if(r.lv)return lvOf(rpg().xp)>=r.lv;if(r.game)return rawDone(r.game);if(r.stars)return totalStars()>=r.stars;return false}
+function reqText(p){const r=p.req;if(r.lv)return'Capai LV '+r.lv;if(r.game)return gameOf(r.game).open?'Tamatkan '+GAME_N[r.game]:'Saat Level '+gameOf(r.game).lv+' dibuka';if(r.stars)return'Kumpulkan '+r.stars+' bintang';return''}
 function openSet(){const o=new Set();for(const k in PARTS2)PARTS2[k].forEach(p=>{if(partOpen(p))o.add(k+':'+p.id)});return o}
 
 /* ---------- gambar avatar (dipakai di plaza dan garasi) ---------- */
@@ -94,7 +94,7 @@ $('pcard').onclick=()=>{ac();openGarage(false)};
 function garageFrame(){if($('garage').hidden||!gcv)return;drawPortrait(gcv,gcx,gcv.clientHeight/96,gDraft,Math.sin(hubT*.9)*.8)}
 
 /* ---------- XP & naik level ---------- */
-function grantXP(prev,n){
+function grantXP(prev,n,own){nlShow(nlWin(n,own));
   const R=rpg(),gain=(prev?0:40)+20*Math.max(0,n-prev);if(!gain)return;
   const before=openSet(),L0=lvOf(R.xp);R.xp+=gain;save();const L1=lvOf(R.xp);
   const t=$('xpt');t.textContent=`+${gain} XP`;t.classList.remove('show');void t.offsetWidth;t.classList.add('show');setTimeout(SFX.tick,200);

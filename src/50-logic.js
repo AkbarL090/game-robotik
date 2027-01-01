@@ -197,7 +197,7 @@ function lgFrame(dt){
 }
 /* ---------- level flow ---------- */
 function renderLgLvls(){const L=lgS();$('lgLvls').innerHTML=LGLV.map((l,i)=>{const st=L.stars[l.id]||0,lock=l.id>L.unlocked;
-  return`<button data-l="${l.id}" style="--r:${[-1.5,1,-.5,1.5,-1][i]}deg" aria-current="${l.id===LV.id}" ${lock?'disabled':''}>${l.id}. ${l.name}<small>${lock?'TERKUNCI':miniStars(st)}</small></button>`}).join('')}
+  return`<button data-l="${l.id}" style="--r:${[-1.5,1,-.5,1.5,-1][i]}deg" aria-current="${l.id===LV.id}" ${lock?'disabled':''}>${l.id}. ${l.name}<small>${lock?'TERKUNCI':miniStars(st)+nlTag('logic',l.id)}</small></button>`}).join('')}
 $('lgLvls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;SFX.click();loadLg(+b.dataset.l)});
 function loadLg(id){const L=lgS();L.lv=id;save();LV=LGLV[id-1];stopLg();prog=[];lgid=0;cursor={c:'root',after:null};lgMap=0;lgDone=false;resetBot();
   renderLgBoard();renderPal();renderProg();renderLgLvls();$('lgRes').hidden=true;lgSay(LV.say,'idle');lgMsg('Ketuk blok untuk menambahkannya ke program. Ketuk "+ taruh blok di sini" untuk memilih tempatnya.')}

@@ -40,7 +40,7 @@ const SFX={
   step(){noise(.025,.05,700)},
   shutter(){noise(.42,.12,420);for(let i=0;i<7;i++)tone(90+i*4,.03,'square',.02,0,i*.055)},
   win(){[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.08,0,i*.1));tone(1047,.4,'square',.03,0,.42)},
-  fail(){tone(330,.15,'square',.05,-120);tone(220,.3,'square',.05,-110,.14)},
+  fail(){nlFail();tone(330,.15,'square',.05,-120);tone(220,.3,'square',.05,-110,.14)},
   stampS(){noise(.08,.5,250,0,'lowpass');tone(80,.12,'sine',.2,-30)},
   ok(){tone(660,.07,'triangle',.06);tone(990,.12,'triangle',.06,0,.07)}
 };
@@ -143,7 +143,7 @@ let screen='hub';
 const SCREENS=['hub','lf','lab','logic','ai','kota','drone','lampu','lengan','kode','agv','pabrik','profesor'];
 const need3D=id=>['kota','drone','lampu','lengan','kode','agv','pabrik','profesor'].includes(id);
 const TEMA={lampu:'kota',lengan:'lf',kode:'logic',agv:'drone',pabrik:'lf',profesor:'ai'};
-function goScreen(to){if(!G3.ok&&need3D(to))return;
+function goScreen(to){if(!G3.ok&&need3D(to))return;if(to!=='hub'&&!(gameOf(to)||{}).open)return;
   const sh=$('shutter');SFX.shutter();sh.classList.add('down');vocStop();
   setTimeout(()=>{
     SCREENS.forEach(k=>$(k).hidden=to!==k);if(to!=='hub'&&intro.on){$('intro').hidden=true;intro.on=false}screen=to;stopRun();humStop();stopLg();

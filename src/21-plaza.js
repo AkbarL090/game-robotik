@@ -64,8 +64,8 @@ addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});addEventListener(
 function hideHint(){$('hint').classList.add('gone');if(!S.seenHint){S.seenHint=true;save()}}
 $('penter').onclick=()=>{if(hub.near&&hub.near.open)enterBld(hub.near)};
 function enterBld(b){if(!b.open||av.enter)return;if(b.id!=='lab'&&b.id!=='ai'&&!G3.ok&&(b.id==='kota'||b.id==='drone')){alert3();return}av.auto=null;av.path=[];av.enter={b,t:0,fired:false};SFX.ok();$('prompt').hidden=true;if(!G3.ok){screenPrev=b.id;av.enter=null;goScreen(b.id)}}
-function alert3(){$('quest').innerHTML='<b>PERANGKAT INI BELUM MENDUKUNG 3D</b><span>Game Lab Listrik, Studio Logika, Bengkel Garis, dan Robot Cerdas tetap bisa dimainkan dari PETA GAME.</span>';$('hint').classList.add('gone')}
-function hubUI(){pcardUI();netSync();if(!G3.ok){$('medal').innerHTML=STAR+'<span>'+totalStars()+'/'+maxStars()+'</span>';alert3();return}const q=questTarget();$('quest').innerHTML=q?`<b>MISI BERIKUTNYA</b><span>${q.t}</span>`:'<b>SEMUA SELESAI</b><span>Kamu sudah menamatkan ke-12 game!</span>';
+function alert3(){$('quest').innerHTML='<b>PERANGKAT INI BELUM MENDUKUNG 3D</b><span>Game Lab Listrik, Studio Logika, dan Bengkel Garis tetap bisa dimainkan dari PETA GAME.</span>';$('hint').classList.add('gone')}
+function hubUI(){pcardUI();netSync();if(!G3.ok){$('medal').innerHTML=STAR+'<span>'+totalStars()+'/'+maxStars()+'</span>';alert3();return}const q=questTarget();$('quest').innerHTML=q?`<b>MISI BERIKUTNYA</b><span>${q.t}</span>`:'<b>SEMUA SELESAI</b><span>Kamu sudah menamatkan Level 1 sampai '+BUKA+'!</span>';
   $('medal').innerHTML=STAR+'<span>'+totalStars()+'/'+maxStars()+'</span>';if(hub.sc)GAMES.forEach(b=>b.sign&&b.sign.userData.redraw((x,w,h)=>drawSign(x,w,h,b)))}
 function hubReturn(){hub.near=null;const b=gameOf(screenPrev);if(b){av.x=b.dx;av.z=b.dz+1.2;av.dir=0;av.path=[];hub.zoom=.62;hub.cx=av.x;hub.cz=av.z;if(hub.sc)[...Array(6)].forEach((_,i)=>setTimeout(()=>hubDust(),i*60))}av.enter=null}
 function hubDust(){const[x,y]=G3.toScreen(av.x,.1,av.z,hub.cam);burst(x,y,{n:2,col:['#cdbf9e','#e8dcc0'],sp:46,size:4,g:-10,life:.5})}
@@ -95,7 +95,7 @@ hub.wave.rotation.z=-.7+Math.sin(t*3)*.18;
   av.blink-=dt;if(av.blink<-.12)av.blink=2+Math.random()*3;
   hub.me.g.position.set(av.x,0,av.z);hub.me.g.rotation.y=av.dir;animAvatar(hub.me,av,dt);
   let nb=null;for(const g of GAMES)if(Math.hypot(av.x-g.dx,av.z-g.dz)<2.6)nb=g;
-  if(nb!==hub.near&&!av.enter){hub.near=nb;const p=$('prompt');if(nb){p.hidden=false;$('pname').textContent=nb.n;$('pdesc').textContent=`Level ${nb.lv} · ${nb.sub}${nb.open?'':' · segera dibuka'}`;p.classList.toggle('locked',!nb.open);$('penter').hidden=!nb.open;SFX[nb.open?'ok':'tick']()}else p.hidden=true}
+  if(nb!==hub.near&&!av.enter){hub.near=nb;const p=$('prompt');if(nb){p.hidden=false;$('pname').textContent=nb.n;$('pdesc').textContent=`Level ${nb.lv} · ${nb.sub}${nb.open?(R=>R?` · Nilai ${R.v}`:'')(nlGame(nb)):' · masih terkunci'}`;p.classList.toggle('locked',!nb.open);$('penter').hidden=!nb.open;SFX[nb.open?'ok':'tick']()}else p.hidden=true}
   // kamera
   const asp=innerWidth/innerHeight,far=(asp<1?1.28:asp<1.4?1.1:1)*hub.zoom;hub.cx+=(clamp(av.x,-22,22)-hub.cx)*Math.min(1,dt*5);hub.cz+=(av.z-hub.cz)*Math.min(1,dt*5);
   if(intro.sweep>=0){intro.sweep+=dt;const k=Math.min(1,intro.sweep/1.9),e=1-Math.pow(1-k,3),c=hub.cam.position;const tx=hub.cx,ty=15.5*far,tz=hub.cz+18.5*far;c.set(c.x+(tx-c.x)*e*.14+0,c.y+(ty-c.y)*e*.14,c.z+(tz-c.z)*e*.14);if(k>=1&&Math.hypot(c.x-tx,c.y-ty,c.z-tz)<.4)intro.sweep=-1}
