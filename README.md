@@ -13,8 +13,8 @@ Level 1 sampai 6 sudah terbuka. Level 7 sampai 12 masih terkunci. Level 1–2 un
 3. Lab Arduino: LED, rakit robot, motor, resistor, Running LED, traffic light, multimeter
 4. Mobil Robot: mobil bata, saklar DPDT, mobil Arduino, kartu rute, mobil ping, kode teks
 5. Drone & Mobil: drone, traffic light lanjut, Running LED, mobil beroda, mobil kendali HP, mobil ping
-6. Bengkel Garis: robot pengikut garis
-7. Robot Cerdas: melatih AI memilah sampah
+6. Robot Cerdas: jalur IoT, simulator, papan listrik aman, lampu IoT, rumah pintar, robot ping IoT, line follower, humanoid
+7. Lab AI: melatih AI memilah sampah
 8. Lengan Robot: gigi, servo, dan rekam gerak
 9. Kode Lanjut: ulangan, interupsi, penjadwalan, mesin keadaan
 10. Gudang AGV: odometri, PID, rute, dan jadwal

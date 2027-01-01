@@ -1,6 +1,16 @@
 # PROJECT_STATE — IQ Robotik Park (game edukasi robotik)
 
-Terakhir diperbarui: 1 Jan 2027 · Versi: v1.2 uji coba (Level 4 dan 5 baru, rekaman suara pemandu)
+Terakhir diperbarui: 1 Jan 2027 · Versi: v1.3 uji coba (Level 6 baru sesuai modul)
+
+## Perubahan v1.3 (1 Jan 2027, permintaan pemilik)
+- **Level 6 dibuat ulang: ROBOT CERDAS** (id tetap `lf`, file 73a-cerdas.js misi 1-5, 73b-cerdas.js misi 6-9) sesuai "Modul IQ Robotik Level 6" + "Modul Praktikum Level 6" (16 pertemuan). Menggantikan Bengkel Garis. 9 misi:
+  1 Jalur IoT (P1) · 2 Simulator Arduino (P2-3, termasuk Cari 4 Kesalahan) · 3 Papan Listrik Aman (P4-5, 6 kabel + multimeter) · 4 Lampu IoT (P6-7, relay, Blynk, timer) · 5 Rumah Pintar (P8, batas 300/400, password, rahasia di foto) · 6 Robot Ping IoT (P9-10, V0-V6, pengaman 3 detik, manual/otomatis) · 7 Lomba Line Follower (P11-13, rubrik 30/30/20/20) · 8 Robot Humanoid (P14-15) · 9 Evaluasi 4 pos (P16).
+- **Keselamatan 220 V:** di game, siswa hanya memegang papan tanpa tegangan; yang menyambung dan menyalakan selalu instruktur. Jangan ubah pesan ini.
+- Line follower memakai simulasi fisika sederhana yang meniru program modul (ikut garis, persimpangan(), putar()). Angka modul 130 / lamaTengah 600 stabil; 170-180 butuh sekitar 300. Cek tabelnya lewat `__CERDAS.sim(rute,cepat,lamaTengah)`.
+- Nama Level 7 (terkunci) diganti dari "Robot Cerdas" menjadi **Lab AI** supaya tidak kembar.
+- Bengkel Garis lama (30-lf.js) dilepas dari permainan; masih ada di riwayat GitHub (commit 4a4799f). Kemajuan lama Level 6 dipindah ke `S.g.lfLama`; pemain mulai dari misi 1, XP tetap.
+- **Suara Level 6 belum direkam** (server gratis ElevenLabs sedang penuh). Naskah 9 kalimat (332 kredit, sisa jatah 375) sudah siap: jalankan alat/daftar.py, berkas `lv6`. Sementara ini kalimat pembuka Level 6 tidak bersuara, kecuali misi 7; pujian dan ajakan tetap bersuara.
+- Uji: 9 misi tamat otomatis di 1366x768 dan 390x844 tanpa error. Belum: HP sungguhan, kesulitan dengan siswa.
 
 ## Perubahan v1.2 (1 Jan 2027, permintaan pemilik)
 - **Sasaran kelas:** Level 1-2 = TK & SD kelas 1; Level 3-6 = SD kelas 2-6 (`g.kls` di 20-hub.js; tampil di PETA GAME dan di depan gedung).
@@ -41,7 +51,7 @@ Terakhir diperbarui: 1 Jan 2027 · Versi: v1.2 uji coba (Level 4 dan 5 baru, rek
 - Alat guru yang diminta: dasbor kemajuan per kelas, kode kelas resmi, panduan mengajar per game. Tidak perlu tes awal/akhir.
 - Suara pemandu: rekaman ElevenLabs sejak v1.2 (sebelumnya suara bawaan perangkat).
 
-## Peta 12 game (Level 1-6 buka: 41 misi, 123 bintang; Level 7-12 terkunci)
+## Peta 12 game (Level 1-6 buka: 46 misi, 138 bintang; Level 7-12 terkunci)
 | Lv | Game | File | Isi tantangan |
 |---|---|---|---|
 | 1 | Kota Mini | 71-kota.js | balok, kartu arah, cari kartu salah, jembatan |
@@ -49,8 +59,8 @@ Terakhir diperbarui: 1 Jan 2027 · Versi: v1.2 uji coba (Level 4 dan 5 baru, rek
 | 3 | Lab Arduino | 73-lampu.js | 9 misi sesuai Modul Level 3, lihat v1.1 di atas |
 | 4 | Mobil Robot | 50-logic.js | 9 misi sesuai Modul Level 4, lihat v1.2 |
 | 5 | Drone & Mobil | 72-drone.js, 72-mobil.js | 9 misi sesuai Modul Level 5, lihat v1.2 |
-| 6 | Bengkel Garis | 30-lf.js | rakit, kalibrasi, program, 4 lintasan |
-| 7 | Robot Cerdas (2.5D) | 70-ai.js | beri label, contoh keliru, contoh beragam, pilih sensor, tiga tempat sampah |
+| 6 | Robot Cerdas | 73a-cerdas.js, 73b-cerdas.js | 9 misi sesuai Modul Level 6, lihat v1.3 |
+| 7 | Lab AI (2.5D) | 70-ai.js | beri label, contoh keliru, contoh beragam, pilih sensor, tiga tempat sampah |
 | 8 | Lengan Robot | 74-lengan.js | gigi & torsi, gerak servo, ambil & taruh, rekam gerak, beban berat |
 | 9 | Kode Lanjut | 75-kode.js | ulangan, ulangan bersarang, interupsi, penjadwalan RTOS, mesin keadaan |
 | 10 | Gudang AGV | 76-agv.js | odometri, PID, rute terpendek, dua AGV, jadwal + isi daya |
@@ -89,7 +99,7 @@ Terakhir diperbarui: 1 Jan 2027 · Versi: v1.2 uji coba (Level 4 dan 5 baru, rek
 ## Batas yang perlu diingat
 - Skor papan peringkat dihitung di perangkat pemain, jadi masih bisa dicurangi oleh yang paham teknis. Validasi di server perlu paket Firebase berbayar.
 - Kode kelas masih bebas asal formatnya benar; belum ada daftar resmi.
-- Tanpa WebGL hanya Lab Listrik dan Bengkel Garis yang jalan (dari level yang terbuka).
+- Tanpa WebGL hanya Lab Listrik yang jalan (dari level yang terbuka).
 
 ## Langkah berikutnya
 1. Uji dengan siswa sungguhan di HP Android dan PC lab, catat tantangan yang macet.
@@ -158,7 +168,7 @@ Terakhir diperbarui: 1 Jan 2027 · Versi: v1.2 uji coba (Level 4 dan 5 baru, rek
 Arah visual: bengkel/workshop nyata. Plaza ubin, meja rakit hijau (cutting mat), papan kayu lapis, pita masking kuning untuk pilihan level, pintu rolling (shutter) sebagai transisi, stempel "LULUS" untuk kemenangan. Font: Bungee (papan nama), Kalam (catatan tangan), Nunito (isi). Warna: oranye IQ #ff5a1f, kuning pita #ffd23f, tinta #1b1a17, PCB #1f6b4a.
 Tidak ada emoji sebagai aset, tidak ada gradient ungu, tidak ada confetti, dan tidak ada kuis pilihan ganda.
 
-## Gameplay Bengkel Garis (4 level, mekanik bertambah)
+## Gameplay Bengkel Garis, DILEPAS sejak v1.3 (4 level, mekanik bertambah)
 Tahap: RAKIT → (KALIBRASI) → PROGRAM → UJI
 1. **Oval Pertama**: rakit robot dengan seret-lepas (papan otak, baterai, 2 motor, 2 roda yang butuh motor dulu, roda bebas, 2 sensor IR). Kabel teranimasi saat robot dinyalakan. Program = tenaga roda kiri/kanan (-100..100) untuk tiap keadaan sensor, dengan gambar posisi garis dan pratinjau lintasan gerak.
 2. **Lantai Kayu**: lantai gelap. Ambang 50 membuat lantai terbaca sebagai garis. Pemain menyeret robot, membaca angka sensor, lalu menyetel ambang (valid kira-kira 11–37).
