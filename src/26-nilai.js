@@ -7,7 +7,7 @@
 const PRED=v=>v>=85?'Mahir':v>=70?'Cukup':'Mulai berkembang';
 const NLB={3:[100,90],2:[89,75],1:[74,60]};
 let NF={k:'',n:0};
-const nlLv=()=>screen==='lf'?L.id:screen==='lab'?LB.id:screen==='logic'?LV.id:screen==='ai'?AL.id:gS(screen).lv;
+const nlLv=()=>screen==='lf'?L.id:screen==='lab'?LB.id:screen==='ai'?AL.id:gS(screen).lv;
 function nlFail(){if(screen==='hub')return;const k=screen+':'+nlLv();if(NF.k!==k)NF={k,n:0};NF.n++}
 function nlReset(){NF={k:'',n:0}}
 const nlFails=()=>NF.k===screen+':'+nlLv()?NF.n:0;

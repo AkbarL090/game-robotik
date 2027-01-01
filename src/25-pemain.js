@@ -19,14 +19,14 @@ function introPlayers(){const el=$('ipl'),has=PLY.list.length>0;
 $('ipl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ac();SFX.click();if(b.dataset.new){introNew=true;introPlayers();$('inama').focus()}else if(b.dataset.old){introNew=false;introPlayers()}else{usePlayer(b.dataset.p);introPlayers()}});
 $('introGo').onclick=()=>{ac();musInit();const i=$('inama');if(i){const v=cleanName(i.value).trim();if(v.length<2)return;newPlayer(v.replace(/(^|[\s'-])\S/g,m=>m.toUpperCase()))}introNew=false;
   music('plaza');SFX.boot();$('intro').classList.add('out');setTimeout(()=>{$('intro').hidden=true;$('intro').classList.remove('out')},480);intro.on=false;intro.sweep=0;$('hint').classList.toggle('gone',!!S.seenHint);
-  if(!rpg().named)setTimeout(()=>openGarage(true),1700);else{voc('Halo, '+plyName().split(' ')[0]+'! Ayo main lagi.');setTimeout(()=>certCheck(0),2600);if(!G3.ok)setTimeout(openBook,900)}};
+  if(!rpg().named)setTimeout(()=>openGarage(true),1700);else{vocKey('lagi');setTimeout(()=>certCheck(0),2600);if(!G3.ok)setTimeout(openBook,900)}};
 
 /* ---------- buku pemain: peta 12 game + sertifikat ---------- */
 function openBook(){ac();$('book').hidden=false;$('book').classList.remove('out');SFX.ok();renderBook()}
 function closeM(id){$(id).classList.add('out');setTimeout(()=>{$(id).hidden=true},280)}
 function renderBook(){const n=Object.keys(S.cert||{}).length;
   $('bkTop').innerHTML=`<div><b>${esc(plyName()||'Pemain')}</b><span>${totalStars()} dari ${maxStars()} bintang · ${n} sertifikat</span></div><button id="bkGanti">GANTI PEMAIN</button><button class="snd" data-voc aria-label="Suara pemandu"></button>`;
-  $('bkList').innerHTML=GAMES.map(g=>{const d=doneCount(g),ok=gameDone(g.id),R=nlGame(g);return`<li class="${g.open?'':'off'}" style="--c:${g.css}"><i>${g.lv}</i><div><b>${g.n}</b><span>${g.sub}</span>${g.open?`<em><u style="width:${d/g.max*100}%"></u></em>${R?`<span class="nlb"><b>${R.v}</b>${PRED(R.v)}${ok?'':' (sementara)'}</span>`:''}`:''}</div>${g.open?`<div class="ac">${ok?`<button data-c="${g.id}">SERTIFIKAT</button>`:`<span>${d}/${g.max}</span>`}${!G3.ok&&need3D(g.id)?'<span class="sg">Butuh 3D</span>':`<button class="go" data-g="${g.id}">MAIN</button>`}</div>`:`<div class="ac">${(S.cert||{})[g.id]?`<button data-c="${g.id}">SERTIFIKAT</button>`:''}<span class="sg"><svg class="lk" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7" fill="#1b1a17"/><path d="M3 6V4a3 3 0 0 1 6 0v2" stroke="#1b1a17" stroke-width="2" fill="none"/></svg> Terkunci</span></div>`}</li>`}).join('');
+  $('bkList').innerHTML=GAMES.map(g=>{const d=doneCount(g),ok=gameDone(g.id),R=nlGame(g),hd=g.lv===1||g.lv===3?`<li class="gr">Level ${g.lv===1?'1–2':'3–6'}: ${g.kls}</li>`:g.lv===BUKA+1?`<li class="gr">Level ${g.lv}–12: segera dibuka</li>`:'';return`${hd}<li class="${g.open?'':'off'}" style="--c:${g.css}"><i>${g.lv}</i><div><b>${g.n}</b><span>${g.sub}</span>${g.open?`<em><u style="width:${d/g.max*100}%"></u></em>${R?`<span class="nlb"><b>${R.v}</b>${PRED(R.v)}${ok?'':' (sementara)'}</span>`:''}`:''}</div>${g.open?`<div class="ac">${ok?`<button data-c="${g.id}">SERTIFIKAT</button>`:`<span>${d}/${g.max}</span>`}${!G3.ok&&need3D(g.id)?'<span class="sg">Butuh 3D</span>':`<button class="go" data-g="${g.id}">MAIN</button>`}</div>`:`<div class="ac">${(S.cert||{})[g.id]?`<button data-c="${g.id}">SERTIFIKAT</button>`:''}<span class="sg"><svg class="lk" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7" fill="#1b1a17"/><path d="M3 6V4a3 3 0 0 1 6 0v2" stroke="#1b1a17" stroke-width="2" fill="none"/></svg> Terkunci</span></div>`}</li>`}).join('');
   $('bkGanti').onclick=()=>{closeM('book');$('intro').hidden=false;intro.on=true;introPlayers();$('prompt').hidden=true;SFX.click()};vocUI()}
 $('bkList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SFX.click();if(b.dataset.c){showCert(b.dataset.c);return}closeM('book');const g=gameOf(b.dataset.g);if(!G3.ok){screenPrev=g.id;enterBld(g);return}av.x=g.dx;av.z=g.dz+2;av.path=[];hub.cx=av.x;hub.cz=av.z;setTimeout(()=>enterBld(g),250)});
 $('bkBtn').onclick=openBook;$('bkClose').onclick=()=>{closeM('book');SFX.click()};
@@ -59,17 +59,24 @@ function drawCert(id){
   g.fillStyle='#6a5d3c';g.font='600 22px Nunito';g.fillText('Sertifikat pencapaian di dalam game. Bukan sertifikat kelulusan level kelas IQ Robotic.',W2/2,1078);
   return c}
 function showCert(id,fresh){const c=drawCert(id),G=gameOf(id);$('ctImg').src=c.toDataURL('image/png');$('ctImg').alt='Sertifikat '+(G?G.n:'Level 1 sampai '+BUKA)+' untuk '+plyName();$('ctHead').textContent=fresh?'SELAMAT, KAMU TAMAT!':'SERTIFIKATMU';$('cert').hidden=false;$('cert').classList.remove('out');$('cert').dataset.id=id;
-  if(fresh){SFX.win();musDuck(3);voc('Selamat, '+plyName()+'! Kamu dapat sertifikat '+(G?G.n:'Level 1 sampai '+BUKA)+', nilaimu '+(G?nlGame(G).v:nlAll())+'.');const[x,y]=[innerWidth/2,innerHeight*.35];burst(x,y,{n:34,shape:'star',size:9,sp:360,life:1.4});ring(x,y,'#ffd23f',130)}}
+  if(fresh){SFX.win();musDuck(3);vocKey('sert');const[x,y]=[innerWidth/2,innerHeight*.35];burst(x,y,{n:34,shape:'star',size:9,sp:360,life:1.4});ring(x,y,'#ffd23f',130)}}
 $('ctClose').onclick=()=>{closeM('cert');SFX.click();setTimeout(nextCert,500)};
 $('ctSave').onclick=()=>{const id=$('cert').dataset.id,a=document.createElement('a');a.href=$('ctImg').src;a.download=`Sertifikat IQ Robotic - ${gameOf(id)?gameOf(id).n:'Level 1 sampai '+BUKA} - ${plyName()}.png`.replace(/[^\p{L}0-9 ._-]/gu,'');a.click();SFX.ok()};
 $('ctPrint').onclick=()=>{SFX.click();document.body.classList.add('cetak');try{print()}catch(e){}setTimeout(()=>document.body.classList.remove('cetak'),800)};
 
-/* ---------- suara pemandu (suara bawaan perangkat, bahasa Indonesia) ---------- */
-const synth=window.speechSynthesis||null;let vocV=null;
-function vocPick(){if(!synth)return;const v=synth.getVoices();vocV=v.find(x=>/^id/i.test(x.lang)&&/female|gadis|damayanti|google/i.test(x.name))||v.find(x=>/^id/i.test(x.lang))||null;vocUI()}
-const vocStop=()=>{if(synth)try{synth.cancel()}catch(e){}};
-function voc(t){if(!synth||!vocV||S.voc===false||S.muted||intro.on)return;vocStop();const u=new SpeechSynthesisUtterance(t.replace(/[●○]/g,m=>m==='●'?'hitam ':'putih ').replace(/ Ω/g,' ohm').replace(/(\d) V\b/g,'$1 volt').replace(/ mA/g,' miliampere').replace(/−/g,'min').replace(/\+/g,'plus'));u.voice=vocV;u.lang=vocV.lang;u.rate=.95;u.pitch=1.15;u.onstart=()=>{if(musG&&S.music!==false)musG.gain.setTargetAtTime(.16,AC.currentTime,.1)};u.onend=u.onerror=()=>{if(musG)musG.gain.setTargetAtTime(S.music===false?0:.55,AC.currentTime,.2)};synth.speak(u)}
+/* ---------- suara pemandu: rekaman orang, bukan suara bawaan perangkat ----------
+   Kalimat yang ada rekamannya diputar utuh. Kalimat lain memakai sapaan umum sesuai suasana
+   (happy = pujian, worry = ajakan mencoba lagi), supaya anak tetap mendapat umpan balik suara. */
+const SIX={};Object.entries(SUARA).forEach(([f,a])=>a.forEach(([t,p,d])=>{SIX[t]=[f,p,d]}));
+const SBUF={};let vocJ=0,vocN=null,vocT=0,vocG=0;const vocA={};
+function sLoad(f){if(SBUF[f])return SBUF[f];const a=ac();if(!a)return Promise.reject();const k=Object.keys(SBUF).filter(x=>x!=='umum');if(k.length>2)delete SBUF[k[0]];return SBUF[f]=fetch('suara/'+f+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>{const q=a.decodeAudioData(b,y,n);if(q&&q.catch)q.catch(n)})).catch(e=>{delete SBUF[f];throw e})}
+function vocStop(){vocG++;if(vocN){const n=vocN;vocN=null;try{n.g.gain.setTargetAtTime(0,AC.currentTime,.02);n.s.stop(AC.currentTime+.08)}catch(e){}if(musG)musG.gain.setTargetAtTime(S.music===false?0:.55,AC.currentTime,.2)}}
+const vocOn=()=>S.voc!==false&&!S.muted;
+function vocPlay(t,jeda=0){const q=SIX[t];if(!q||!vocOn())return;const a=ac();if(!a)return;vocStop();const g=vocG,tj=jeda+vocJ;sLoad(q[0]).then(buf=>{if(g!==vocG||!vocOn())return;const s=a.createBufferSource(),v=a.createGain();s.buffer=buf;s.connect(v);v.connect(a.destination);v.gain.value=1;const n=vocN={s,g:v,t};vocT=performance.now();if(musG&&S.music!==false)musG.gain.setTargetAtTime(.14,a.currentTime,.08);s.onended=()=>{if(vocN===n){vocN=null;if(musG)musG.gain.setTargetAtTime(S.music===false?0:.55,AC.currentTime,.25)}};s.start(a.currentTime+tj,Math.max(0,q[1]-.03),q[2]+.06)}).catch(()=>{})}
+function vocUmum(j){const a={happy:['h1','h2','h3','h4','h5'],worry:['w1','w2','w3','w4','w5']}[j];if(!a)return;let k;do{k=a[Math.random()*a.length|0]}while(k===vocA[j]);vocA[j]=k;vocPlay(SUM[k],.22)}
+function voc(t,m){if(intro.on||!vocOn())return;if(SIX[t])vocPlay(t);else if(m)vocUmum(m);else vocStop()}
+const vocKey=k=>{if(SUM[k])vocPlay(SUM[k])};
 const VOC_SVG=on=>`<svg viewBox="0 0 24 24"><path d="M3 4h18v12h-9l-5 4v-4H3z" fill="${on?'#ffd23f':'#d9cfb8'}" stroke="#1b1a17" stroke-width="2.2" stroke-linejoin="round"/>${on?'<path d="M8 8.5v3M12 7v6M16 8.5v3" stroke="#1b1a17" stroke-width="2.2" stroke-linecap="round"/>':'<path d="M4 3l16 18" stroke="#c92a26" stroke-width="2.6" stroke-linecap="round"/>'}</svg>`;
-function vocUI(){document.querySelectorAll('[data-voc]').forEach(b=>{b.innerHTML=VOC_SVG(S.voc!==false);b.setAttribute('aria-pressed',String(S.voc!==false));b.hidden=!vocV})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-voc]');if(b){S.voc=S.voc===false;save();vocUI();if(S.voc===false)vocStop();else voc('Suara pemandu menyala.')}const u=e.target.closest('.bub');if(u)voc(u.textContent)});
-if(synth){vocPick();try{synth.addEventListener('voiceschanged',vocPick)}catch(e){}}
+function vocUI(){document.querySelectorAll('[data-voc]').forEach(b=>{b.innerHTML=VOC_SVG(S.voc!==false);b.setAttribute('aria-pressed',String(S.voc!==false))})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-voc]');if(b){S.voc=S.voc===false;save();vocUI();if(S.voc===false)vocStop();else vocKey('nyala')}const u=e.target.closest('.bub');if(u)voc(u.textContent)});
+

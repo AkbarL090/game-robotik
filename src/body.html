@@ -112,33 +112,7 @@
   </main>
 </div>
 <!-- ===================== STUDIO LOGIKA ===================== -->
-<div id="logic" class="screen" hidden>
-  <header class="lfbar">
-    <button class="back" id="lgHub" aria-label="Kembali ke plaza">‹ PLAZA</button>
-    <nav class="lvls" id="lgLvls" aria-label="Pilih level"></nav>
-    <button class="snd" data-voc aria-label="Suara pemandu"></button>
-    <button class="snd" data-mus aria-label="Musik"></button>
-    <button class="snd" data-snd aria-label="Suara"></button>
-  </header>
-  <main class="lfmain">
-    <section class="stagewrap">
-      <div class="mat" id="lgMat" style="background:#2a2f3a">
-        <svg id="lgBoard" viewBox="0 0 900 560" aria-label="Gudang dan robot"></svg>
-        <div class="maps" id="lgMaps"></div>
-      </div>
-    </section>
-    <aside class="board">
-      <div class="mentor"><svg id="mascot3" viewBox="0 0 120 136" aria-hidden="true"></svg><div class="bub" id="bub3" role="status"></div></div>
-      <div class="pal" id="lgPal"></div>
-      <div class="row" style="justify-content:space-between"><span class="cnt" id="lgCount"></span><span class="lbl">PROGRAM ROBOT</span></div>
-      <div class="prog" id="lgProg" aria-label="Program"></div>
-      <p class="fact" id="lgFact"></p>
-      <div class="row"><button class="go" id="lgRun">▶ JALANKAN</button><button id="lgStop">ULANG</button><button id="lgSpd" aria-label="Kecepatan">1×</button><button id="lgClear">HAPUS SEMUA</button></div>
-      <div class="res" id="lgRes" hidden role="status"></div>
-    </aside>
-  </main>
-</div>
-<!-- ===================== ROBOT CERDAS ===================== -->
+<div id="logic" class="screen" hidden></div>
 <div id="ai" class="screen" hidden>
   <header class="lfbar">
     <button class="back" id="aiHub" aria-label="Kembali ke plaza">‹ PLAZA</button>
@@ -167,7 +141,7 @@
 <div id="profesor" class="screen" hidden></div>
 <div id="intro" hidden><div class="in">
   <div class="ttl"><div class="t1" id="t1"></div><div class="t2" id="t2"></div><p>Taman bermain robotik · IQ Robotic School</p></div>
-  <div class="frm"><div id="ipl"></div><button class="go" id="introGo">MULAI ▸</button></div></div></div>
+  <div class="frm"><div id="ipl"></div><button class="go" id="introGo">MULAI ▸</button></div><p class="kred">Suara pemandu: elevenlabs.io</p></div></div>
 <div class="modal" id="garage" hidden role="dialog" aria-label="Garasi avatar"><div class="mbox">
   <h2><span id="gHead">GARASI AVATAR</span><button id="gClose" aria-label="Tutup">✕</button></h2>
   <div class="gwrap"><div class="gstage"><canvas id="gAva" aria-label="Pratinjau avatar"></canvas><label class="lbl" for="gName">Nama robot</label><input id="gName" maxlength="12" autocomplete="off" spellcheck="false"><div class="ginfo" id="gInfo"></div></div>
@@ -175,7 +149,7 @@
   <button class="go" id="gSave">SIMPAN ROBOTKU</button></div></div>
 <div class="modal" id="lvup" hidden role="dialog" aria-label="Naik level"><div class="mbox"><div id="luHead"></div><p id="luTitle"></p><div id="luParts"></div><div class="row" style="justify-content:center"><button class="go" id="luGarage">PAKAI DI GARASI</button><button id="luOk">LANJUT</button></div></div></div>
 <div class="modal" id="book" hidden role="dialog" aria-label="Peta 12 game"><div class="mbox">
-  <h2><span>PETA 12 GAME</span><button id="bkClose" aria-label="Tutup">✕</button></h2><div class="bktop" id="bkTop"></div><ol class="bklist" id="bkList"></ol><button class="mini" id="bkDel">Hapus pemain ini dari perangkat</button></div></div>
+  <h2><span>PETA 12 GAME</span><button id="bkClose" aria-label="Tutup">✕</button></h2><div class="bktop" id="bkTop"></div><ol class="bklist" id="bkList"></ol><button class="mini" id="bkDel">Hapus pemain ini dari perangkat</button><p class="kred">Suara pemandu: elevenlabs.io</p></div></div>
 <div class="modal" id="cert" hidden role="dialog" aria-label="Sertifikat"><div class="mbox"><h2><span id="ctHead"></span><button id="ctClose" aria-label="Tutup">✕</button></h2><img id="ctImg" alt=""><div class="row"><button class="go" id="ctSave">SIMPAN GAMBAR</button><button id="ctPrint">CETAK</button><span class="mini nt">Di HP, sertifikat juga bisa disimpan dengan menekan lama gambarnya.</span></div></div></div>
 <div class="modal" id="lb" hidden role="dialog" aria-label="Papan peringkat"><div class="mbox">
   <h2><span>PAPAN JUARA</span><button id="lbClose" aria-label="Tutup">✕</button></h2>

@@ -3,10 +3,8 @@ function frame(ts){
   const raw=lastTs?(ts-lastTs)/1000:.016,dt=Math.min(.05,raw);lastTs=ts;
   if(screen==='hub'){if(G3.ok){hubUpdate(dt);hubDraw();if(cardDirty){cardDirty=false;drawPortrait(pcv,pcx,pcv.clientHeight/96,rpg().ava)}}else hubT+=dt}
   else if(screen==='lab')labFrame(dt);
-  else if(screen==='logic'){lgFrame(dt);if(G3.ok)lg3Render(dt)}
   else if(screen==='ai')aiFrame(dt);
   else if(screen==='kota')kotaFrame(dt);
-  else if(screen==='drone')droneFrame(dt);
   else if(GM[screen])GM[screen].frame(dt);
   else{
     if(running){const sub=10;for(let i=0;i<sub;i++){const res=simStep(robot,dt/sub);if(res){finishRun(res);break}}

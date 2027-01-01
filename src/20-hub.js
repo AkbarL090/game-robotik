@@ -6,8 +6,8 @@ const GAMES=[
   {lv:1,id:'kota',n:'Kota Mini',sub:'Balok & kartu perintah',fase:'Pemula',max:5,open:true,st:()=>gS('kota').stars,x:-20,row:0,col:0xc92a26,css:'#c92a26',learn:'menyusun bangunan yang kokoh, mengenal arah, dan menyusun langkah perintah secara berurutan'},
   {lv:2,id:'lab',n:'Lab Listrik',sub:'Elektronika dasar',fase:'Pemula',max:5,open:true,st:()=>labS().stars,x:-7.8,row:0,col:0x2f6fb0,css:'#2f6fb0',learn:'merangkai rangkaian seri dan paralel, memilih resistor, serta memakai saklar, LED, dan motor dengan aman'},
   {lv:3,id:'lampu',n:'Lab Arduino',sub:'Elektronika, mekanik & Arduino',fase:'Pemula',max:9,open:true,st:()=>gS('lampu').stars,x:7.8,row:0,col:0x23804a,css:'#23804a',learn:'merangkai LED, merakit robot beroda, membaca resistor, memprogram Running LED dan traffic light, serta memakai multimeter'},
-  {lv:4,id:'logic',n:'Studio Logika',sub:'Mobil robot & sensor jarak',fase:'Dasar',max:5,open:true,st:()=>lgS().stars,x:20,row:0,col:0xb8860b,css:'#b8860b',learn:'menyusun program dengan urutan, perulangan, dan percabangan memakai sensor jarak'},
-  {lv:5,id:'drone',n:'Drone',sub:'Rakit & terbangkan drone',fase:'Dasar',max:5,open:true,st:()=>gS('drone').stars,x:20,row:1,col:0x6b3fa0,css:'#6b3fa0',learn:'mengenal bagian drone dan arah putar baling-baling, serta menerbangkannya dengan stabil dan aman'},
+  {lv:4,id:'logic',n:'Mobil Robot',sub:'Saklar, Arduino & sensor ping',fase:'Dasar',max:9,open:true,st:()=>gS('logic').stars,x:20,row:0,col:0xb8860b,css:'#b8860b',learn:'merakit mobil bersaklar, memprogram mobil Arduino dengan blok, menyusun rute, dan membuat mobil ping yang menghindar sendiri'},
+  {lv:5,id:'drone',n:'Drone & Mobil',sub:'Drone, Arduino & mobil pintar',fase:'Dasar',max:9,open:true,st:()=>gS('drone').stars,x:20,row:1,col:0x6b3fa0,css:'#6b3fa0',learn:'menerbangkan drone dengan aman, memprogram traffic light dan Running LED, serta merakit mobil kendali HP dan mobil ping'},
   {lv:6,id:'lf',n:'Bengkel Garis',sub:'Robot pengikut garis',fase:'Dasar',max:4,open:true,st:()=>S.stars,x:7.8,row:1,col:0xff5a1f,css:'#ff5a1f',learn:'merakit robot pengikut garis, mengkalibrasi sensor inframerah, dan mengatur kecepatan dua motor'},
   {lv:7,id:'ai',n:'Robot Cerdas',sub:'AI dasar',fase:'Menengah',max:5,open:true,st:()=>aiS().stars,x:-7.8,row:1,col:0x0a8fb8,css:'#0a8fb8',learn:'melatih AI dengan contoh, membersihkan data yang keliru, dan memilih sensor yang tepat'},
   {lv:8,id:'lengan',n:'Lengan Robot',sub:'Mekatronika menengah',fase:'Menengah',max:5,open:true,st:()=>gS('lengan').stars,x:-20,row:1,col:0xd98a00,css:'#d98a00',learn:'menghitung perbandingan gigi, menggerakkan sendi servo, dan merekam gerakan lengan robot dengan aman'},
@@ -16,11 +16,12 @@ const GAMES=[
   {lv:11,id:'pabrik',n:'Pabrik Pintar',sub:'Robot industri & AI',fase:'Lanjut',max:5,open:true,st:()=>gS('pabrik').stars,x:7.8,row:2,col:0x8a5a2b,css:'#8a5a2b',learn:'memprogram logika PLC, waktu tunda, ambang kamera AI, keselamatan kerja, dan keseimbangan lini produksi'},
   {lv:12,id:'profesor',n:'Lab Profesor',sub:'Riset & profesional',fase:'Profesor',max:5,open:true,st:()=>gS('profesor').stars,x:20,row:2,col:0x1d2b5e,css:'#1d2b5e',learn:'merancang percobaan yang adil, menggabungkan data sensor, melatih model AI, memetakan ruang, dan menulis hasil riset'}
 ];
-GAMES.forEach(g=>{g.raw=g.st;g.open=g.lv<=BUKA});
+GAMES.forEach(g=>{g.raw=g.st;g.open=g.lv<=BUKA;g.kls=g.lv<=2?'TK & SD kelas 1':g.lv<=6?'SD kelas 2–6':''});
 const akhirId=()=>BUKA<12?'akhir'+BUKA:'semua';
-/* versi pertama Level 3 (5 tantangan lampu merah) diganti isi modul; kemajuan lamanya disimpan terpisah */
-function lampuBaru(){const a=S.g&&S.g.lampu;if(a&&!a.v2){S.g.lampuLama=a;S.g.lampu={unlocked:1,stars:{},lv:1,v2:1};if(S.cert&&S.cert.lampu){a.cert=S.cert.lampu;delete S.cert.lampu}if(S.nl)delete S.nl.lampu;save()}}
-function gS(id){if(!S.g)S.g={};if(id==='lampu'){if(!S.g.lampu)S.g.lampu={unlocked:1,stars:{},lv:1,v2:1};else if(!S.g.lampu.v2)lampuBaru()}if(!S.g[id])S.g[id]={unlocked:1,stars:{},lv:1};return S.g[id]}
+/* Level 3, 4, dan 5 versi lama diganti isi modul; kemajuan lamanya disimpan terpisah (lampuLama, logicLama, droneLama) */
+const V2=['lampu','logic','drone'];
+function levelBaru(id){const a=S.g[id];S.g[id+'Lama']=a;S.g[id]={unlocked:1,stars:{},lv:1,v2:1};if(S.cert&&S.cert[id]){a.cert=S.cert[id];delete S.cert[id]}if(S.nl)delete S.nl[id];save()}
+function gS(id){if(!S.g)S.g={};if(id==='logic'&&!S.g.logic&&S.lg){S.g.logic=S.lg;delete S.lg}if(!S.g[id])S.g[id]={unlocked:1,stars:{},lv:1,...(V2.includes(id)?{v2:1}:{})};else if(V2.includes(id)&&!S.g[id].v2)levelBaru(id);return S.g[id]}
 const gameOf=id=>GAMES.find(g=>g.id===id);
 const starSum=g=>g.open?Object.values(g.st()).reduce((a,b)=>a+b,0):0;
 const doneCount=g=>g.open?Object.keys(g.st()).length:0;

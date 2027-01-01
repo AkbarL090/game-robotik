@@ -87,7 +87,7 @@ function renderGarage(){
 $('gTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gTab=b.dataset.k;SFX.click();renderGarage()});
 $('gGrid').addEventListener('click',e=>{const b=e.target.closest('.gp');if(!b||b.disabled)return;gDraft[gTab]=b.dataset.id;SFX.snap();renderGarage();const[x,y]=elC(gcv);burst(x,y,{n:10,col:['#ffd23f','#fff',gDraft.body],sp:160,size:4})});
 $('gName').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9 -]/g,'').slice(0,12)});
-$('gSave').onclick=()=>{const R=rpg(),nm=$('gName').value.trim();R.name=nm||R.name||'KAMU';R.ava=gDraft;R.named=true;save();setAvatar();pcardUI();cardDirty=true;netSync();SFX.boot();certCheck(1500);if(!G3.ok)setTimeout(openBook,500);
+$('gSave').onclick=()=>{const R=rpg(),nm=$('gName').value.trim();R.name=nm||R.name||'KAMU';R.ava=gDraft;if(!R.named)vocKey('halo');R.named=true;save();setAvatar();pcardUI();cardDirty=true;netSync();SFX.boot();certCheck(1500);if(!G3.ok)setTimeout(openBook,500);
   const[x,y]=elC(gcv);burst(x,y,{n:22,shape:'star',size:7,sp:260});$('garage').classList.add('out');setTimeout(()=>{$('garage').hidden=true},300)};
 $('gClose').onclick=()=>{$('garage').classList.add('out');setTimeout(()=>{$('garage').hidden=true},300);SFX.click()};
 $('pcard').onclick=()=>{ac();openGarage(false)};

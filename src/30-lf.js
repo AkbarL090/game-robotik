@@ -355,6 +355,7 @@ function renderSteps(){
   $('steps').innerHTML=STEPS.filter(s=>s[0]!=='cal'||showCal).map(([k,n],i)=>`<button data-s="${k}" aria-current="${k===stage}" ${k!=='build'&&!(robotReady()&&S.booted)?'disabled':''}>${n}</button>`).join('');
 }
 $('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;SFX.click();setStage(b.dataset.s);if(b.dataset.s==='run')teleUI()});
+const lfUcap={};
 function setStage(s){
   if(s!=='build'&&!(robotReady()&&S.booted))s='build';
   stopRun();stage=s;fx=null;
@@ -365,7 +366,7 @@ function setStage(s){
   if(s==='cal'){robot=newRobot();robot.x+=Math.sin(robot.a)*40;robot.y-=Math.cos(robot.a)*40;seen={f:[100,0],l:[100,0]};renderCal()}
   if(s==='prog'){robot=newRobot();renderLfProg()}
   if(s==='run'){if(!running){robot=robot&&robot.t>0?robot:newRobot()}$('res').hidden=true;teleUI()}
-  renderSteps();drawArena();
+  renderSteps();drawArena();if(SLF[s]&&screen==='lf'&&!lfUcap[s]){lfUcap[s]=1;voc(SLF[s])}
 }
 function miniStars(n){return`<svg width="48" height="14" viewBox="0 0 48 14" aria-label="${n} dari 3 bintang">${[0,1,2].map(i=>`<path transform="translate(${1+i*16} 0.5)" d="M6.5 0l1.8 4 4.3.4-3.2 2.9.9 4.2-3.8-2.2-3.8 2.2.9-4.2L.4 4.4l4.3-.4z" fill="${i<n?'#ff5a1f':'none'}" stroke="#1b1a17" stroke-width="1.2"/>`).join('')}</svg>`}
 function renderLvls(){

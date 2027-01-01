@@ -133,7 +133,7 @@ function mascotSVG(m){
   <rect x="34" y="86" width="52" height="40" rx="9" fill="#2b59c3" stroke="#1b1a17" stroke-width="3"/><rect x="46" y="94" width="28" height="18" rx="3" fill="#fff"/><text x="60" y="108" text-anchor="middle" font-family="Bungee,sans-serif" font-size="11" fill="#1d2b5e">IQ</text>
   <g class="${m==='happy'?'waving':''}"><path d="M86 100 l16 -16" stroke="#2b59c3" stroke-width="8" stroke-linecap="round"/><circle cx="104" cy="82" r="6" fill="#ffc21a" stroke="#1b1a17" stroke-width="2.5"/></g>
   <path d="M34 104 l-14 10" stroke="#2b59c3" stroke-width="8" stroke-linecap="round"/><circle cx="18" cy="116" r="6" fill="#ffc21a" stroke="#1b1a17" stroke-width="2.5"/></g>`}
-function say(t,m='idle'){const b=$('bub');if(b.textContent===t&&mood===m)return;voc(t);b.textContent=t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');mood=m;$('mascot').innerHTML=mascotSVG(m);lastSayT=labT}
+function say(t,m='idle'){const b=$('bub');if(b.textContent===t&&mood===m)return;voc(t,m);b.textContent=t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');mood=m;$('mascot').innerHTML=mascotSVG(m);lastSayT=labT}
 
 /* ---------- drawing ---------- */
 function partBody(p,lit){

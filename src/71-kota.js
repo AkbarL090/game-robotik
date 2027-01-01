@@ -2,6 +2,7 @@
    KOTA MINI 3D — Level 1 (TK–SD 2): balok, arah, kartu perintah
    Peta: '.' rumput, '=' jalan, '~' sungai, 'B' celah jembatan, 'S' mulai, 'A' 'C' tujuan (urut), '#' gedung hiasan
    ===================================================================== */
+const DX=[1,0,-1,0],DY=[0,1,0,-1];// 0 kanan, 1 bawah, 2 kiri, 3 atas
 const KT={bk:{n:'Kotak merah',c:0xd8332f},bb:{n:'Kotak biru',c:0x2f6fb0},bh:{n:'Kotak hijau',c:0x23804a},at:{n:'Atap',c:0xffc21a},jb:{n:'Jembatan',c:0xb8742d}};
 const KOTA=[
   {id:1,name:'Susun Balok',say:'Ayo bangun kota! Lihat bayangan baloknya. Pilih balok yang bentuk dan warnanya sama, lalu ketuk bayangannya.',
